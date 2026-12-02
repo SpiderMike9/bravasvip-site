@@ -517,6 +517,170 @@
         ]
       ],
       "reserve": "https://tally.so/r/RWdAv4?date=2026-11-29"
+    },
+    {
+      "src": "/assets/flyers/wednesday-night-social-2026-12-02.webp",
+      "alt": "BRAVAS Bar & Tavern Wednesday Night Social, 7 PM to 11 PM. Sounds by DJ Juice. $10 shots all night, no entry fee. Birthday celebration for Brittany \"Messy\" Newsome. Come out, socialize and enjoy great music from one of the hottest DJs.",
+      "id": "wednesday-night-social-2026-12-02",
+      "date": "2026-12-02",
+      "startsAt": "2026-12-02T19:00:00-05:00",
+      "endsAt": "2026-12-02T23:00:00-05:00",
+      "time": "7 PM–11 PM",
+      "publishAt": "00:00",
+      "title": "Wednesday Night Social: Birthday Celebrations",
+      "pill": "Wednesday Night Social · DJ Juice · 7 PM–11 PM",
+      "lead": "Come out, socialize and enjoy great music from DJ Juice. $10 shots all night, no entry fee. Celebrating Brittany \"Messy\" Newsome and the Twins, Teshone & Keshone.",
+      "rows": [
+        [
+          "Time",
+          "7:00 PM – 11:00 PM"
+        ],
+        [
+          "Music",
+          "DJ Juice"
+        ],
+        [
+          "Specials",
+          "$10 shots all night"
+        ],
+        [
+          "Birthdays",
+          "Brittany \"Messy\" Newsome · The Twins, Teshone & Keshone (7–10 PM)"
+        ],
+        [
+          "Where",
+          "113-A Goldsboro St., Wilson"
+        ],
+        [
+          "Entry",
+          "No entry fee"
+        ]
+      ],
+      "reserve": "https://tally.so/r/RWdAv4?date=2026-12-02"
+    },
+    {
+      "src": "/assets/flyers/thirsty-thursday-2026-12-03.webp",
+      "alt": "BRAVAS Bar & Tavern Thirsty Thursday, 7 PM to 1 AM. DJ Juice keeping the vibe all night. $12 shots of Don Julio all night. Everything Bussin food truck. 113 Goldsboro St, Wilson NC.",
+      "id": "thirsty-thursday-2026-12-03",
+      "date": "2026-12-03",
+      "startsAt": "2026-12-03T19:00:00-05:00",
+      "endsAt": "2026-12-04T01:00:00-05:00",
+      "time": "7 PM–1 AM",
+      "publishAt": "00:00",
+      "title": "Thirsty Thursday with DJ Juice",
+      "pill": "Thirsty Thursday · DJ Juice · 7 PM–1 AM",
+      "lead": "Thirsty Thursday at BRAVAS Bar & Tavern. DJ Juice keeping the vibe all night, $12 shots of Don all night, and the Everything Bussin food truck on site.",
+      "rows": [
+        [
+          "Time",
+          "7:00 PM – 1:00 AM"
+        ],
+        [
+          "Music",
+          "DJ Juice"
+        ],
+        [
+          "Specials",
+          "$12 shots of Don all night"
+        ],
+        [
+          "Food",
+          "Everything Bussin food truck"
+        ],
+        [
+          "Where",
+          "113-A Goldsboro St., Wilson"
+        ],
+        [
+          "Entry",
+          "Members free · Guest cover at the door"
+        ]
+      ],
+      "reserve": "https://tally.so/r/RWdAv4?date=2026-12-03"
+    },
+    {
+      "src": "/assets/flyers/feel-good-friday-2026-12-04.webp",
+      "alt": "BRAVAS Bar presents Feel Good Friday's with DJ Mike Wells, 8 PM to 1:00 AM. Ladies free until 11. Overly Loaded food truck on site. 113 Goldsboro St, Wilson NC. Good vibes, great music, great food.",
+      "id": "feel-good-friday-2026-12-04",
+      "date": "2026-12-04",
+      "startsAt": "2026-12-04T20:00:00-05:00",
+      "endsAt": "2026-12-05T01:00:00-05:00",
+      "time": "8 PM–1 AM",
+      "publishAt": "00:00",
+      "title": "Feel Good Friday's with DJ Mike Wells",
+      "pill": "Feel Good Friday's · DJ Mike Wells · 8 PM–1 AM",
+      "lead": "Good vibes, great music, great food. DJ Mike Wells on the ones, ladies free until 11, and the Overly Loaded food truck on site.",
+      "rows": [
+        [
+          "Time",
+          "8:00 PM – 1:00 AM"
+        ],
+        [
+          "Music",
+          "DJ Mike Wells"
+        ],
+        [
+          "Ladies",
+          "Free until 11 PM"
+        ],
+        [
+          "Food",
+          "Overly Loaded food truck"
+        ],
+        [
+          "Where",
+          "113-A Goldsboro St., Wilson"
+        ],
+        [
+          "Entry",
+          "Members free · Guest cover at the door"
+        ]
+      ],
+      "reserve": "https://tally.so/r/RWdAv4?date=2026-12-04"
+    },
+    {
+      "src": "/assets/flyers/vip-saturday-2026-12-05.webp",
+      "alt": "BRAVAS Bar & Lounge presents V.I.P. Saturdays with DJ Ak the Voice, 9 PM to 2:00 AM. Ladies free until 11. For booth or bottle info call or text 252-230-1860. Overly Loaded food truck will be on site. 113 Goldsboro St, Wilson NC.",
+      "id": "vip-saturday-2026-12-05",
+      "date": "2026-12-05",
+      "startsAt": "2026-12-05T21:00:00-05:00",
+      "endsAt": "2026-12-06T02:00:00-05:00",
+      "time": "9 PM–2 AM",
+      "publishAt": "00:00",
+      "title": "V.I.P. Saturday with DJ Ak the Voice",
+      "pill": "V.I.P. Saturday · DJ Ak the Voice · 9 PM–2 AM",
+      "lead": "V.I.P. Saturdays at BRAVAS with DJ Ak the Voice. Ladies free until 11, and the Overly Loaded food truck on site. For booth or bottle info, call or text 252-230-1860.",
+      "rows": [
+        [
+          "Time",
+          "9:00 PM – 2:00 AM"
+        ],
+        [
+          "Music",
+          "DJ Ak the Voice"
+        ],
+        [
+          "Ladies",
+          "Free until 11 PM"
+        ],
+        [
+          "Booths & bottles",
+          "Call/text 252-230-1860"
+        ],
+        [
+          "Food",
+          "Overly Loaded food truck"
+        ],
+        [
+          "Where",
+          "113-A Goldsboro St., Wilson"
+        ],
+        [
+          "Entry",
+          "Members free · Guest cover at the door"
+        ]
+      ],
+      "reserve": "https://tally.so/r/RWdAv4?date=2026-12-05"
     }
   ]
 }
