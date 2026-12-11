@@ -7,7 +7,12 @@ comes from one file: **`assets/flyers/flyers.json`**.
   9:00 AM Eastern, `settings.defaultPublishTime`), that day's flyer becomes
   "Today" on the homepage and calendar. At midnight Eastern it rolls to the next
   day. No uploads, commits or deploys are needed for the regular week.
-* **Tuesdays are closed** unless a dated entry says `"open": true`.
+* **Tuesday is now BRAVAS Tuesday — Live DJ Night** (a normal open night). A day set to `"closed": true` in `weekly` needs a dated entry with `"open": true` to open.
+* **Operating hours live in one place:** the `hours` block of `flyers.json`. Only fill in times that are confirmed (opens, last entry or closes). Last entry is not a closing time.
+* **Never put prices or offers for alcoholic beverages in this file or on a flyer.** The compliance check fails the commit. See `compliance/README.md`.
+* Every new flyer image must also be added to `compliance/image-review.json` after a person has looked at it.
+* Each dated entry gets its own shareable page at `/events/<slug>/`. After editing `flyers.json`, run `node scripts/build-event-pages.js` and commit the new pages.
+* Optional dated fields: `slug`, `category` (live-music, dj, special, food), `performers`, `doorsAt`, `lastEntry`, `performanceStart`, `performanceEnd` (24-hour HH:MM, only if confirmed), `featured`, `additional` (a second event on the same day), `cancelled`, `status`. Leave unknown times out. Ticketing stays `not_available`.
 * Times are 24-hour `HH:MM` in Eastern time (`"09:00"`, `"17:30"`).
 
 ## Replace one day with a special event
@@ -66,5 +71,7 @@ Add `"open": true` to the Tuesday entry, e.g.
 
 ```bash
 node scripts/validate-events.js
-node --test tests/schedule.test.js
+node scripts/compliance-scan.js
+node scripts/build-event-pages.js --check
+node --test tests/schedule.test.js tests/compliance.test.js
 ```

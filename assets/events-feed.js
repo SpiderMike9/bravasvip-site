@@ -18,9 +18,9 @@
   if(!rows.length&&day.time)rows.push(['Hours',day.time]);
   return rows;
  }
- function details(day){
+ function details(day,carry){
   const box=el('div','feature-copy');
-  box.append(el('p','eyebrow','TODAY · '+longDate.format(asDate(day.date)).toUpperCase()+(day.time?' · '+day.time:'')),el('h3','',day.title));
+  box.append(el('p','eyebrow',(carry?'TONIGHT':'TODAY')+' · '+longDate.format(asDate(day.date)).toUpperCase()+(day.time?' · '+day.time:'')),el('h3','',day.title));
   if(day.lead)box.append(el('p','',day.lead));
   const rows=rowsFor(day);
   if(rows.length){const dl=el('dl','flyer-facts');rows.forEach(r=>dl.append(el('dt','',String(r[0])),el('dd','',String(r[1]))));box.append(dl);}
@@ -41,12 +41,12 @@
   }
   update(snap){
    const f=snap.featured,t=snap.today;
-   const sig=JSON.stringify([f&&f.id,f&&f.src,f&&hasFlyer(f),t.open,t.title,t.publishAt]);
+   const sig=JSON.stringify([snap.carryover,f&&f.id,f&&f.src,f&&hasFlyer(f),t.open,t.title,t.publishAt]);
    if(sig===this.sig)return;this.sig=sig;
    if(!this.mounted){this.root.replaceChildren(this.shell);this.mounted=true;}
    this.root.dataset.featured=f?f.id:'';
    if(f){
-    this.status.textContent='TODAY AT BRAVAS';
+    this.status.textContent=snap.carryover?'TONIGHT AT BRAVAS':'TODAY AT BRAVAS';
     const slide=el('article','event-feature flyer-slide');slide.dataset.eventId=f.id;
     if(hasFlyer(f)){
      const a=el('a','flyer');a.href=f.src;a.target='_blank';a.rel='noopener';a.setAttribute('aria-label','Open full flyer: '+f.title);
@@ -54,7 +54,7 @@
      img.addEventListener('error',()=>{failed.add(f.src);render();});
      a.append(img);slide.append(a);
     }else slide.classList.add('flyer-text-only');
-    slide.append(details(f));this.stage.replaceChildren(slide);
+    slide.append(details(f,snap.carryover));this.stage.replaceChildren(slide);
    }else{
     let msg;
     if(!t.open){this.status.textContent='CLOSED TODAY';msg=(t.source==='closure'&&t.title!=='Closed'?t.title.replace(/[.!]+$/,''):'BRAVAS is closed today')+'. See the calendar for our next night.';}

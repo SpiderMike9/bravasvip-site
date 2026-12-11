@@ -1,9 +1,9 @@
 name: Validate event calendar
 on:
   push:
-    paths: ['assets/flyers/**', 'assets/bravas-schedule.js', 'scripts/validate-events.js', 'tests/**']
+    paths: ['assets/**', 'events/**', 'compliance/**', 'scripts/**', 'tests/**', '_redirects', 'index.html', 'membership/**', 'sitemap.xml']
   pull_request:
-    paths: ['assets/flyers/**', 'assets/bravas-schedule.js', 'scripts/validate-events.js', 'tests/**']
+    paths: ['assets/**', 'events/**', 'compliance/**', 'scripts/**', 'tests/**', '_redirects', 'index.html', 'membership/**', 'sitemap.xml']
   workflow_dispatch:
 jobs:
   validate:
@@ -15,5 +15,9 @@ jobs:
           node-version: 20
       - name: Check flyers.json (dates, times, duplicates, Tuesdays, flyer files)
         run: node scripts/validate-events.js
-      - name: Schedule logic tests
-        run: node --test tests/schedule.test.js
+      - name: Compliance gate (drink-promotion wording, flyer review records, quarantine)
+        run: node scripts/compliance-scan.js
+      - name: Event pages are in sync with flyers.json
+        run: node scripts/build-event-pages.js --check
+      - name: Schedule, compliance and protected-record tests
+        run: node --test tests/schedule.test.js tests/compliance.test.js
