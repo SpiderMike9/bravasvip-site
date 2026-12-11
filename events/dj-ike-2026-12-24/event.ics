@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//BRAVAS//Entertainment Calendar//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:dj-ike-2026-12-24@bravasvip.com
+DTSTAMP:20261224T000000Z
+SUMMARY:Christmas Eve with DJ Ike
+DTSTART;VALUE=DATE:20261224
+DTEND;VALUE=DATE:20261225
+LOCATION:BRAVAS\, 113-A Goldsboro St.\, Wilson\, NC
+DESCRIPTION:Spend Christmas Eve at BRAVAS with DJ Ike. Reservations: https://tally.so/r/RWdAv4?date=2026-12-24 Show time to be announced.
+URL:https://bravasvip.com/events/dj-ike-2026-12-24/
+END:VEVENT
+END:VCALENDAR

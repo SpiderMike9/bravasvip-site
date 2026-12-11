@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//BRAVAS//Entertainment Calendar//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:spoken-word-2026-11-18@bravasvip.com
+DTSTAMP:20261118T000000Z
+SUMMARY:Spoken Word Open Mic + 1st Reggae Night
+DTSTART;VALUE=DATE:20261118
+DTEND;VALUE=DATE:20261119
+LOCATION:BRAVAS\, 113-A Goldsboro St.\, Wilson\, NC
+DESCRIPTION:Spoken word open mic and the 1st Reggae Night\, with guest speakers Chris Coleman and Princess. Doors open at 7 PM. Express\, inspire\, connect. Reservations: https://tally.so/r/RWdAv4?date=2026-11-18 Show time to be announced.
+URL:https://bravasvip.com/events/spoken-word-2026-11-18/
+END:VEVENT
+END:VCALENDAR

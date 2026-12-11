@@ -4,6 +4,7 @@ const test=require('node:test'),assert=require('node:assert/strict');
 const fs=require('fs'),path=require('path');
 const S=require('../assets/bravas-schedule.js');
 const live=JSON.parse(fs.readFileSync(path.join(__dirname,'../assets/flyers/flyers.json'),'utf8'));
+const REG=S.artistMap(JSON.parse(fs.readFileSync(path.join(__dirname,'../assets/artists/artists.json'),'utf8')));
 const feed=extra=>Object.assign({},live,{flyers:extra||[]});
 /* Instant for an Eastern wall-clock time; offsetHours is 5 in winter (EST), 4 in summer (EDT). */
 const et=(y,mo,d,h,mi,offsetHours=5)=>Date.UTC(y,mo-1,d,h+offsetHours,mi||0);
@@ -25,7 +26,7 @@ test('Tuesday is now an open recurring Live DJ Night with unconfirmed hours', ()
  assert.equal(snap.today.weekday,'tuesday');assert.equal(snap.today.open,true);assert.equal(snap.today.title,'BRAVAS Tuesday — Live DJ Night');
  assert.equal(snap.featured.title,'BRAVAS Tuesday — Live DJ Night');
  assert.equal(snap.today.time,'','no invented opening time');
- assert.deepEqual(snap.today.rows,[['Hours','To be confirmed']]);
+ assert.deepEqual(snap.today.rows,[['Hours','To be confirmed'],['Entertainment','Live DJ Entertainment'],['Featured DJ','To be announced']]);
  assert.doesNotMatch(JSON.stringify(snap.today),/\$2|two-for|happy hour/i);
 });
 
@@ -186,7 +187,7 @@ test('slugs are unique and stable', ()=>{
 });
 
 test('Tyler and DJ Ike records: dates, details and no invented information', ()=>{
- const s=S.compile(live);
+ const s=S.compile(live,{artists:REG});
  const tyler=S.resolveDay(s,'2026-12-14');
  assert.equal(tyler.weekday,'monday');assert.equal(tyler.title,'Live at BRAVAS: An Evening with Tyler');
  assert.equal(tyler.category,'live-music');assert.deepEqual(tyler.performers,['Tyler']);

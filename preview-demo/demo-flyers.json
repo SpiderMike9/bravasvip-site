@@ -1,0 +1,262 @@
+{
+  "_help": "PREVIEW-ONLY DEMO DATA. Fictional. Never copy into assets/flyers/flyers.json.",
+  "settings": {
+    "defaultPublishTime": "09:00",
+    "publishTimes": {}
+  },
+  "weekly": {
+    "monday": {
+      "title": "BRAVAS Monday",
+      "alt": "BRAVAS Monday at the private social lounge in Wilson, NC.",
+      "lead": "A relaxed night at the lounge. Watch the calendar for special live performances.",
+      "rows": [
+        [
+          "Entry",
+          "Members free · Guest cover at the door"
+        ]
+      ]
+    },
+    "tuesday": {
+      "title": "BRAVAS Tuesday — Live DJ Night",
+      "category": "dj",
+      "alt": "BRAVAS Tuesday — Live DJ Night at the private social lounge in Wilson, NC.",
+      "lead": "Your Tuesday night, elevated. Experience live DJ entertainment and the signature BRAVAS atmosphere.",
+      "rows": [
+        [
+          "Entertainment",
+          "Live DJ Entertainment"
+        ],
+        [
+          "Featured DJ",
+          "To be announced"
+        ]
+      ]
+    },
+    "wednesday": {
+      "title": "Spoken Word Wednesday",
+      "src": "/assets/flyers/weekly/spoken-word-wednesday.webp",
+      "alt": "BRAVAS Spoken Word Wednesday flyer: a vintage microphone under a velvet spotlight. Private social lounge, bravasvip.com.",
+      "time": "Shows 7 PM & 10 PM",
+      "lead": "Poets, storytellers and lyricists take the mic.",
+      "rows": [
+        [
+          "Early show",
+          "7:00 – 9:30 PM"
+        ],
+        [
+          "Late show",
+          "10:00 PM – 12:00 AM"
+        ],
+        [
+          "Entry",
+          "Members free · Guest cover at the door"
+        ]
+      ],
+      "category": "special"
+    },
+    "thursday": {
+      "title": "Throwback Thursday",
+      "src": "/assets/flyers/weekly/throwback-thursday.webp",
+      "alt": "BRAVAS Throwback Thursday flyer: a vintage turntable and vinyl records in warm light. Private social lounge, bravasvip.com.",
+      "time": "Shows 7 PM & 10 PM",
+      "lead": "The classics, live. Send the DJ your song.",
+      "rows": [
+        [
+          "Early show",
+          "7:00 – 9:30 PM"
+        ],
+        [
+          "Late show",
+          "10:00 PM – 12:00 AM"
+        ],
+        [
+          "Entry",
+          "Members free · Guest cover at the door"
+        ]
+      ]
+    },
+    "friday": {
+      "title": "Feel Good Friday",
+      "src": "/assets/flyers/weekly/feel-good-friday.webp",
+      "alt": "BRAVAS Feel Good Friday flyer: friends laughing over drinks in a warm, candlelit lounge. Private social lounge, bravasvip.com.",
+      "lead": "Good music, good people. Live DJ entertainment every Friday to start your weekend right.",
+      "rows": [
+        [
+          "Entertainment",
+          "Live DJ Entertainment"
+        ],
+        [
+          "Featured DJ",
+          "To be announced"
+        ],
+        [
+          "Entry",
+          "Members free · Guest cover at the door"
+        ]
+      ],
+      "category": "dj"
+    },
+    "saturday": {
+      "title": "V.I.P. Saturday",
+      "src": "/assets/flyers/weekly/vip-saturday.webp",
+      "alt": "BRAVAS V.I.P. Saturday flyer: a velvet booth, DJ booth and spotlight. Private social lounge, bravasvip.com.",
+      "lead": "Live DJ entertainment every Saturday. Two showcases, one night.",
+      "rows": [
+        [
+          "Entertainment",
+          "Live DJ Entertainment"
+        ],
+        [
+          "Featured DJ",
+          "To be announced"
+        ],
+        [
+          "1st Showcase",
+          "7:00 – 9:00 PM"
+        ],
+        [
+          "2nd Showcase",
+          "10:00 PM – 12:00 AM"
+        ],
+        [
+          "Entry",
+          "Members free · Guest cover at the door"
+        ]
+      ],
+      "category": "dj"
+    },
+    "sunday": {
+      "title": "Sunday Funday Brunch",
+      "src": "/assets/flyers/weekly/sunday-funday-brunch.webp",
+      "alt": "BRAVAS Sunday Funday Brunch flyer: a leather sofa and vinyl record in afternoon sun. Private social lounge, bravasvip.com.",
+      "lead": "Day party inside and out back, with food trucks outside.",
+      "rows": [
+        [
+          "Entry",
+          "Members free · Guest cover at the door"
+        ]
+      ]
+    }
+  },
+  "flyers": [
+    {
+      "date": "2027-01-07",
+      "title": "DEMO B — DJ Ike (evergreen artwork)",
+      "artists": [
+        "dj-ike"
+      ],
+      "category": "dj",
+      "lead": "PREVIEW ONLY. Scheduled with no flyer: the evergreen artist artwork is used automatically.",
+      "ticketing": "not_available",
+      "status": "PUBLISHED"
+    },
+    {
+      "date": "2027-02-05",
+      "title": "DEMO A — Official flyer event",
+      "category": "special",
+      "lead": "PREVIEW ONLY. An official flyer takes priority over artist artwork.",
+      "flyer": {
+        "src": "/preview-demo/demo-official-flyer.webp",
+        "status": "approved",
+        "alt": "Demo placeholder flyer"
+      },
+      "ticketing": "not_available",
+      "status": "PUBLISHED"
+    },
+    {
+      "date": "2027-02-12",
+      "title": "DEMO D — Confirmed event, no artwork",
+      "category": "special",
+      "lead": "PREVIEW ONLY. No flyer and no approved artwork: a branded BRAVAS card is shown, never a broken image.",
+      "ticketing": "not_available",
+      "status": "PUBLISHED"
+    },
+    {
+      "date": "2027-02-19",
+      "title": "DEMO E — Flyer replaced",
+      "artists": [
+        "dj-ike"
+      ],
+      "category": "dj",
+      "lead": "PREVIEW ONLY. A new flyer was uploaded and approved; the previous artwork is kept for rollback.",
+      "flyer": {
+        "src": "/preview-demo/demo-official-flyer.webp",
+        "status": "approved",
+        "previous": [
+          {
+            "src": "/preview-demo/demo-evergreen-dj-ike.webp",
+            "status": "approved"
+          }
+        ]
+      },
+      "ticketing": "not_available",
+      "status": "PUBLISHED"
+    },
+    {
+      "date": "2027-06-10",
+      "title": "DEMO F — Six months out",
+      "category": "special",
+      "lead": "PREVIEW ONLY. Events can be scheduled any distance ahead.",
+      "ticketing": "not_available",
+      "status": "PUBLISHED"
+    },
+    {
+      "date": "2027-12-09",
+      "title": "DEMO F — Twelve months out",
+      "category": "special",
+      "lead": "PREVIEW ONLY. Navigate a year ahead from the month and year selectors.",
+      "ticketing": "not_available",
+      "status": "PUBLISHED"
+    }
+  ],
+  "hours": {
+    "_help": "Central operating hours. Times are America/New_York, 24-hour HH:MM. Fill only what is confirmed: opens, lastEntry (last admission) or closes. Last entry is not a closing time and is not an alcohol-service time. status: confirmed | existing (carried over, unchanged) | unconfirmed.",
+    "days": {
+      "sunday": {
+        "opens": "14:00",
+        "lastEntry": "01:00",
+        "status": "confirmed"
+      },
+      "monday": {
+        "opens": "14:00",
+        "lastEntry": "01:00",
+        "status": "confirmed"
+      },
+      "tuesday": {
+        "status": "unconfirmed"
+      },
+      "wednesday": {
+        "opens": "15:00",
+        "closes": "00:00",
+        "status": "existing"
+      },
+      "thursday": {
+        "opens": "15:00",
+        "closes": "00:00",
+        "status": "existing"
+      },
+      "friday": {
+        "opens": "14:00",
+        "status": "confirmed"
+      },
+      "saturday": {
+        "opens": "14:00",
+        "status": "confirmed"
+      }
+    }
+  },
+  "recurring": [
+    {
+      "id": "demo-fri-dj",
+      "title": "DEMO C — Live DJ Entertainment (Featured DJ to Be Announced)",
+      "freq": "weekly",
+      "weekday": "friday",
+      "from": "2027-01-01",
+      "until": "2027-03-31",
+      "category": "dj",
+      "lead": "PREVIEW ONLY. A recurring DJ night with no artist assigned yet.",
+      "status": "PUBLISHED",
+      "ticketing": "not_available"
+    }
+  ]
+}

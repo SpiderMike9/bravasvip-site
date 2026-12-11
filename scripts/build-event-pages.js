@@ -35,7 +35,8 @@ function page(ev,sh){
  const monthLink='/events/?month='+ev.date.slice(0,7)+'&date='+ev.date+'#calendar';
  const dl=facts.length?'<dl class="bcal-facts bcal-facts--page">'+facts.map(r=>'<dt>'+esc(r[0])+'</dt><dd>'+esc(r[1])+'</dd>').join('')+'</dl>':'';
  const cat=ev.category?'<span class="bcal-badge bcal-badge--'+ev.category+'">'+esc(S.CATEGORY_LABELS[ev.category])+'</span>':'';
- const flyer=ev.src?'<a class="bcal-page-flyer" href="'+esc(ev.src)+'" target="_blank" rel="noopener"><img src="'+esc(ev.src)+'" alt="'+esc(ev.alt||ev.title)+'" width="1122" height="1402" decoding="async"></a>':'';
+ const art=ev.media&&ev.media.src?ev.media:null;
+ const flyer=art?'<a class="bcal-page-flyer" href="'+esc(art.src)+'" target="_blank" rel="noopener"><img src="'+esc(art.src)+'" alt="'+esc(art.alt||ev.alt||ev.title)+'" width="1122" height="1402" decoding="async"></a>':'<div class="bcal-brandcard bcal-brandcard--page" role="img" aria-label="BRAVAS event"><span>BRAVAS</span><small>Wilson, NC</small></div>';
  return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#171014">'
  +'<title>'+esc(ev.title)+' | BRAVAS · Wilson, NC</title><meta name="description" content="'+esc(meta)+'"><link rel="canonical" href="'+url+'">'
  +'<meta property="og:title" content="'+esc(ev.title)+' | BRAVAS"><meta property="og:description" content="'+esc(meta)+'"><meta property="og:type" content="website"><meta property="og:url" content="'+url+'"><meta property="og:image" content="'+esc(img)+'"><meta name="twitter:card" content="summary_large_image">'
@@ -49,17 +50,18 @@ function page(ev,sh){
  +'<h1>'+esc(ev.title)+'</h1>'+cat
  +(ev.performers.length?'<p class="bcal-page-with">With '+esc(ev.performers.join(' & '))+'</p>':'')
  +(ev.lead?'<p class="deck">'+esc(ev.lead)+'</p>':'')+dl+flyer
- +'<div class="bcal-actions bcal-actions--page"><a class="bcal-btn" href="'+esc(ev.reserve)+'">Reserve your seat ↗</a><a class="bcal-link" href="'+monthLink+'">View on the calendar</a><button type="button" class="bcal-link bcal-sharebtn" data-share data-share-title="'+esc(ev.title)+'" hidden>Share this event</button></div>'
+ +'<div class="bcal-actions bcal-actions--page"><a class="bcal-btn" href="'+esc(ev.reserve)+'">Reserve your seat ↗</a><a class="bcal-link" href="'+monthLink+'">View on the calendar</a><a class="bcal-link" href="/events/'+ev.slug+'/event.ics" download>Add to calendar</a><button type="button" class="bcal-link bcal-sharebtn" data-share data-share-title="'+esc(ev.title)+'" hidden>Share this event</button></div>'
  +'<p class="bcal-fine">Reservations are subject to confirmation and capacity. Share link: <a href="'+url+'">'+url+'</a></p>'
  +'</main>'+sh.foot+'<script src="/assets/motion.js" defer></script><script src="/assets/event-page.js" defer></script></body></html>\n';
 }
 function build(){
  const data=JSON.parse(fs.readFileSync(path.join(root,'assets/flyers/flyers.json'),'utf8'));
- const sched=S.compile(data);const sh=shell();const out={};
- Object.keys(sched.bySlug).sort().forEach(slug=>{const ev=S.eventBySlug(sched,slug);if(ev&&ev.open)out['events/'+slug+'/index.html']=page(ev,sh);});
+ const reg=JSON.parse(fs.readFileSync(path.join(root,'assets/artists/artists.json'),'utf8'));const sched=S.compile(data,{artists:S.artistMap(reg)});const sh=shell();const out={};
+ const slugs=Object.keys(sched.bySlug).concat(S.ruleSlugs(sched,sched.rules.reduce((m,r)=>r.from&&r.from<m?r.from:m,'2026-12-01'),730)).sort();
+ slugs.forEach(slug=>{const ev=S.eventBySlug(sched,slug);if(ev&&ev.open){out['events/'+slug+'/index.html']=page(ev,sh);out['events/'+slug+'/event.ics']=S.icsFor(ev);}});
  /* sitemap: keep hand-maintained entries, replace generated event URLs */
  const sm=fs.readFileSync(path.join(root,'sitemap.xml'),'utf8').replace(/<url><loc>https:\/\/bravasvip\.com\/events\/[a-z0-9-]+\/<\/loc><\/url>/g,'');
- const urls=Object.keys(out).map(f=>'<url><loc>'+SITE+'/'+f.replace('index.html','')+'</loc></url>').join('');
+ const urls=Object.keys(out).filter(f=>f.endsWith('index.html')).map(f=>'<url><loc>'+SITE+'/'+f.replace('index.html','')+'</loc></url>').join('');
  out['sitemap.xml']=sm.replace('</urlset>',urls+'</urlset>');
  return out;
 }

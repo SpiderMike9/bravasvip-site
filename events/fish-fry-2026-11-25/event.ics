@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//BRAVAS//Entertainment Calendar//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:fish-fry-2026-11-25@bravasvip.com
+DTSTAMP:20261125T000000Z
+SUMMARY:BRAVAS Fish Fry: Celebrating Fat Daddy's Birthday
+DTSTART;VALUE=DATE:20261125
+DTEND;VALUE=DATE:20261126
+LOCATION:BRAVAS\, 113-A Goldsboro St.\, Wilson\, NC
+DESCRIPTION:Each member gets a free fish plate. Celebrating Fat Daddy's birthday with music by DJ Mike Wells. Overly Loaded food truck on the fish. Reservations: https://tally.so/r/RWdAv4?date=2026-11-25 Show time to be announced.
+URL:https://bravasvip.com/events/fish-fry-2026-11-25/
+END:VEVENT
+END:VCALENDAR

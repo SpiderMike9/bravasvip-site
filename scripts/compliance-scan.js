@@ -45,9 +45,21 @@ const referenced=new Set();
 try{
  const data=JSON.parse(fs.readFileSync(path.join(root,'assets/flyers/flyers.json'),'utf8'));
  Object.values(data.weekly||{}).forEach(w=>{if(w&&w.src)referenced.add(w.src);});
- (data.flyers||[]).forEach(f=>{if(f&&f.src)referenced.add(f.src);});
+ (data.flyers||[]).forEach(f=>{if(f&&f.src)referenced.add(f.src);if(f&&f.flyer&&f.flyer.src)referenced.add(f.flyer.src);});
 }catch(_){}
-const flyerDirs=['assets/flyers','assets/flyers/weekly'];
+const flyerDirs=['assets/flyers','assets/flyers/weekly','assets/artists'].filter(d=>fs.existsSync(path.join(root,d)));
+/* artist media: an artist's likeness may only be marked approved when a person approved the image file too */
+try{
+ const reg=JSON.parse(fs.readFileSync(path.join(root,'assets/artists/artists.json'),'utf8'));
+ (reg.artists||[]).forEach(a=>{
+  const m=a&&a.media;if(!m)return;
+  ['flyer','thumb','portrait'].forEach(k=>{if(m[k]){
+   const e=manifest.images[m[k]];
+   if(!e)fail('assets/artists/artists.json',a.id+': '+m[k]+' has no entry in compliance/image-review.json.');
+   else if(m.approval==='approved'&&e.status!=='approved')fail('assets/artists/artists.json',a.id+': media is marked approved but '+m[k]+' is not "approved" in compliance/image-review.json. Management must approve the likeness first.');
+  }});
+ });
+}catch(_){}
 const onDisk=[];
 flyerDirs.forEach(d=>fs.readdirSync(path.join(root,d)).forEach(n=>{if(/\.(png|jpe?g|webp)$/i.test(n))onDisk.push('/'+d+'/'+n);}));
 /* every flyer file that is publicly served (even if unreferenced) must be reviewed */

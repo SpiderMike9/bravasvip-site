@@ -120,3 +120,17 @@
 .bcal-eventpage .bcal-btn{background:#442535;border-color:#442535;color:#f4efe7!important}
 .bcal-eventpage .bcal-link{background:none;border:0;border-bottom:1px solid #9a7c55;color:#171014;cursor:pointer;padding:12px 0 4px;font:inherit;font-size:11px;font-weight:700}
 .bcal-eventpage .bcal-fine{color:#6f6565;overflow-wrap:anywhere}
+
+/* ---- artwork thumbnails, branded fallback card, roster (addendum) ---- */
+.bcal-card-head{display:flex;gap:14px;align-items:flex-start}
+.bcal-card-headbody{min-width:0;flex:1}
+.bcal-thumb{flex:0 0 72px;width:72px;height:72px;border:1px solid rgba(200,169,106,.3);background:#0b0b0b;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.bcal-thumb img{display:block;width:100%;height:100%;object-fit:contain}
+.bcal-brandcard{width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,#15110b,#050505);color:#c8a96a;font-family:var(--bcal-display,Georgia,serif);letter-spacing:.18em;font-size:11px;text-align:center}
+.bcal-brandcard--page{width:min(360px,100%);height:auto;aspect-ratio:4/5;flex-direction:column;gap:8px;border:1px solid rgba(200,169,106,.35);font-size:22px;margin:0 0 24px}
+.bcal-brandcard--page small{font-size:11px;letter-spacing:.3em;color:#a89c85}
+.bcal-roster{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.bcal-roster-item{display:flex;gap:14px;align-items:center;border:1px solid rgba(200,169,106,.25);padding:14px;background:#0b0b0b}
+.bcal-roster-name{margin:0 0 4px;font-size:18px;color:#f3ece0}
+.bcal-roster-next{margin:0;font-size:13px;color:#e5ddcf}
+@media(max-width:640px){.bcal-thumb{flex-basis:56px;width:56px;height:56px}.bcal-roster{grid-template-columns:1fr}}

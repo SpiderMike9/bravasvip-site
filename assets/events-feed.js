@@ -114,7 +114,8 @@
   if(loading)return;loading=true;
   try{
    const r=await fetch(FEED,{cache:'no-cache'});if(!r.ok)throw Error('Feed unavailable ('+r.status+')');
-   const data=await r.json();const next=S.compile(data);
+   let reg={};try{const ar=await fetch('/assets/artists/artists.json',{cache:'no-cache'});if(ar.ok)reg=await ar.json();}catch(_){}
+   const data=await r.json();const next=S.compile(data,{artists:S.artistMap(reg)});
    if(next.errors.length&&JSON.stringify(next.errors)!==JSON.stringify(sched&&sched.errors))console.warn('BRAVAS flyers.json problems (fix in GitHub):\n- '+next.errors.join('\n- '));
    sched=next;render();
   }catch(e){console.warn('BRAVAS events feed:',e.message);/* keep HTML fallback or last good feed */}

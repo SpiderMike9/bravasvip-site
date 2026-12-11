@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//BRAVAS//Entertainment Calendar//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:throwback-2026-11-19@bravasvip.com
+DTSTAMP:20261119T000000Z
+SUMMARY:Throwback Thursday's with DJ Teebatts
+DTSTART;VALUE=DATE:20261119
+DTEND;VALUE=DATE:20261120
+LOCATION:BRAVAS\, 113-A Goldsboro St.\, Wilson\, NC
+DESCRIPTION:Throwback Thursday's with DJ Teebatts. Overly Loaded food truck will be on site. Reservations: https://tally.so/r/RWdAv4?date=2026-11-19 Show time to be announced.
+URL:https://bravasvip.com/events/throwback-2026-11-19/
+END:VEVENT
+END:VCALENDAR

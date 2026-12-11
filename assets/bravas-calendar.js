@@ -4,7 +4,10 @@
 (()=>{
  'use strict';
  const S=window.BravasSchedule;if(!S)return;
- const FEED='/assets/flyers/flyers.json';
+ const host=document.querySelector('[data-bravas-calendar][data-demo]');
+ const DEMO=!!host&&/^\/preview-demo\/[a-z0-9-]+\.json$/.test(host.dataset.feed||'');
+ const FEED=DEMO?host.dataset.feed:'/assets/flyers/flyers.json';
+ const ARTISTS=DEMO&&/^\/preview-demo\/[a-z0-9-]+\.json$/.test(host.dataset.artists||'')?host.dataset.artists:'/assets/artists/artists.json';
  const MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
  const WEEK=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
  const fmt=new Intl.DateTimeFormat('en-US',{timeZone:'UTC',weekday:'long',month:'long',day:'numeric',year:'numeric'});
@@ -13,7 +16,7 @@
  const pad=n=>String(n).padStart(2,'0');
  const ymd=(y,m,d)=>y+'-'+pad(m+1)+'-'+pad(d);
  const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined&&text!==null)n.textContent=text;return n;};
- const pageUrl=slug=>'/events/'+slug+'/';
+ const pageUrl=slug=>DEMO?'/preview-demo/#'+slug:'/events/'+slug+'/';
  let sched=null;
 
  /* ---------- shared pieces ---------- */
@@ -21,6 +24,18 @@
  function factList(day){
   const f=S.facts(day);if(!f.length)return null;
   const dl=el('dl','bcal-facts');f.forEach(r=>{dl.append(el('dt','',r[0]),el('dd','',r[1]));});return dl;
+ }
+ /* Artwork thumbnail. Contained (never cropped), small, and always falls back to the branded BRAVAS card. */
+ function brandCard(cls){const b=el('div','bcal-brandcard '+(cls||''));b.setAttribute('role','img');b.setAttribute('aria-label','BRAVAS');b.append(el('span','','BRAVAS'));return b;}
+ function thumb(day){
+  const m=day.media;
+  const wrap=el('div','bcal-thumb bcal-thumb--'+(m?m.kind:'branded-card'));
+  if(m&&m.thumb){
+   const im=el('img','');im.src=m.thumb;im.alt=m.alt||'';im.loading='lazy';im.width=96;im.height=96;im.decoding='async';
+   im.addEventListener('error',()=>{wrap.replaceChildren(brandCard());});
+   wrap.append(im);
+  }else wrap.append(brandCard());
+  return wrap;
  }
  function eventCard(day,opts){
   opts=opts||{};
@@ -30,16 +45,17 @@
   top.append(el('span','bcal-kind',recurring?'Every '+day.dayName:(day.featuredEvent?'Featured':'Special event')));
   const b=badge(day.category);if(b)top.append(b);
   card.append(top);
+  const head=el('div','bcal-card-head');head.append(thumb(day));const hb=el('div','bcal-card-headbody');head.append(hb);card.append(head);
   const h=el('h3','bcal-card-title');
   if(day.slug){const a=el('a','',day.title);a.href=pageUrl(day.slug);h.append(a);}else h.textContent=day.title;
-  card.append(h);
-  if(opts.showDate)card.append(el('p','bcal-card-date',fmt.format(asDate(day.date))));
-  if(day.performers&&day.performers.length)card.append(el('p','bcal-card-with','With '+day.performers.join(' & ')));
+  hb.append(h);
+  if(opts.showDate)hb.append(el('p','bcal-card-date',fmt.format(asDate(day.date))));
+  if(day.performers&&day.performers.length)hb.append(el('p','bcal-card-with','With '+day.performers.join(' & ')));
   if(day.lead)card.append(el('p','bcal-card-lead',day.lead));
   const fl=factList(day);if(fl)card.append(fl);
   const acts=el('div','bcal-actions');
   const r=el('a','bcal-btn','Reserve your seat');r.href=day.reserve;r.setAttribute('aria-label','Reserve your seat for '+day.title+' on '+fmtShort.format(asDate(day.date)));acts.append(r);
-  if(day.slug){const v=el('a','bcal-link','Event details');v.href=pageUrl(day.slug);acts.append(v);}
+  if(day.slug){const v=el('a','bcal-link','Event details');v.href=pageUrl(day.slug);acts.append(v);if(!DEMO){const c=el('a','bcal-link','Add to calendar');c.href=pageUrl(day.slug)+'event.ics';c.setAttribute('download','');c.setAttribute('aria-label','Add '+day.title+' on '+fmtShort.format(asDate(day.date))+' to your calendar');acts.append(c);}}
   card.append(acts);
   card.append(el('p','bcal-fine','Reservations are subject to confirmation and capacity.'));
   return card;
@@ -101,18 +117,16 @@
    if(f.lead)left.append(el('p','bcal-card-lead',f.lead));
    const acts=el('div','bcal-actions');const r=el('a','bcal-btn','Reserve your seat');r.href=f.reserve;const v=el('a','bcal-link','Event details');v.href=pageUrl(f.slug);acts.append(r,v);left.append(acts);
    inner.append(left);
-   if(f.src){const im=el('img','bcal-featured-img');im.src=f.src;im.alt=f.alt||f.title;im.loading='lazy';im.width=480;im.height=600;inner.append(im);}
+   if(f.media&&f.media.src){const im=el('img','bcal-featured-img');im.src=f.media.src;im.alt=f.media.alt||f.alt||f.title;im.addEventListener('error',()=>im.remove());im.loading='lazy';im.width=480;im.height=600;inner.append(im);}
    wrap.append(inner);return wrap;
   }
   /* Published specials from today on (dated + additional), soonest first. */
   upcoming(today){
    const days=[];
-   const dates=new Set(Object.keys(sched.byDate).concat(Object.keys(sched.extrasByDate)));
-   [...dates].sort().forEach(date=>{
-    if(date<today)return;
-    const ev=S.eventsOn(sched,date);
+   for(let i=0;i<400;i++){
+    const ev=S.eventsOn(sched,S.addDays(today,i));
     ev.specials.forEach(x=>{if(x.open&&x.slug)days.push(x);});
-   });
+   }
    return days;
   }
   controls(){
@@ -280,24 +294,44 @@
    n.replaceChildren(frag);
   });
  }
+ function renderRoster(root){
+  const list=Object.values(sched.artists||{}).filter(a=>a&&a.active!==false);
+  const today=S.easternNow(Date.now()).date;
+  const frag=document.createDocumentFragment();
+  const g=el('ul','bcal-roster');
+  list.forEach(a=>{
+   const li=el('li','bcal-roster-item');
+   const m=a.media&&a.media.approval==='approved'&&S.safeMedia(a.media.thumb||a.media.flyer)?a.media:null;
+   const t=el('div','bcal-thumb bcal-thumb--artist');
+   if(m){const im=el('img','');im.src=m.thumb||m.flyer;im.alt=a.name;im.loading='lazy';im.width=96;im.height=96;im.addEventListener('error',()=>t.replaceChildren(brandCard()));t.append(im);}else t.append(brandCard());
+   const body=el('div','bcal-roster-body');body.append(el('h3','bcal-roster-name',a.name));
+   const next=S.artistAppearances(sched,a.id,today,365)[0];
+   if(next){const p=el('p','bcal-roster-next','Next at BRAVAS: ');const l=el('a','',fmtShort.format(asDate(next.date)));l.href=pageUrl(next.slug);p.append(l);body.append(p);}
+   else body.append(el('p','bcal-roster-next','Dates to be announced'));
+   li.append(t,body);g.append(li);
+  });
+  frag.append(g);root.replaceChildren(frag);
+ }
  const cals=[...document.querySelectorAll('[data-bravas-calendar]')].map(r=>new Calendar(r));
  const weeks=[...document.querySelectorAll('[data-this-week]')];
+ const rosters=[...document.querySelectorAll('[data-roster]')];
  let loading=false,lastSig='';
- function renderAll(){if(!sched)return;fillHours();cals.forEach(c=>c.render());weeks.forEach(renderThisWeek);}
+ function renderAll(){if(!sched)return;fillHours();cals.forEach(c=>c.render());weeks.forEach(renderThisWeek);rosters.forEach(renderRoster);}
  async function refresh(){
   if(loading)return;loading=true;
   try{
    const r=await fetch(FEED,{cache:'no-cache'});if(!r.ok)throw Error('Feed unavailable ('+r.status+')');
    const text=await r.text();const sig=text.length+':'+text.slice(0,2000)+text.slice(-2000)+S.easternNow(Date.now()).date;
    if(sched&&sig===lastSig)return;/* nothing changed: leave the page (and the visitor's focus) alone */
-   lastSig=sig;sched=S.compile(JSON.parse(text));
+   lastSig=sig;let reg={};try{const ar=await fetch(ARTISTS,{cache:'no-cache'});if(ar.ok)reg=await ar.json();}catch(_){}
+   sched=S.compile(JSON.parse(text),{artists:S.artistMap(reg)});
    const keep=document.activeElement&&document.activeElement.dataset?document.activeElement.dataset.date:null;
    cals.forEach(c=>{if(keep&&c.root.contains(document.activeElement))c.focusDate=keep;});
    renderAll();
   }catch(e){console.warn('BRAVAS calendar:',e.message);}
   finally{loading=false;}
  }
- if(cals.length||weeks.length||document.querySelector('[data-hours-day],[data-hours-summary]')){
+ if(cals.length||weeks.length||rosters.length||document.querySelector('[data-hours-day],[data-hours-summary]')){
   refresh();
   /* Re-render at Eastern midnight so "today" and the week strip roll over, even on a page left open. */
   setInterval(()=>{if(!document.hidden)refresh();},5*60000);

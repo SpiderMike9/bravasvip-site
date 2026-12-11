@@ -53,9 +53,10 @@ test('protected Overly Loaded records are untouched', ()=>{
 });
 test('every blocked or unpublished status stays off the public pages', ()=>{
  const gen=require('../scripts/build-event-pages.js').build();
- const slugs=Object.keys(gen).filter(k=>k!=='sitemap.xml');
+ const slugs=Object.keys(gen).filter(k=>k.endsWith('index.html'));
  const sched=S.compile(live);
  assert.equal(slugs.length,Object.keys(sched.bySlug).length);
+ assert.equal(Object.keys(gen).filter(k=>k.endsWith('.ics')).length,slugs.length,'one calendar file per event page');
  live.flyers.filter(f=>f.status&&f.status!=='PUBLISHED').forEach(f=>assert.ok(!slugs.some(s=>s.includes(S.slugOf(f))),'unpublished event got a page'));
 });
 test('generated event pages and sitemap are in sync with flyers.json', ()=>{
@@ -79,4 +80,12 @@ test('no stale "closed Tuesday" or "Members Monday" messaging remains on public 
  const files=['index.html','events/index.html','membership/index.html','live/index.html','menu/index.html','assets/flyers/flyers.json','assets/events-feed.js','assets/bravas-calendar.js'];
  files.forEach(f=>{const t=fs.readFileSync(path.join(root,f),'utf8');
   assert.doesNotMatch(t,/closed tuesdays?|tuesday:\s*closed|members monday/i,f);});
+});
+test('preview-demo is labeled, noindexed, hostname-guarded and never leaks into the public feed or sitemap', ()=>{
+ const demo=fs.readFileSync(path.join(root,'preview-demo/index.html'),'utf8');
+ assert.match(demo,/noindex,nofollow/);assert.match(demo,/PREVIEW ONLY/);assert.match(demo,/bravasvip\\\.com\$/);
+ assert.doesNotMatch(fs.readFileSync(path.join(root,'sitemap.xml'),'utf8'),/preview-demo/);
+ ['assets/flyers/flyers.json','assets/artists/artists.json'].forEach(f=>assert.doesNotMatch(fs.readFileSync(path.join(root,f),'utf8'),/preview-demo/,f));
+ const bad=S.validate(Object.assign({},live,{flyers:[{date:'2027-03-04',title:'X',flyer:{src:'/preview-demo/demo-official-flyer.webp',status:'approved'},ticketing:'not_available'}]}),{publicFeed:true,assetExists:()=>true}).errors.join();
+ assert.match(bad,/preview-demo/);
 });

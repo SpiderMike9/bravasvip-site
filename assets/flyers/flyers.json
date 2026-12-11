@@ -21,7 +21,16 @@
       "category": "dj",
       "alt": "BRAVAS Tuesday — Live DJ Night at the private social lounge in Wilson, NC.",
       "lead": "Your Tuesday night, elevated. Experience live DJ entertainment and the signature BRAVAS atmosphere.",
-      "rows": []
+      "rows": [
+        [
+          "Entertainment",
+          "Live DJ Entertainment"
+        ],
+        [
+          "Featured DJ",
+          "To be announced"
+        ]
+      ]
     },
     "wednesday": {
       "title": "Spoken Word Wednesday",
@@ -73,6 +82,14 @@
       "lead": "Good music, good people. Live DJ entertainment every Friday to start your weekend right.",
       "rows": [
         [
+          "Entertainment",
+          "Live DJ Entertainment"
+        ],
+        [
+          "Featured DJ",
+          "To be announced"
+        ],
+        [
           "Entry",
           "Members free · Guest cover at the door"
         ]
@@ -85,6 +102,14 @@
       "alt": "BRAVAS V.I.P. Saturday flyer: a velvet booth, DJ booth and spotlight. Private social lounge, bravasvip.com.",
       "lead": "Live DJ entertainment every Saturday. Two showcases, one night.",
       "rows": [
+        [
+          "Entertainment",
+          "Live DJ Entertainment"
+        ],
+        [
+          "Featured DJ",
+          "To be announced"
+        ],
         [
           "1st Showcase",
           "7:00 – 9:00 PM"
@@ -728,9 +753,6 @@
       "slug": "dj-ike-2026-12-24",
       "title": "Christmas Eve with DJ Ike",
       "category": "dj",
-      "performers": [
-        "DJ Ike"
-      ],
       "alt": "Christmas Eve with DJ Ike, 2026-12-24.",
       "lead": "Spend Christmas Eve at BRAVAS with DJ Ike.",
       "rows": [
@@ -748,7 +770,10 @@
         ]
       ],
       "ticketing": "not_available",
-      "status": "PUBLISHED"
+      "status": "PUBLISHED",
+      "artists": [
+        "dj-ike"
+      ]
     },
     {
       "date": "2027-01-07",
@@ -756,9 +781,6 @@
       "slug": "dj-ike-2027-01-07",
       "title": "Throwback Thursday with DJ Ike",
       "category": "dj",
-      "performers": [
-        "DJ Ike"
-      ],
       "alt": "Throwback Thursday with DJ Ike, 2027-01-07.",
       "lead": "DJ Ike behind the decks for Throwback Thursday at BRAVAS.",
       "rows": [
@@ -772,7 +794,10 @@
         ]
       ],
       "ticketing": "not_available",
-      "status": "PUBLISHED"
+      "status": "PUBLISHED",
+      "artists": [
+        "dj-ike"
+      ]
     },
     {
       "date": "2027-01-14",
@@ -780,9 +805,6 @@
       "slug": "dj-ike-2027-01-14",
       "title": "Throwback Thursday with DJ Ike",
       "category": "dj",
-      "performers": [
-        "DJ Ike"
-      ],
       "alt": "Throwback Thursday with DJ Ike, 2027-01-14.",
       "lead": "DJ Ike behind the decks for Throwback Thursday at BRAVAS.",
       "rows": [
@@ -796,7 +818,10 @@
         ]
       ],
       "ticketing": "not_available",
-      "status": "PUBLISHED"
+      "status": "PUBLISHED",
+      "artists": [
+        "dj-ike"
+      ]
     },
     {
       "date": "2027-01-21",
@@ -804,9 +829,6 @@
       "slug": "dj-ike-2027-01-21",
       "title": "Throwback Thursday with DJ Ike",
       "category": "dj",
-      "performers": [
-        "DJ Ike"
-      ],
       "alt": "Throwback Thursday with DJ Ike, 2027-01-21.",
       "lead": "DJ Ike behind the decks for Throwback Thursday at BRAVAS.",
       "rows": [
@@ -820,7 +842,10 @@
         ]
       ],
       "ticketing": "not_available",
-      "status": "PUBLISHED"
+      "status": "PUBLISHED",
+      "artists": [
+        "dj-ike"
+      ]
     },
     {
       "date": "2027-01-28",
@@ -828,9 +853,6 @@
       "slug": "dj-ike-2027-01-28",
       "title": "Throwback Thursday with DJ Ike",
       "category": "dj",
-      "performers": [
-        "DJ Ike"
-      ],
       "alt": "Throwback Thursday with DJ Ike, 2027-01-28.",
       "lead": "DJ Ike behind the decks for Throwback Thursday at BRAVAS.",
       "rows": [
@@ -844,7 +866,10 @@
         ]
       ],
       "ticketing": "not_available",
-      "status": "PUBLISHED"
+      "status": "PUBLISHED",
+      "artists": [
+        "dj-ike"
+      ]
     }
   ],
   "hours": {
