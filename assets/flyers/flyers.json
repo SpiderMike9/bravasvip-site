@@ -681,6 +681,43 @@
         ]
       ],
       "reserve": "https://tally.so/r/RWdAv4?date=2026-12-05"
+    },
+    {
+      "src": "/assets/flyers/jj-lewis-birthday-2026-12-11.webp",
+      "alt": "BRAVAS Bar & Tavern presents J.J. Lewis Birthday Celebration, Friday December 11. Music by DJ Juice. Free food for all members, first come first serve: steak, mac and cheese, salad. Fight viewing: Tyson Fury vs Anthony Joshua and Deontay Wilder vs Martin Bakole. For bottle service contact 252-230-1860. 113 Goldsboro St, Wilson NC.",
+      "id": "jj-lewis-birthday-2026-12-11",
+      "date": "2026-12-11",
+      "publishAt": "00:00",
+      "title": "J.J. Lewis Birthday Celebration with DJ Juice",
+      "pill": "J.J. Lewis Birthday · DJ Juice · Fight Viewing",
+      "lead": "Join us for J.J. Lewis's birthday celebration with music by DJ Juice. Free food for all members, first come first serve: steak, mac and cheese and salad. Live fight viewing: Fury vs Joshua and Wilder vs Bakole.",
+      "rows": [
+        [
+          "Music",
+          "DJ Juice"
+        ],
+        [
+          "Members",
+          "Free food, first come first serve"
+        ],
+        [
+          "Menu",
+          "Steak · Mac and cheese · Salad"
+        ],
+        [
+          "Fights",
+          "Fury vs Joshua · Wilder vs Bakole"
+        ],
+        [
+          "Bottle service",
+          "Call/text 252-230-1860"
+        ],
+        [
+          "Where",
+          "113-A Goldsboro St., Wilson"
+        ]
+      ],
+      "reserve": "https://tally.so/r/RWdAv4?date=2026-12-11"
     }
   ]
 }
