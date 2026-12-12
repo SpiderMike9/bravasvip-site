@@ -47,6 +47,7 @@
   const pos=new Map();final.forEach((f,i)=>{if(f&&f.id)pos.set(f.id,i);});
   feed.flyers.forEach(f=>{
    if(gone.has(f.id))return;
+   if(!pos.has(f.id)&&/^site-/.test(f.id)&&final.some(x=>x&&x.date===f.date&&!x.id))return;/* imported copy of a static entry that has no id */
    if(pos.has(f.id)){
     if(!f.edited)return;/* untouched imported events keep their reviewed static copy */
     const base=Object.assign({},final[pos.get(f.id)]);
