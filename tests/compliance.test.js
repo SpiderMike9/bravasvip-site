@@ -66,17 +66,18 @@ test('public hours text matches the approved production hours on every page', ()
  const L=d=>S.hoursLabel(sched.hours[d]);
  assert.equal(L('monday'),'3 PM \u2013 12 AM');assert.equal(L('saturday'),'3 PM \u2013 1 AM');
  const home=fs.readFileSync(path.join(root,'index.html'),'utf8');
- assert.ok(home.includes('Mon, Wed\u2013Fri & Sun · 3 PM\u2013midnight<br>Saturday · 3 PM\u20131 AM<br>Closed Tuesday'),'home hours');
+ assert.ok(home.includes('Mon, Wed\u2013Fri & Sun · 3 PM\u2013midnight<br>Saturday · 3 PM\u20131 AM<br>Tuesday · Hours coming soon'),'home hours');
  const mem=fs.readFileSync(path.join(root,'membership/index.html'),'utf8');
- assert.match(mem,/Monday: 3 PM \u2013 12 AM \(Members Monday\)<br>Tuesday: Closed<br>Wednesday \u2013 Friday: 3 PM \u2013 12 AM<br>Saturday: 3 PM \u2013 1 AM/);
+ assert.match(mem,/Monday: 3 PM \u2013 12 AM \(Members Monday\)<br>Tuesday: Hours coming soon<br>Wednesday \u2013 Friday: 3 PM \u2013 12 AM<br>Saturday: 3 PM \u2013 1 AM/);
 });
-test('Tuesday is shown as closed and no Tuesday promotion exists on public pages', ()=>{
+test('Tuesday is shown as open with neutral wording and no Tuesday promotion exists on public pages', ()=>{
  const files=['index.html','events/index.html','membership/index.html','live/index.html','menu/index.html','assets/flyers/flyers.json','assets/events-feed.js','assets/bravas-calendar.js'];
  files.forEach(f=>{const t=fs.readFileSync(path.join(root,f),'utf8');
   assert.doesNotMatch(t,/BRAVAS Tuesday|\$2 Tuesday/i,f);});
- assert.match(fs.readFileSync(path.join(root,'events/index.html'),'utf8'),/Closed Tuesdays/);
- assert.match(fs.readFileSync(path.join(root,'index.html'),'utf8'),/Closed Tuesday/);
- assert.match(fs.readFileSync(path.join(root,'membership/index.html'),'utf8'),/Tuesday: Closed/);
+ assert.match(fs.readFileSync(path.join(root,'events/index.html'),'utf8'),/Tuesday Entertainment/);
+ assert.doesNotMatch(fs.readFileSync(path.join(root,'events/index.html'),'utf8'),/Closed Tuesdays/);
+ assert.match(fs.readFileSync(path.join(root,'index.html'),'utf8'),/Tuesday · Hours coming soon/);
+ assert.match(fs.readFileSync(path.join(root,'membership/index.html'),'utf8'),/Tuesday: Hours coming soon/);
 });
 test('food-truck information survives independently of promotional artwork', ()=>{
  const fx=JSON.parse(fs.readFileSync(path.join(__dirname,'fixtures/protected-overly-loaded.json'),'utf8')).records;

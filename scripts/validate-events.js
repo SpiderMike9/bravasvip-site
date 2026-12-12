@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* Checks assets/flyers/flyers.json: dates, times, duplicate dates, Tuesday openings, missing flyer files.
+/* Checks assets/flyers/flyers.json: dates, times, duplicate dates, openings on normally closed days, missing flyer files.
    Run: node scripts/validate-events.js   (exit code 1 when something needs fixing) */
 'use strict';
 const fs=require('fs'),path=require('path');

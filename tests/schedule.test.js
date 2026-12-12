@@ -20,15 +20,19 @@ test('all six regular days resolve to the weekly lineup and flyer', ()=>{
  }
 });
 
-test('Tuesday stays closed unless management approves otherwise', ()=>{
+test('Tuesday is an operating day with neutral wording until management confirms the theme and hours', ()=>{
  const s=S.compile(feed());
  const snap=S.snapshot(s,et(2026,11,24,20,0),7);
- assert.equal(snap.today.weekday,'tuesday');assert.equal(snap.today.open,false);
- assert.equal(snap.featured,null,'nothing featured on a closed Tuesday');
- assert.equal(S.resolveDay(s,'2026-12-01').open,false);assert.equal(S.resolveDay(s,'2027-06-01').open,false,'every future Tuesday');
- assert.equal(live.weekly.tuesday.closed,true);
+ assert.equal(snap.today.weekday,'tuesday');assert.equal(snap.today.open,true);
+ assert.equal(S.resolveDay(s,'2026-12-01').open,true);assert.equal(S.resolveDay(s,'2027-06-01').open,true,'every future Tuesday');
+ assert.equal(live.weekly.tuesday.closed,undefined);
+ assert.match(S.resolveDay(s,'2026-12-01').title,/Tuesday Entertainment/);
+ assert.match(S.resolveDay(s,'2026-12-01').title,/Details Coming Soon/);
+ assert.equal(S.hoursLabel(s.hours.tuesday),'Hours to be confirmed','no invented hours');
+ assert.doesNotMatch(JSON.stringify(live.weekly.tuesday),/\d\s?(AM|PM)|DJ|\$/i,'no invented times, entertainers or prices');
  assert.doesNotMatch(JSON.stringify(live),/BRAVAS Tuesday|\$2 Tuesday/);
 });
+
 
 test('publish time: hidden at 8:59 AM ET, featured at 9:00 AM ET', ()=>{
  const s=S.compile(feed());
@@ -146,7 +150,7 @@ test('operating hours come from one config (the production hours) and never inve
  const s=S.compile(feed());
  const label=d=>S.hoursLabel(s.hours[d]);
  ['sunday','monday','wednesday','thursday','friday'].forEach(d=>assert.equal(label(d),'3 PM \u2013 12 AM',d));
- assert.equal(label('tuesday'),'Closed');
+ assert.equal(label('tuesday'),'Hours to be confirmed');
  assert.equal(label('saturday'),'3 PM \u2013 1 AM');
  assert.equal(S.resolveDay(s,'2026-12-18').time,'3 PM\u201312 AM');
  assert.equal(S.resolveDay(s,'2026-12-19').time,'3 PM\u20131 AM');
@@ -194,4 +198,12 @@ test('Tyler and DJ Ike records: dates, details and no invented information', ()=
  assert.match(S.resolveDay(s,'2026-12-24').title,/Christmas Eve/);
  assert.equal(S.resolveDay(s,'2026-12-31').performers.length,0,'no DJ assigned to unconfirmed dates');
  assert.equal(S.resolveDay(s,'2027-01-02').weekday,'saturday','year transition');
+});
+
+test('a dated event on a Tuesday needs no special flag and shows like any other night', ()=>{
+ const f=feed([{date:'2026-12-15',title:'Tuesday Live Music',startsAt:'2026-12-15T20:00:00-05:00',endsAt:'2026-12-15T23:00:00-05:00',time:'8 PM\u201311 PM'}]);
+ assert.deepEqual(S.validate(f).errors,[]);
+ const d=S.resolveDay(S.compile(f),'2026-12-15');
+ assert.equal(d.open,true);assert.equal(d.title,'Tuesday Live Music');
+ assert.equal(S.resolveDay(S.compile(f),'2026-12-22').open,true,'other Tuesdays stay open');
 });

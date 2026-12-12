@@ -7,7 +7,7 @@ comes from one file: **`assets/flyers/flyers.json`**.
   9:00 AM Eastern, `settings.defaultPublishTime`), that day's flyer becomes
   "Today" on the homepage and calendar. At midnight Eastern it rolls to the next
   day. No uploads, commits or deploys are needed for the regular week.
-* **Tuesday stays closed** unless management explicitly approves otherwise. A day set to `"closed": true` in `weekly` needs a dated entry with `"open": true` to open.
+* **Tuesday is open** (updated Dec 12, 2026). Its theme and hours are shown as "Details Coming Soon" until management confirms them. Any day can still be set to `"closed": true` in `weekly`; that day then needs a dated entry with `"open": true` to open.
 * **Operating hours live in one place:** the `hours` block of `flyers.json`. Only fill in times that are confirmed (opens, last entry or closes). Last entry is not a closing time.
 * **Never put prices or offers for alcoholic beverages in this file or on a flyer.** The compliance check fails the commit. See `compliance/README.md`.
 * Every new flyer image must also be added to `compliance/image-review.json` after a person has looked at it.

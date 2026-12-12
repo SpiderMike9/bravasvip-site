@@ -23,7 +23,14 @@
       ]
     },
     "tuesday": {
-      "closed": true
+      "title": "Tuesday Entertainment — Details Coming Soon",
+      "lead": "Tuesday programming is being finalized. Check back soon for the theme, hours and entertainment.",
+      "rows": [
+        [
+          "Hours",
+          "To be confirmed"
+        ]
+      ]
     },
     "wednesday": {
       "title": "Spoken Word Wednesday",
@@ -859,8 +866,7 @@
         "status": "existing"
       },
       "tuesday": {
-        "closed": true,
-        "status": "existing"
+        "status": "unconfirmed"
       },
       "wednesday": {
         "opens": "15:00",
