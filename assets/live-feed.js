@@ -35,7 +35,8 @@
   if(!j||typeof j!=='object'||!Array.isArray(j.flyers)||!Array.isArray(j.removed||[]))return null;
   const flyers=j.flyers.map(clean).filter(Boolean);
   const removed=(j.removed||[]).filter(i=>typeof i==='string'&&ID.test(i)).slice(0,500);
-  return {generatedAt:str(j.generatedAt,40)?j.generatedAt:'',flyers,removed,schedule:j.schedule&&typeof j.schedule==='object'?j.schedule:{}};
+  const closures=(Array.isArray(j.closures)?j.closures:[]).filter(c=>c&&DATE.test(c.date||'')&&str(c.title,80)&&c.title).slice(0,200).map(c=>({date:c.date,title:c.title}));
+  return {generatedAt:str(j.generatedAt,40)?j.generatedAt:'',flyers,removed,closures,schedule:j.schedule&&typeof j.schedule==='object'?j.schedule:{}};
  }
  const OVERRIDE=['date','startsAt','endsAt','time','title','artists','reserve','featured','order','src','lead','rows'];
  function apply(data,feed){
@@ -56,6 +57,7 @@
     final[pos.get(f.id)]=base;
    }else{final.push(f);pos.set(f.id,final.length-1);}
   });
+  (feed.closures||[]).forEach(c=>{if(!final.some(x=>x&&x.date===c.date))final.push({id:'closure-'+c.date,date:c.date,title:c.title,closed:true,status:'PUBLISHED'});});/* a closure never hides a real event on that date */
   out.flyers=final;
   const sch=feed.schedule||{};
   if(sch.hours&&data.hours&&data.hours.days){
