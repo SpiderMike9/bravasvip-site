@@ -74,7 +74,7 @@ test('Tuesday closures: approver cannot publish a Tuesday; owner can only with e
   await assertFails(setDoc(doc(as('ow'),'publicEvents/t3'),ev({id:'t3',eventDay:tue})));
   await assertSucceeds(setDoc(doc(as('ow'),'publicEvents/t4'),ev({id:'t4',eventDay:tue,tuesdayOk:true})));
   await assertSucceeds(setDoc(doc(as('ap'),'publicEvents/w1'),ev({id:'w1',eventDay:wed})));
-  await assertFails(setDoc(doc(as('ap'),'publicEvents/r1'),ev({id:'r1',kind:'rule',eventDay:undefined,weekdays:['friday','tuesday']})));
+  await assertFails(setDoc(doc(as('ap'),'publicEvents/r1'),{id:'r1',kind:'rule',entry:'{}',weekdays:['friday','tuesday'],publishAt:past(),rev:1}));
   await assertSucceeds(setDoc(doc(as('ap'),'publicEvents/r2'),{id:'r2',kind:'rule',entry:'{}',weekdays:['friday'],publishAt:past(),rev:1}));
 });
 test('only owners can switch on a Tuesday flag on a private item',async()=>{
