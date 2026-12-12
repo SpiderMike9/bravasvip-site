@@ -165,8 +165,18 @@
    mid.append(h,ms,ys);
    const tb=el('button','bcal-todaybtn','Today');tb.type='button';tb.addEventListener('click',()=>{const t=S.easternNow(Date.now()).date;this.y=+t.slice(0,4);this.m=+t.slice(5,7)-1;this.selected=t;this.focusDate=t;this.render();});
    nav.append(prev,mid,next,tb);
-   sec.append(nav,this.grid(today),this.dayPanel(today));
+   sec.append(nav,this.grid(today),this.flyerStrip(today),this.dayPanel(today));
    return sec;
+  }
+  /* Phone view: month cells are too small for artwork, so this month's confirmed flyers are shown as large cards. */
+  flyerStrip(today){
+   const strip=el('div','bcal-flyerstrip');const n=new Date(Date.UTC(this.y,this.m+1,0)).getUTCDate();let c=0;
+   for(let d=1;d<=n;d++){const date=ymd(this.y,this.m,d);
+    S.eventsOn(sched,date).specials.filter(x=>!x.tentative&&x.media&&x.media.thumb&&passes(x,this.cat)).forEach(x=>{
+     const a=el('a','bcal-stripcard');a.href=pageUrl(x.slug);a.setAttribute('aria-label',x.title+', '+fmtShort.format(asDate(date)));
+     const im=el('img','');im.src=(x.media.src&&S.safeMedia(x.media.src))?x.media.src:x.media.thumb;im.alt=x.media.alt||x.title+' flyer';im.loading='lazy';im.decoding='async';im.width=160;im.height=200;im.addEventListener('error',()=>a.remove());
+     a.append(im,el('b','',fmtShort.format(asDate(date))),el('span','',x.title));strip.append(a);c++;});}
+   if(!c)strip.hidden=true;return strip;
   }
   grid(today){
    const first=new Date(Date.UTC(this.y,this.m,1)).getUTCDay();
@@ -198,7 +208,8 @@
     btn.addEventListener('keydown',e=>this.key(e,date));
     td.append(btn);
     const chips=el('div','bcal-chips');
-    specials.slice(0,3).forEach(x=>{if(x.tentative){const t=el('span','bcal-chip bcal-chip--tentative','Tentative: '+x.title);t.title='Tentative, not yet confirmed: '+x.title;chips.append(t);return;}const a=el('a','bcal-chip bcal-chip--special',x.title);a.href=pageUrl(x.slug);a.title=x.title;chips.append(a);});
+    specials.slice(0,3).forEach(x=>{if(!x.tentative&&x.media&&x.media.thumb&&S.safeMedia(x.media.thumb)){const f=el('a','bcal-cellflyer');f.href=pageUrl(x.slug);f.title=x.title;f.setAttribute('aria-label',x.title+' flyer');const fi=el('img','');fi.src=(x.media.src&&S.safeMedia(x.media.src))?x.media.src:x.media.thumb;fi.alt=x.media.alt||x.title+' flyer';fi.loading='lazy';fi.decoding='async';fi.width=160;fi.height=200;fi.addEventListener('error',()=>f.remove());f.append(fi);chips.append(f);}
+     if(x.tentative){const t=el('span','bcal-chip bcal-chip--tentative','Tentative: '+x.title);t.title='Tentative, not yet confirmed: '+x.title;chips.append(t);return;}const a=el('a','bcal-chip bcal-chip--special',x.title);a.href=pageUrl(x.slug);a.title=x.title;chips.append(a);});
     if(specials.length>3)chips.append(el('span','bcal-more','+'+(specials.length-3)+' more'));
     if(rec&&!specials.length)chips.append(el('span','bcal-chip bcal-chip--recurring',rec.title));
     ev.cancelled.forEach(c=>chips.append(el('span','bcal-chip bcal-chip--cancelled','Cancelled: '+c.title)));
