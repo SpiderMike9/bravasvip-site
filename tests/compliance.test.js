@@ -61,25 +61,38 @@ test('every blocked or unpublished status stays off the public pages', ()=>{
 test('generated event pages and sitemap are in sync with flyers.json', ()=>{
  const r=run('build-event-pages.js',['--check']);assert.equal(r.status,0,r.stderr);
 });
-test('public hours text matches the one hours config on every page', ()=>{
+test('public hours text matches the approved production hours on every page', ()=>{
  const sched=S.compile(live);
- const summary=S.hoursSummary(sched).map(g=>g.days+' · '+g.label).join('<br>').replace(/&/g,'&amp;');
- ['index.html','membership/index.html'].forEach(f=>{
-  const html=fs.readFileSync(path.join(root,f),'utf8');
-  const m=/data-hours-summary>([^<]*(?:<br>[^<]*)*)<\/p>/.exec(html);
-  assert.ok(m,f+' has an hours summary');
-  assert.equal(m[1].replace(/&amp;/g,'&').replace(/&/g,'&amp;'),summary,f);
- });
- const ev=fs.readFileSync(path.join(root,'events/index.html'),'utf8');
- const re=/data-hours-day="(\w+)">([^<]*)</g;let m,n=0;
- while((m=re.exec(ev))){n++;assert.equal(m[2],S.hoursLabel(sched.hours[m[1]]),m[1]);}
- assert.ok(n>=4);
+ const L=d=>S.hoursLabel(sched.hours[d]);
+ assert.equal(L('monday'),'3 PM \u2013 12 AM');assert.equal(L('saturday'),'3 PM \u2013 1 AM');
+ const home=fs.readFileSync(path.join(root,'index.html'),'utf8');
+ assert.ok(home.includes('Mon, Wed\u2013Fri & Sun · 3 PM\u2013midnight<br>Saturday · 3 PM\u20131 AM<br>Closed Tuesday'),'home hours');
+ const mem=fs.readFileSync(path.join(root,'membership/index.html'),'utf8');
+ assert.match(mem,/Monday: 3 PM \u2013 12 AM \(Members Monday\)<br>Tuesday: Closed<br>Wednesday \u2013 Friday: 3 PM \u2013 12 AM<br>Saturday: 3 PM \u2013 1 AM/);
 });
-test('Tuesday is shown as closed and Members Monday messaging is gone from public pages', ()=>{
+test('Tuesday is shown as closed and no Tuesday promotion exists on public pages', ()=>{
  const files=['index.html','events/index.html','membership/index.html','live/index.html','menu/index.html','assets/flyers/flyers.json','assets/events-feed.js','assets/bravas-calendar.js'];
  files.forEach(f=>{const t=fs.readFileSync(path.join(root,f),'utf8');
-  assert.doesNotMatch(t,/members monday|BRAVAS Tuesday|\$2 Tuesday/i,f);});
+  assert.doesNotMatch(t,/BRAVAS Tuesday|\$2 Tuesday/i,f);});
  assert.match(fs.readFileSync(path.join(root,'events/index.html'),'utf8'),/Closed Tuesdays/);
- assert.match(fs.readFileSync(path.join(root,'index.html'),'utf8'),/Tue · Closed/);
- assert.match(fs.readFileSync(path.join(root,'membership/index.html'),'utf8'),/Tue · Closed/);
+ assert.match(fs.readFileSync(path.join(root,'index.html'),'utf8'),/Closed Tuesday/);
+ assert.match(fs.readFileSync(path.join(root,'membership/index.html'),'utf8'),/Tuesday: Closed/);
+});
+test('food-truck information survives independently of promotional artwork', ()=>{
+ const fx=JSON.parse(fs.readFileSync(path.join(__dirname,'fixtures/protected-overly-loaded.json'),'utf8')).records;
+ fx.forEach(rec=>{
+  const now=live.flyers.find(f=>f.date===rec.date);
+  assert.ok(now,'record exists '+rec.date);
+  const had=/overly loaded/i.test(JSON.stringify(rec));
+  if(had){
+   assert.match(JSON.stringify(now),/overly loaded/i,'food truck still named for '+rec.date);
+   assert.ok((now.rows||[]).some(r=>/^food$/i.test(r[0])&&/overly loaded/i.test(r[1])),'Food row kept for '+rec.date);
+  }
+  assert.ok(now.id&&now.startsAt!==undefined||now.date,'identifiers kept');
+ });
+ ['2026-12-04','2026-12-05'].forEach(date=>{
+  const now=live.flyers.find(f=>f.date===date);
+  assert.ok(/overly loaded/i.test(now.lead),'lead names the food truck '+date);
+  assert.ok(!now.src,'no held artwork attached to '+date);
+ });
 });

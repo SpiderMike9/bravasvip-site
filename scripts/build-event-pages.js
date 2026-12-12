@@ -52,7 +52,7 @@ function page(ev,sh){
  +(ev.lead?'<p class="deck">'+esc(ev.lead)+'</p>':'')+dl+flyer
  +'<div class="bcal-actions bcal-actions--page"><a class="bcal-btn" href="'+esc(ev.reserve)+'">Reserve your seat ↗</a><a class="bcal-link" href="'+monthLink+'">View on the calendar</a><a class="bcal-link" href="/events/'+ev.slug+'/event.ics" download>Add to calendar</a><button type="button" class="bcal-link bcal-sharebtn" data-share data-share-title="'+esc(ev.title)+'" hidden>Share this event</button></div>'
  +'<p class="bcal-fine">Reservations are subject to confirmation and capacity. Share link: <a href="'+url+'">'+url+'</a></p>'
- +'</main>'+sh.foot+'<script src="/assets/motion.js" defer></script><script src="/assets/event-page.js" defer></script></body></html>\n';
+ +'</main>'+sh.foot+'<script src="/assets/motion.js" defer></script><script src="/assets/event-page.js" defer></script><script src="/assets/flyer-viewer.js" defer></script></body></html>\n';
 }
 function build(){
  const data=JSON.parse(fs.readFileSync(path.join(root,'assets/flyers/flyers.json'),'utf8'));

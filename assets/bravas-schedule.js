@@ -460,7 +460,8 @@
   if(!published&&prev.open){
    const endMs=nightEndsMs(sched,prev);
    const h=sched.hours[prev.weekday];
-   const lastMin=h&&has(h,'lastEntry')&&has(h,'opens')&&toMinutes(h.lastEntry)<toMinutes(h.opens)?toMinutes(h.lastEntry):null;
+   const endK=h&&has(h,'opens')?(has(h,'closes')?'closes':(has(h,'lastEntry')?'lastEntry':null)):null;
+   const lastMin=endK&&toMinutes(h[endK])<toMinutes(h.opens)?toMinutes(h[endK]):null;
    if(endMs!==null?nowMs<endMs:(prev.source==='weekly'&&lastMin!==null&&now.minutes<lastMin)){featured=prev;carryover=true;}
   }
   return {now,today,published,featured,carryover,days:list};

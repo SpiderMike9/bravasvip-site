@@ -215,8 +215,7 @@
       "reserve": "https://tally.so/r/RWdAv4?date=2026-11-29"
     },
     {
-      "src": "/assets/flyers/feel-good-friday-2026-12-04.webp",
-      "alt": "BRAVAS Bar presents Feel Good Friday's with DJ Mike Wells, 8 PM to 1:00 AM. Ladies free until 11. Overly Loaded food truck on site. 113 Goldsboro St, Wilson NC. Good vibes, great music, great food.",
+      "alt": "BRAVAS presents Feel Good Friday's with DJ Mike Wells, 8 PM to 1:00 AM. Overly Loaded food truck on site. 113 Goldsboro St, Wilson NC.",
       "id": "feel-good-friday-2026-12-04",
       "date": "2026-12-04",
       "startsAt": "2026-12-04T20:00:00-05:00",
@@ -225,7 +224,7 @@
       "publishAt": "00:00",
       "title": "Feel Good Friday's with DJ Mike Wells",
       "pill": "Feel Good Friday's · DJ Mike Wells · 8 PM–1 AM",
-      "lead": "Good vibes, great music, great food. DJ Mike Wells on the ones, ladies free until 11, and the Overly Loaded food truck on site.",
+      "lead": "Good vibes, great music, great food. DJ Mike Wells on the ones, with the Overly Loaded food truck on site.",
       "rows": [
         [
           "Time",
@@ -234,10 +233,6 @@
         [
           "Music",
           "DJ Mike Wells"
-        ],
-        [
-          "Ladies",
-          "Free until 11 PM"
         ],
         [
           "Food",
@@ -255,8 +250,7 @@
       "reserve": "https://tally.so/r/RWdAv4?date=2026-12-04"
     },
     {
-      "src": "/assets/flyers/vip-saturday-2026-12-05.webp",
-      "alt": "BRAVAS Bar & Lounge presents V.I.P. Saturdays with DJ Ak the Voice, 9 PM to 2:00 AM. Ladies free until 11. For booth or bottle info call or text 252-230-1860. Overly Loaded food truck will be on site. 113 Goldsboro St, Wilson NC.",
+      "alt": "BRAVAS presents V.I.P. Saturdays with DJ Ak the Voice, 9 PM to 2:00 AM. Overly Loaded food truck on site. 113 Goldsboro St, Wilson NC.",
       "id": "vip-saturday-2026-12-05",
       "date": "2026-12-05",
       "startsAt": "2026-12-05T21:00:00-05:00",
@@ -265,7 +259,7 @@
       "publishAt": "00:00",
       "title": "V.I.P. Saturday with DJ Ak the Voice",
       "pill": "V.I.P. Saturday · DJ Ak the Voice · 9 PM–2 AM",
-      "lead": "V.I.P. Saturdays at BRAVAS with DJ Ak the Voice. Ladies free until 11, and the Overly Loaded food truck on site. For booth or bottle info, call or text 252-230-1860.",
+      "lead": "V.I.P. Saturdays at BRAVAS with DJ Ak the Voice and the Overly Loaded food truck on site.",
       "rows": [
         [
           "Time",
@@ -274,14 +268,6 @@
         [
           "Music",
           "DJ Ak the Voice"
-        ],
-        [
-          "Ladies",
-          "Free until 11 PM"
-        ],
-        [
-          "Booths & bottles",
-          "Call/text 252-230-1860"
         ],
         [
           "Food",
@@ -298,5 +284,6 @@
       ],
       "reserve": "https://tally.so/r/RWdAv4?date=2026-12-05"
     }
-  ]
+  ],
+  "_change_2026-12-12": "Dec 4 and Dec 5 records updated with owner authorization (CEO, 2026-12-12). Removed: 'ladies free' wording, booth/bottle-service wording and the original flyer artwork, pending Archie and NC ABC review. Preserved: dates, ids, times, DJs, Overly Loaded food-truck wording. Originals kept privately. Exact before/after is in the private change log."
 }

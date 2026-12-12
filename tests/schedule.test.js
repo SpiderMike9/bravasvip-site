@@ -11,7 +11,7 @@ const et=(y,mo,d,h,mi,offsetHours=5)=>Date.UTC(y,mo-1,d,h+offsetHours,mi||0);
 
 test('all six regular days resolve to the weekly lineup and flyer', ()=>{
  const s=S.compile(feed());
- const want={'2026-11-23':['BRAVAS Monday',null],'2026-11-25':['Spoken Word Wednesday','spoken-word-wednesday'],'2026-11-26':['Throwback Thursday','throwback-thursday'],'2026-11-27':['Feel Good Friday','feel-good-friday'],'2026-11-28':['V.I.P. Saturday','vip-saturday'],'2026-11-29':['Sunday Funday Brunch','sunday-funday-brunch']};
+ const want={'2026-11-23':['Members Monday','members-monday'],'2026-11-25':['Spoken Word Wednesday','spoken-word-wednesday'],'2026-11-26':['Throwback Thursday','throwback-thursday'],'2026-11-27':['Feel Good Friday','feel-good-friday'],'2026-11-28':['V.I.P. Saturday','vip-saturday'],'2026-11-29':['Sunday Funday Brunch','sunday-funday-brunch']};
  for(const [date,[title,file]] of Object.entries(want)){
   const d=S.resolveDay(s,date);
   assert.equal(d.open,true,date);assert.equal(d.title,title);assert.equal(d.source,'weekly');
@@ -33,22 +33,19 @@ test('Tuesday stays closed unless management approves otherwise', ()=>{
 test('publish time: hidden at 8:59 AM ET, featured at 9:00 AM ET', ()=>{
  const s=S.compile(feed());
  const before=S.snapshot(s,et(2026,11,23,8,59,5)+59000,7);
- assert.equal(before.today.title,'BRAVAS Monday');assert.equal(before.published,false);assert.equal(before.featured,null);
+ assert.equal(before.today.title,'Members Monday');assert.equal(before.published,false);assert.equal(before.featured,null);
  const at=S.snapshot(s,et(2026,11,23,9,0),7);
- assert.equal(at.published,true);assert.equal(at.featured.title,'BRAVAS Monday');
+ assert.equal(at.published,true);assert.equal(at.featured.title,'Members Monday');
 });
 
-test('overnight: a night with a 1 AM last entry is not dropped at midnight, and ends on time', ()=>{
+test('overnight: Saturday (closes 1 AM) is not dropped at midnight and ends on time', ()=>{
  const s=S.compile(feed());
- const late=S.snapshot(s,et(2026,11,23,23,59),7);assert.equal(late.featured.title,'BRAVAS Monday');assert.equal(late.carryover,false);
- const midnight=S.snapshot(s,et(2026,11,24,0,0),7);assert.equal(midnight.today.date,'2026-11-24');
- assert.equal(midnight.featured.title,'BRAVAS Monday');assert.equal(midnight.carryover,true,'Monday (last entry 1 AM) stays up after midnight');
- assert.equal(S.snapshot(s,et(2026,11,24,0,59),7).featured.title,'BRAVAS Monday');
- assert.equal(S.snapshot(s,et(2026,11,24,1,0),7).featured,null,'1 AM: Monday is over, Tuesday not yet published');
- const satLate=S.snapshot(s,et(2026,11,29,0,30),7);/* Saturday has no confirmed closing or last entry, so nothing is invented */
- assert.equal(satLate.today.title,'Sunday Funday Brunch');assert.equal(satLate.featured,null);
+ const late=S.snapshot(s,et(2026,11,28,23,59),7);assert.equal(late.featured.title,'V.I.P. Saturday');assert.equal(late.carryover,false);
+ const midnight=S.snapshot(s,et(2026,11,29,0,0),7);assert.equal(midnight.today.date,'2026-11-29');
+ assert.equal(midnight.featured.title,'V.I.P. Saturday');assert.equal(midnight.carryover,true,'Saturday (closes 1 AM) stays up after midnight');
+ assert.equal(S.snapshot(s,et(2026,11,29,0,59),7).featured.title,'V.I.P. Saturday');
+ assert.equal(S.snapshot(s,et(2026,11,29,1,0),7).featured,null,'1 AM: Saturday is over, Sunday not yet published');
 });
-
 test('overnight special with explicit endsAt stays featured until it ends (Eastern)', ()=>{
  const s=S.compile(feed([{date:'2026-11-28',title:'Late One',publishAt:'00:00',endsAt:'2026-11-29T02:00:00-05:00',src:'/assets/flyers/weekly/vip-saturday.webp'}]));
  assert.equal(S.snapshot(s,et(2026,11,29,1,59),1).featured.title,'Late One');
@@ -145,17 +142,14 @@ test('the shipped flyers.json has no schedule errors (asset presence is checked 
  assert.deepEqual(S.validate(live).errors,[]);
 });
 
-test('operating hours come from one config and never invent a closing time', ()=>{
+test('operating hours come from one config (the production hours) and never invent a closing time', ()=>{
  const s=S.compile(feed());
  const label=d=>S.hoursLabel(s.hours[d]);
- assert.equal(label('sunday'),'Opens 2 PM \u00b7 Last entry 1 AM');
- assert.equal(label('monday'),'Opens 2 PM \u00b7 Last entry 1 AM');
+ ['sunday','monday','wednesday','thursday','friday'].forEach(d=>assert.equal(label(d),'3 PM \u2013 12 AM',d));
  assert.equal(label('tuesday'),'Closed');
- assert.equal(label('wednesday'),'3 PM \u2013 12 AM');
- assert.equal(label('friday'),'Opens 2 PM');
- assert.equal(label('saturday'),'Opens 2 PM');
- assert.equal(S.resolveDay(s,'2026-12-18').time,'Opens 2 PM');
- assert.deepEqual(S.hoursSummary(s).map(g=>g.days),['Sun & Mon','Tue','Wed & Thu','Fri & Sat']);
+ assert.equal(label('saturday'),'3 PM \u2013 1 AM');
+ assert.equal(S.resolveDay(s,'2026-12-18').time,'3 PM\u201312 AM');
+ assert.equal(S.resolveDay(s,'2026-12-19').time,'3 PM\u20131 AM');
 });
 
 test('a second event can share a date without replacing the regular night or the first event', ()=>{

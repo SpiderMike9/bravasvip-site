@@ -6,10 +6,16 @@
   },
   "weekly": {
     "monday": {
-      "title": "BRAVAS Monday",
-      "alt": "BRAVAS Monday at the private social lounge in Wilson, NC.",
-      "lead": "A relaxed night at the lounge. Watch the calendar for special live performances.",
+      "title": "Members Monday",
+      "src": "/assets/flyers/weekly/members-monday.webp",
+      "alt": "BRAVAS Members Monday flyer: a cognac leather booth lit by a brass lamp. Private social lounge, bravasvip.com.",
+      "time": "3 PM–12 AM",
+      "lead": "Free entry for members all night.",
       "rows": [
+        [
+          "Open",
+          "3 PM – 12 AM"
+        ],
         [
           "Entry",
           "Members free · Guest cover at the door"
@@ -38,8 +44,7 @@
           "Entry",
           "Members free · Guest cover at the door"
         ]
-      ],
-      "category": "special"
+      ]
     },
     "thursday": {
       "title": "Throwback Thursday",
@@ -66,36 +71,29 @@
       "title": "Feel Good Friday",
       "src": "/assets/flyers/weekly/feel-good-friday.webp",
       "alt": "BRAVAS Feel Good Friday flyer: friends laughing over drinks in a warm, candlelit lounge. Private social lounge, bravasvip.com.",
-      "lead": "Good music, good people. Live DJ entertainment every Friday to start your weekend right.",
+      "time": "3 PM–12 AM",
+      "lead": "Good music, good people. Start the weekend right.",
       "rows": [
         [
-          "Entertainment",
-          "Live DJ Entertainment"
-        ],
-        [
-          "Featured DJ",
-          "To be announced"
+          "Open",
+          "3 PM – 12 AM"
         ],
         [
           "Entry",
           "Members free · Guest cover at the door"
         ]
-      ],
-      "category": "dj"
+      ]
     },
     "saturday": {
       "title": "V.I.P. Saturday",
       "src": "/assets/flyers/weekly/vip-saturday.webp",
       "alt": "BRAVAS V.I.P. Saturday flyer: a velvet booth, DJ booth and spotlight. Private social lounge, bravasvip.com.",
-      "lead": "Live DJ entertainment every Saturday. Two showcases, one night.",
+      "time": "3 PM–1 AM",
+      "lead": "Two showcases, one night.",
       "rows": [
         [
-          "Entertainment",
-          "Live DJ Entertainment"
-        ],
-        [
-          "Featured DJ",
-          "To be announced"
+          "Open",
+          "3 PM – 1 AM"
         ],
         [
           "1st Showcase",
@@ -109,15 +107,19 @@
           "Entry",
           "Members free · Guest cover at the door"
         ]
-      ],
-      "category": "dj"
+      ]
     },
     "sunday": {
       "title": "Sunday Funday Brunch",
       "src": "/assets/flyers/weekly/sunday-funday-brunch.webp",
       "alt": "BRAVAS Sunday Funday Brunch flyer: a leather sofa and vinyl record in afternoon sun. Private social lounge, bravasvip.com.",
+      "time": "3 PM–12 AM",
       "lead": "Day party inside and out back, with food trucks outside.",
       "rows": [
+        [
+          "Open",
+          "3 PM – 12 AM"
+        ],
         [
           "Entry",
           "Members free · Guest cover at the door"
@@ -585,8 +587,7 @@
       "reserve": "https://tally.so/r/RWdAv4?date=2026-12-03"
     },
     {
-      "src": "/assets/flyers/feel-good-friday-2026-12-04.webp",
-      "alt": "BRAVAS Bar presents Feel Good Friday's with DJ Mike Wells, 8 PM to 1:00 AM. Ladies free until 11. Overly Loaded food truck on site. 113 Goldsboro St, Wilson NC. Good vibes, great music, great food.",
+      "alt": "BRAVAS presents Feel Good Friday's with DJ Mike Wells, 8 PM to 1:00 AM. Overly Loaded food truck on site. 113 Goldsboro St, Wilson NC.",
       "id": "feel-good-friday-2026-12-04",
       "date": "2026-12-04",
       "startsAt": "2026-12-04T20:00:00-05:00",
@@ -595,7 +596,7 @@
       "publishAt": "00:00",
       "title": "Feel Good Friday's with DJ Mike Wells",
       "pill": "Feel Good Friday's · DJ Mike Wells · 8 PM–1 AM",
-      "lead": "Good vibes, great music, great food. DJ Mike Wells on the ones, ladies free until 11, and the Overly Loaded food truck on site.",
+      "lead": "Good vibes, great music, great food. DJ Mike Wells on the ones, with the Overly Loaded food truck on site.",
       "rows": [
         [
           "Time",
@@ -604,10 +605,6 @@
         [
           "Music",
           "DJ Mike Wells"
-        ],
-        [
-          "Ladies",
-          "Free until 11 PM"
         ],
         [
           "Food",
@@ -625,8 +622,7 @@
       "reserve": "https://tally.so/r/RWdAv4?date=2026-12-04"
     },
     {
-      "src": "/assets/flyers/vip-saturday-2026-12-05.webp",
-      "alt": "BRAVAS Bar & Lounge presents V.I.P. Saturdays with DJ Ak the Voice, 9 PM to 2:00 AM. Ladies free until 11. For booth or bottle info call or text 252-230-1860. Overly Loaded food truck will be on site. 113 Goldsboro St, Wilson NC.",
+      "alt": "BRAVAS presents V.I.P. Saturdays with DJ Ak the Voice, 9 PM to 2:00 AM. Overly Loaded food truck on site. 113 Goldsboro St, Wilson NC.",
       "id": "vip-saturday-2026-12-05",
       "date": "2026-12-05",
       "startsAt": "2026-12-05T21:00:00-05:00",
@@ -635,7 +631,7 @@
       "publishAt": "00:00",
       "title": "V.I.P. Saturday with DJ Ak the Voice",
       "pill": "V.I.P. Saturday · DJ Ak the Voice · 9 PM–2 AM",
-      "lead": "V.I.P. Saturdays at BRAVAS with DJ Ak the Voice. Ladies free until 11, and the Overly Loaded food truck on site. For booth or bottle info, call or text 252-230-1860.",
+      "lead": "V.I.P. Saturdays at BRAVAS with DJ Ak the Voice and the Overly Loaded food truck on site.",
       "rows": [
         [
           "Time",
@@ -644,14 +640,6 @@
         [
           "Music",
           "DJ Ak the Voice"
-        ],
-        [
-          "Ladies",
-          "Free until 11 PM"
-        ],
-        [
-          "Booths & bottles",
-          "Call/text 252-230-1860"
         ],
         [
           "Food",
@@ -669,8 +657,7 @@
       "reserve": "https://tally.so/r/RWdAv4?date=2026-12-05"
     },
     {
-      "src": "/assets/flyers/jj-lewis-birthday-2026-12-11.webp",
-      "alt": "BRAVAS Bar & Tavern presents J.J. Lewis Birthday Celebration, Friday December 11. Music by DJ Juice. Free food for all members, first come first serve: steak, mac and cheese, salad. Fight viewing: Tyson Fury vs Anthony Joshua and Deontay Wilder vs Martin Bakole. For bottle service contact 252-230-1860. 113 Goldsboro St, Wilson NC.",
+      "alt": "BRAVAS presents the J.J. Lewis Birthday Celebration, Friday December 11. Music by DJ Juice. Free food for all members, first come first serve: steak, mac and cheese, salad. Fight viewing. 113 Goldsboro St, Wilson NC.",
       "id": "jj-lewis-birthday-2026-12-11",
       "date": "2026-12-11",
       "publishAt": "00:00",
@@ -693,10 +680,6 @@
         [
           "Fights",
           "Fury vs Joshua · Wilder vs Bakole"
-        ],
-        [
-          "Bottle service",
-          "Call/text 252-230-1860"
         ],
         [
           "Where",
@@ -866,14 +849,14 @@
     "_help": "Central operating hours. Times are America/New_York, 24-hour HH:MM. Fill only what is confirmed: opens, lastEntry (last admission) or closes. Last entry is not a closing time and is not an alcohol-service time. status: confirmed | existing (carried over, unchanged) | unconfirmed.",
     "days": {
       "sunday": {
-        "opens": "14:00",
-        "lastEntry": "01:00",
-        "status": "confirmed"
+        "opens": "15:00",
+        "closes": "00:00",
+        "status": "existing"
       },
       "monday": {
-        "opens": "14:00",
-        "lastEntry": "01:00",
-        "status": "confirmed"
+        "opens": "15:00",
+        "closes": "00:00",
+        "status": "existing"
       },
       "tuesday": {
         "closed": true,
@@ -890,12 +873,14 @@
         "status": "existing"
       },
       "friday": {
-        "opens": "14:00",
-        "status": "confirmed"
+        "opens": "15:00",
+        "closes": "00:00",
+        "status": "existing"
       },
       "saturday": {
-        "opens": "14:00",
-        "status": "confirmed"
+        "opens": "15:00",
+        "closes": "01:00",
+        "status": "existing"
       }
     }
   }

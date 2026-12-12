@@ -32,6 +32,7 @@
   const wrap=el('div','bcal-thumb bcal-thumb--'+(m?m.kind:'branded-card'));
   if(m&&m.thumb){
    const im=el('img','');im.src=m.thumb;im.alt=m.alt||'';im.loading='lazy';im.width=96;im.height=96;im.decoding='async';
+   if(m.src&&S.safeMedia(m.src)){im.dataset.full=m.src;im.tabIndex=0;im.setAttribute('role','button');im.setAttribute('aria-label','Open full-size flyer');}
    im.addEventListener('error',()=>{wrap.replaceChildren(brandCard());});
    wrap.append(im);
   }else wrap.append(brandCard());
@@ -118,7 +119,7 @@
    if(f.lead)left.append(el('p','bcal-card-lead',f.lead));
    const acts=el('div','bcal-actions');const r=el('a','bcal-btn','Reserve your seat');r.href=f.reserve;const v=el('a','bcal-link','Event details');v.href=pageUrl(f.slug);acts.append(r,v);left.append(acts);
    inner.append(left);
-   if(f.media&&f.media.src){const im=el('img','bcal-featured-img');im.src=f.media.src;im.alt=f.media.alt||f.alt||f.title;im.addEventListener('error',()=>im.remove());im.loading='lazy';im.width=480;im.height=600;inner.append(im);}
+   if(f.media&&f.media.src){const im=el('img','bcal-featured-img');im.src=f.media.src;im.alt=f.media.alt||f.alt||f.title;im.dataset.full=f.media.src;im.tabIndex=0;im.setAttribute('role','button');im.addEventListener('error',()=>im.remove());im.loading='lazy';im.width=480;im.height=600;inner.append(im);}
    wrap.append(inner);return wrap;
   }
   /* Published specials from today on (dated + additional), soonest first. */

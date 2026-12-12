@@ -7,12 +7,6 @@
       "checks": "OCR scan plus visual pass: no drink prices, discounts, specials or free-alcohol offers (past event)",
       "note": ""
     },
-    "/assets/flyers/feel-good-friday-2026-12-04.webp": {
-      "status": "machine_screened",
-      "reviewed": "2026-12-11",
-      "checks": "OCR scan plus visual pass: no drink prices, discounts, specials or free-alcohol offers (past event)",
-      "note": ""
-    },
     "/assets/flyers/fish-fry-2026-11-25.webp": {
       "status": "machine_screened",
       "reviewed": "2026-12-11",
@@ -31,12 +25,6 @@
       "checks": "OCR scan plus visual pass: no drink prices, discounts, specials or free-alcohol offers (past event)",
       "note": ""
     },
-    "/assets/flyers/jj-lewis-birthday-2026-12-11.webp": {
-      "status": "machine_screened",
-      "reviewed": "2026-12-11",
-      "checks": "OCR scan plus visual pass: no drink prices, discounts, specials or free-alcohol offers (past event)",
-      "note": "Contains the generic phrase \"Good Drinks\" and a bottle-service contact line. No price, discount or deal. Human decision needed on whether to keep the generic drink wording."
-    },
     "/assets/flyers/road-to-playoffs-2026-11-20.webp": {
       "status": "machine_screened",
       "reviewed": "2026-12-11",
@@ -50,18 +38,6 @@
       "note": ""
     },
     "/assets/flyers/spoken-word-2026-11-18.webp": {
-      "status": "machine_screened",
-      "reviewed": "2026-12-11",
-      "checks": "OCR scan plus visual pass: no drink prices, discounts, specials or free-alcohol offers (past event)",
-      "note": ""
-    },
-    "/assets/flyers/sunday-funday-2026-11-15.png": {
-      "status": "machine_screened",
-      "reviewed": "2026-12-11",
-      "checks": "OCR scan plus visual pass: no drink prices, discounts, specials or free-alcohol offers (past event)",
-      "note": ""
-    },
-    "/assets/flyers/sunday-funday-2026-11-15.webp": {
       "status": "machine_screened",
       "reviewed": "2026-12-11",
       "checks": "OCR scan plus visual pass: no drink prices, discounts, specials or free-alcohol offers (past event)",
@@ -110,12 +86,6 @@
       "note": ""
     },
     "/assets/flyers/vip-saturday-2026-11-28.webp": {
-      "status": "machine_screened",
-      "reviewed": "2026-12-11",
-      "checks": "OCR scan plus visual pass: no drink prices, discounts, specials or free-alcohol offers (past event)",
-      "note": ""
-    },
-    "/assets/flyers/vip-saturday-2026-12-05.webp": {
       "status": "machine_screened",
       "reviewed": "2026-12-11",
       "checks": "OCR scan plus visual pass: no drink prices, discounts, specials or free-alcohol offers (past event)",
@@ -204,6 +174,11 @@
       "reviewed": "2026-12-12",
       "checks": "Visual review of the full image: no drink prices, discounts, specials or alcohol imagery",
       "note": "Typographic BRAVAS card, no likeness or alcohol content. Does not confirm any booking."
+    },
+    "/assets/flyers/sunday-funday-2026-11-15.webp": {
+      "status": "approved",
+      "reviewed": "2026-12-12",
+      "checks": "Replaced with a neutral BRAVAS typographic card (no logos, no people, no alcohol imagery). Original with NFL/team logos held privately pending trademark resolution."
     }
   }
 }
