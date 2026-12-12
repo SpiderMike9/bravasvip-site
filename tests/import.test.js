@@ -19,3 +19,8 @@ test('dashboard page is noindex and has no private data',()=>{
   const h=fs.readFileSync(path.join(root,'staff/schedule/index.html'),'utf8');
   assert.match(h,/noindex/);assert.ok(!/innerHTML/.test(fs.readFileSync(path.join(root,'staff/schedule/app.js'),'utf8')));
 });
+test('import refuses a package that fails public validation',()=>{
+  const t=tmp();const f=path.join(t,'inv.json');
+  fs.writeFileSync(f,JSON.stringify({format:'bravas-schedule-bundle/1',entries:[{id:'tue',date:'2027-03-02',title:'Tuesday',category:'dj',ticketing:'not_available',status:'PUBLISHED'}],recurring:[],files:[]}));
+  assert.throws(()=>importBundle(f,{root:t}),/Tuesday/);
+});

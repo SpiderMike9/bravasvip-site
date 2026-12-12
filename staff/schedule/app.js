@@ -149,6 +149,26 @@ function renderPublish(){
  const btn=el('button','primary','Download publish package');btn.disabled=!D.can.export(role)||!ok.length;
  btn.onclick=()=>guard(async()=>{const bundle=D.makeBundle(items,c,{role,uid:user.uid});const blob=new Blob([JSON.stringify(bundle,null,1)],{type:'application/json'});const a2=el('a');a2.href=URL.createObjectURL(blob);a2.download='bravas-schedule-bundle-'+today+'.json';a2.click();await store.audit('export',ok.length+' items');toast('Package downloaded. It contains only approved, non-tentative events.');});
  root.append(btn);if(!D.can.export(role))root.append(el('p','muted','Only an approver or owner can download the package.'));
+ const live=el('div','');root.prepend(live);renderLive(live);
+}
+async function renderLive(box){
+ box.replaceChildren(el('h3','','Live on the website'));
+ if(!D.can.approve(role)){box.append(el('p','muted','Approvers and owners can see what is live.'));return;}
+ let list=[];try{list=await store.publicList();}catch(e){box.append(el('p','muted','Could not load live records: '+(e.message||e)));return;}
+ if(!list.length){box.append(el('p','muted','Nothing is published yet. Approving an event publishes it here automatically.'));return;}
+ const l=el('div','list');
+ list.sort((a,b)=>String(a.id)<String(b.id)?-1:1).forEach(d=>{
+  const r=el('div','it');const when=d.publishAt>Date.now()?'Scheduled · visible '+new Date(d.publishAt).toLocaleDateString('en-US',{timeZone:'America/New_York'}):'Live';
+  r.append(el('span','t',d.id),el('span','pill '+(d.publishAt>Date.now()?'submitted':'approved'),when),el('span','muted','v'+d.rev));
+  const h=el('button','ghost','History');h.onclick=()=>guard(()=>showHistory(d.id));const w=el('button','danger','Take offline');w.onclick=()=>guard(async()=>{if(!confirm('Take this event off the public website? You can restore it from History.'))return;await store.unpublish(d.id,user.uid);await store.audit('withdraw',d.id);toast('Taken offline.');renderPublish();});
+  r.append(h,w);l.append(r);});
+ box.append(l);
+}
+async function showHistory(id){
+ const hs=await store.history(id);const dlg=$('hist');dlg.replaceChildren();dlg.append(el('h3','','Version history: '+id));
+ const l=el('div','list');hs.forEach(h=>{const r=el('div','it');r.append(el('span','t',(h.action==='publish'?'Published':'Taken offline')+' · v'+h.rev),el('span','muted',new Date(h.at).toLocaleString('en-US',{timeZone:'America/New_York'})));
+  if(h.action==='publish'){const b=el('button','ghost','Restore this version');b.onclick=()=>guard(async()=>{await store.rollbackTo(id,h.rev,user.uid);await store.audit('rollback',id+' to v'+h.rev);dlg.close();toast('Restored version '+h.rev+' as the new live version.');renderPublish();});r.append(b);}l.append(r);});
+ dlg.append(l);const c=el('button','ghost','Close');c.onclick=()=>dlg.close();dlg.append(c);dlg.showModal();
 }
 
 /* ---------- editor ---------- */
@@ -227,7 +247,14 @@ async function persist(action,note,extra){
  const prev=items.find(i=>i.id===e.id);
  let next=D.act(e,'save',{uid:user.uid,email:user.email,role},Object.assign({},ctx(),{previous:prev}));
  if(action!=='save')next=D.act(next,action,{uid:user.uid,email:user.email,role},Object.assign({},ctx(),extra||{}),note);
- await store.save(next);await store.audit(action,next.id);editing=next;await refresh();return next;
+ await store.save(next);await store.audit(action,next.id);editing=next;
+ if(next.approval.state==='approved'&&['approve','approve-flyer'].includes(action))await syncLive(next);
+ await refresh();return next;
+}
+async function syncLive(it){
+ const payload=D.livePayload(it,ctx());
+ if(payload){const rev=await store.publish(payload,user.uid);await store.audit('publish',it.id+' v'+rev);const later=payload.doc.publishAt>Date.now();toast(later?'Approved. It becomes visible on '+new Date(payload.doc.publishAt).toLocaleDateString('en-US',{timeZone:'America/New_York'})+'.':'Approved and published (version '+rev+').');}
+ else{await store.unpublish(it.id,user.uid);await store.audit('withdraw',it.id);}
 }
 const run=(action,msg,note)=>()=>guard(async()=>{const n=await persist(action,note&&note());if(n){toast(msg);$('editor').close();}});
 $('b-save').onclick=run('save','Saved as a draft.');

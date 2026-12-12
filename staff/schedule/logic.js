@@ -152,5 +152,22 @@ function makeBundle(items,ctx,actor){
   (p.type==='entry'?entries:recurring).push(p.entry);if(p.file)files.push(p.file);});
  return {format:'bravas-schedule-bundle/1',generatedAt:new Date(ctx&&ctx.now||Date.now()).toISOString(),entries,recurring,files,skipped};
 }
-return {ruleOk,ROLES,APPROVAL,MAX_FLYER_BYTES,can,blank,slug,check,act,publicForm,makeBundle,ruleDates,publicRule};
+
+/* ---- live publication (Firestore) ---- */
+function easternStartMs(date){const a=date.split('-').map(Number);for(const h of [4,5]){const ms=Date.UTC(a[0],a[1]-1,a[2],h);const e=S.easternNow(ms);if(e.date===date&&e.minutes<60)return ms;}return Date.UTC(a[0],a[1]-1,a[2],5);}
+/* The sanitized public record (and optional flyer) for one approved item, or null. Only whitelisted fields exist here. */
+function livePayload(it,ctx){
+ if(it&&it.bookingStatus==='cancelled')return null;   // cancelled = withdrawn from the public record
+ const p=publicForm(it,ctx);if(!p)return null;
+ const now=(ctx&&ctx.now)||Date.now(),today=(ctx&&ctx.today)||S.easternNow(now).date;
+ const e=Object.assign({},p.entry);const later=e.publishOn&&e.publishOn>today;
+ const publishAt=later?easternStartMs(e.publishOn):now-60000;
+ e.status='PUBLISHED';delete e.publishOn;           // release time is enforced by the database record, not by this field
+ if(p.file)e.flyer={src:p.file.path,status:'approved'};else delete e.flyer;
+ const doc={id:e.id,kind:p.type,entry:JSON.stringify(e),publishAt,tuesdayOk:!!it.tuesdayOk,hasFlyer:!!p.file};
+ if(p.type==='entry'){const a=e.date.split('-').map(Number);doc.eventDay=Date.UTC(a[0],a[1]-1,a[2],12);}
+ else{const r=p.entry;const set=new Set();if(r.freq==='custom')(r.dates||[]).forEach(d=>set.add(S.weekdayOf(d)));else if(r.weekday)set.add(r.weekday);else ruleDates(r,today,800).forEach(d=>set.add(S.weekdayOf(d)));doc.weekdays=[...set];}
+ return {doc,flyer:p.file?{id:e.id,dataUrl:p.file.dataUrl,publishAt}:null};
+}
+return {easternStartMs,livePayload,ruleOk,ROLES,APPROVAL,MAX_FLYER_BYTES,can,blank,slug,check,act,publicForm,makeBundle,ruleDates,publicRule};
 });

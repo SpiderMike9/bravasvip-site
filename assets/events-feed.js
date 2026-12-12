@@ -5,6 +5,7 @@
  'use strict';
  const S=window.BravasSchedule;if(!S)return;
  const FEED='/assets/flyers/flyers.json';
+ const U=p=>(window.BravasLive&&window.BravasLive.flyerUrl(p))||p;
  const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text)n.textContent=text;return n;};
  const longDate=new Intl.DateTimeFormat('en-US',{timeZone:'UTC',weekday:'long',month:'long',day:'numeric'});
  const monthName=new Intl.DateTimeFormat('en-US',{timeZone:'UTC',month:'long'});
@@ -49,8 +50,8 @@
     this.status.textContent=snap.carryover?'TONIGHT AT BRAVAS':'TODAY AT BRAVAS';
     const slide=el('article','event-feature flyer-slide');slide.dataset.eventId=f.id;
     if(hasFlyer(f)){
-     const a=el('a','flyer');a.href=f.src;a.target='_blank';a.rel='noopener';a.setAttribute('aria-label','Open full flyer: '+f.title);
-     const img=el('img');img.src=f.src;img.alt=f.alt||f.title;img.width=1122;img.height=1402;img.decoding='async';
+     const a=el('a','flyer');a.href=U(f.src);a.target='_blank';a.rel='noopener';a.setAttribute('aria-label','Open full flyer: '+f.title);
+     const img=el('img');img.src=U(f.src);img.alt=f.alt||f.title;img.width=1122;img.height=1402;img.decoding='async';
      img.addEventListener('error',()=>{failed.add(f.src);render();});
      a.append(img);slide.append(a);
     }else slide.classList.add('flyer-text-only');
@@ -85,7 +86,7 @@
    if(day.time)copy.append(el('p','calendar-time',day.time));
    copy.append(el('p','',day.lead||''));
    const a=el('a','textlink','Reserve your seat ↗');a.href=day.reserve;copy.append(a);
-   if(hasFlyer(day)){const v=el('a','textlink calendar-flyer-link','View flyer ↗');v.href=day.src;v.target='_blank';v.rel='noopener';copy.append(v);}
+   if(hasFlyer(day)){const v=el('a','textlink calendar-flyer-link','View flyer ↗');v.href=U(day.src);v.target='_blank';v.rel='noopener';copy.append(v);}
    card.append(date,copy);frag.append(card);
   });
   if(!items.length)frag.append(el('p','',root.dataset.calendarMode==='without-flyers'?'More dates will be announced soon.':'New dates are coming soon. Explore our weekly nights below.'));
@@ -115,7 +116,9 @@
   try{
    const r=await fetch(FEED,{cache:'no-cache'});if(!r.ok)throw Error('Feed unavailable ('+r.status+')');
    let reg={};try{const ar=await fetch('/assets/artists/artists.json',{cache:'no-cache'});if(ar.ok)reg=await ar.json();}catch(_){}
-   const data=await r.json();const next=S.compile(data,{artists:S.artistMap(reg)});
+   let data=await r.json();
+   if(window.BravasLive)data=await window.BravasLive.merge(data,{S,artists:S.artistMap(reg)});
+   const next=S.compile(data,{artists:S.artistMap(reg)});
    if(next.errors.length&&JSON.stringify(next.errors)!==JSON.stringify(sched&&sched.errors))console.warn('BRAVAS flyers.json problems (fix in GitHub):\n- '+next.errors.join('\n- '));
    sched=next;render();
   }catch(e){console.warn('BRAVAS events feed:',e.message);/* keep HTML fallback or last good feed */}

@@ -31,6 +31,25 @@ export async function createFirebaseStore(){
   async list(){const s=await fs.getDocs(fs.collection(db,'scheduleItems'));return s.docs.map(d=>d.data());},
   async save(item){await fs.setDoc(fs.doc(db,'scheduleItems',item.id),item);},
   async remove(id){await fs.deleteDoc(fs.doc(db,'scheduleItems',id));},
+  /* ---- live publication: private snapshot history first, then the public record ---- */
+  async publish(payload,by){
+   const d=payload.doc,ts=ms=>fs.Timestamp.fromMillis(ms);
+   const cur=await fs.getDoc(fs.doc(db,'publicEvents',d.id));const rev=(cur.exists()?cur.data().rev:0)+1;
+   const pub=Object.assign({},d,{rev,publishAt:ts(d.publishAt),updatedBy:by||'',updatedAt:fs.serverTimestamp()});if(d.eventDay)pub.eventDay=ts(d.eventDay);
+   await fs.setDoc(fs.doc(db,'publicHistory',d.id+'__'+rev),{id:d.id,rev,action:'publish',snapshot:JSON.stringify(Object.assign({},d,{rev})),flyer:payload.flyer?payload.flyer.dataUrl:'',by:by||'',at:Date.now()});
+   if(payload.flyer)await fs.setDoc(fs.doc(db,'publicFlyers',d.id),{id:d.id,dataUrl:payload.flyer.dataUrl,publishAt:ts(d.publishAt),rev});
+   else if((cur.exists()&&cur.data().hasFlyer))await fs.deleteDoc(fs.doc(db,'publicFlyers',d.id));
+   await fs.setDoc(fs.doc(db,'publicEvents',d.id),pub);return rev;
+  },
+  async unpublish(id,by){
+   const cur=await fs.getDoc(fs.doc(db,'publicEvents',id));if(!cur.exists())return;
+   await fs.setDoc(fs.doc(db,'publicHistory',id+'__'+(cur.data().rev+1)),{id,rev:cur.data().rev+1,action:'withdraw',snapshot:cur.data().entry,flyer:'',by:by||'',at:Date.now()});
+   await fs.deleteDoc(fs.doc(db,'publicEvents',id));try{await fs.deleteDoc(fs.doc(db,'publicFlyers',id));}catch(_){}
+  },
+  async publicList(){const s=await fs.getDocs(fs.collection(db,'publicEvents'));return s.docs.map(x=>{const v=x.data();return Object.assign({},v,{publishAt:v.publishAt&&v.publishAt.toMillis?v.publishAt.toMillis():v.publishAt});});},
+  async history(id){const s=await fs.getDocs(fs.query(fs.collection(db,'publicHistory'),fs.where('id','==',id)));return s.docs.map(x=>x.data()).sort((a,b)=>b.rev-a.rev);},
+  async rollbackTo(id,rev,by){const h=(await this.history(id)).find(x=>x.rev===rev&&x.action==='publish');if(!h)throw new Error('That version is not in the history.');
+   const doc=JSON.parse(h.snapshot);delete doc.rev;return this.publish({doc,flyer:h.flyer?{id,dataUrl:h.flyer,publishAt:doc.publishAt}:null},by);},
   async audit(action,detail){try{await fs.addDoc(fs.collection(db,'scheduleAudit'),{action,uid:current.uid,email:current.email,atMs:Date.now(),at:fs.serverTimestamp(),detail:detail||''});}catch(_){}}
  };
 }

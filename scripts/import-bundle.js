@@ -16,7 +16,7 @@ function importBundle(file,opts={}){
   const rids=new Set((b.recurring||[]).map(e=>e.id));
   data.recurring=(data.recurring||[]).filter(e=>!rids.has(e.id)).concat(b.recurring||[]);
   const errs=S.validate(data,{artists,publicFeed:true,assetExists:p=>(b.files||[]).some(f=>f.path===p)||fs.existsSync(path.join(dir,p))});
-  if(errs.length)throw new Error('Package fails validation:\n'+errs.map(e=>typeof e==='string'?e:e.message||JSON.stringify(e)).join('\n'));
+  const list=errs.errors||errs;if(list.length)throw new Error('Package fails validation:\n'+list.join('\n'));
   for(const f of b.files||[]){
     if(!/^\/assets\/flyers\/events\/[a-z0-9-]+\.webp$/.test(f.path))throw new Error('Bad flyer path '+f.path);
     const m=/^data:image\/(webp|jpeg|png);base64,(.+)$/.exec(f.dataUrl||'');if(!m)throw new Error('Bad flyer data '+f.path);
