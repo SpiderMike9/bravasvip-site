@@ -23,7 +23,7 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 20 }
       - name: Public-tree tests
-        run: node --test tests/build-site.test.js tests/deployed-artifact.test.js tests/compliance-guard.test.js tests/menu-privacy.test.js tests/schedule.test.js
+        run: node --test --test-concurrency=1 tests/build-site.test.js tests/deployed-artifact.test.js tests/compliance-guard.test.js tests/menu-privacy.test.js tests/schedule.test.js
       - name: Build allowlisted site
         run: node scripts/build-site.js --manifest
       - name: Upload artifact
