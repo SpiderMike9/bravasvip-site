@@ -1,0 +1,49 @@
+{
+  "_help": "BRAVAS artist library. Register an artist ONCE here, then reference the id from any event (\"artists\": [\"dj-ike\"]). media.approval must be \"approved\" by management before any evergreen flyer is shown publicly. Never add a bio, social link or likeness that has not been supplied and approved. A missing or unapproved flyer simply falls back to generic artwork or the branded BRAVAS card.",
+  "artists": [
+    {
+      "id": "dj-ike",
+      "name": "DJ Ike",
+      "category": "dj",
+      "active": true,
+      "media": {
+        "approval": "approved",
+        "flyer": "/assets/artists/dj-ike-evergreen.webp",
+        "thumb": "/assets/artists/dj-ike-thumb.webp"
+      }
+    },
+    {
+      "id": "dj-juice",
+      "name": "DJ Juice",
+      "category": "dj",
+      "active": true,
+      "media": {
+        "approval": "approved",
+        "flyer": "/assets/artists/dj-juice-evergreen.webp",
+        "thumb": "/assets/artists/dj-juice-thumb.webp"
+      }
+    },
+    {
+      "id": "tyler",
+      "name": "Tyler",
+      "category": "guitarist",
+      "active": true,
+      "media": {
+        "approval": "approved",
+        "flyer": "/assets/artists/tyler-evergreen.webp",
+        "thumb": "/assets/artists/tyler-thumb.webp"
+      }
+    },
+    {
+      "id": "dj-mike-wells",
+      "name": "DJ Mike Wells",
+      "category": "dj",
+      "active": true,
+      "media": {
+        "approval": "approved",
+        "flyer": "/assets/artists/dj-mike-wells-evergreen.webp",
+        "thumb": "/assets/artists/dj-mike-wells-thumb.webp"
+      }
+    }
+  ]
+}

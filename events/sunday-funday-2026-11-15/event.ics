@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//BRAVAS//Entertainment Calendar//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:sunday-funday-2026-11-15@bravasvip.com
+DTSTAMP:20261115T000000Z
+SUMMARY:Sunday Funday Brunch
+DTSTART;VALUE=DATE:20261115
+DTEND;VALUE=DATE:20261116
+LOCATION:BRAVAS\, 113-A Goldsboro St.\, Wilson\, NC
+DESCRIPTION:Overly Loaded food truck on site with loaded fries\, wings and loaded eggs. Music by DJ Juice. Sunday\, November 15\, 3 PM–10 PM. Reservations: https://tally.so/r/RWdAv4?date=2026-11-15 Show time to be announced.
+URL:https://bravasvip.com/events/sunday-funday-2026-11-15/
+END:VEVENT
+END:VCALENDAR

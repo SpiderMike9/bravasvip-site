@@ -1,5 +1,5 @@
 {
-  "_help": "Weekly flyers publish automatically in America/New_York time; no daily uploads. To replace one day, add an entry to \"flyers\" with: date (YYYY-MM-DD, Eastern), title, src (/assets/flyers/your-file.webp), and optional publishAt (24-hour HH:MM, defaults to settings), time (event hours), lead (description), reserve (https link). To close one date add {\"date\": \"YYYY-MM-DD\", \"closed\": true}. Tuesdays are closed unless the entry has \"open\": true. One entry per date. See /assets/flyers/README.md.",
+  "_help": "Weekly flyers publish automatically in America/New_York time; no daily uploads. To replace one day, add an entry to \"flyers\" with: date (YYYY-MM-DD, Eastern), title, slug (lowercase-with-hyphens, used in the event link), and optional src (/assets/flyers/your-file.webp), category (live-music, dj, special or food), performers, publishAt (24-hour HH:MM), time, doorsAt, lastEntry, performanceStart, performanceEnd, lead (description), reserve (https link). Only add what is confirmed; leave unknown times out. To close one date add {\"date\": \"YYYY-MM-DD\", \"closed\": true}. A second event on the same day uses \"additional\": true. A day that is normally closed needs \"open\": true. Do not put prices or offers for alcoholic beverages in this file: the compliance check (node scripts/compliance-scan.js) will fail the commit. See /assets/flyers/README.md.",
   "settings": {
     "defaultPublishTime": "09:00",
     "publishTimes": {}
@@ -23,7 +23,19 @@
       ]
     },
     "tuesday": {
-      "closed": true
+      "title": "Tuesday Entertainment — Details Coming Soon",
+      "alt": "Tuesdays at the lounge: $2 tacos. Entertainment and hours coming soon.",
+      "lead": "$2 tacos on Tuesdays. Entertainment and hours coming soon.",
+      "rows": [
+        [
+          "Food",
+          "$2 tacos"
+        ],
+        [
+          "Hours",
+          "To be confirmed"
+        ]
+      ]
     },
     "wednesday": {
       "title": "Spoken Word Wednesday",
@@ -72,7 +84,7 @@
       "src": "/assets/flyers/weekly/feel-good-friday.webp",
       "alt": "BRAVAS Feel Good Friday flyer: friends laughing over drinks in a warm, candlelit lounge. Private social lounge, bravasvip.com.",
       "time": "3 PM–12 AM",
-      "lead": "Good music, good people, good drinks. Start the weekend right.",
+      "lead": "Good music, good people. Start the weekend right.",
       "rows": [
         [
           "Open",
@@ -587,8 +599,7 @@
       "reserve": "https://tally.so/r/RWdAv4?date=2026-12-03"
     },
     {
-      "src": "/assets/flyers/feel-good-friday-2026-12-04.webp",
-      "alt": "BRAVAS Bar presents Feel Good Friday's with DJ Mike Wells, 8 PM to 1:00 AM. Ladies free until 11. Overly Loaded food truck on site. 113 Goldsboro St, Wilson NC. Good vibes, great music, great food.",
+      "alt": "BRAVAS presents Feel Good Friday's with DJ Mike Wells, 8 PM to 1:00 AM. Overly Loaded food truck on site. 113 Goldsboro St, Wilson NC.",
       "id": "feel-good-friday-2026-12-04",
       "date": "2026-12-04",
       "startsAt": "2026-12-04T20:00:00-05:00",
@@ -597,7 +608,7 @@
       "publishAt": "00:00",
       "title": "Feel Good Friday's with DJ Mike Wells",
       "pill": "Feel Good Friday's · DJ Mike Wells · 8 PM–1 AM",
-      "lead": "Good vibes, great music, great food. DJ Mike Wells on the ones, ladies free until 11, and the Overly Loaded food truck on site.",
+      "lead": "Good vibes, great music, great food. DJ Mike Wells on the ones, with the Overly Loaded food truck on site.",
       "rows": [
         [
           "Time",
@@ -606,10 +617,6 @@
         [
           "Music",
           "DJ Mike Wells"
-        ],
-        [
-          "Ladies",
-          "Free until 11 PM"
         ],
         [
           "Food",
@@ -627,8 +634,7 @@
       "reserve": "https://tally.so/r/RWdAv4?date=2026-12-04"
     },
     {
-      "src": "/assets/flyers/vip-saturday-2026-12-05.webp",
-      "alt": "BRAVAS Bar & Lounge presents V.I.P. Saturdays with DJ Ak the Voice, 9 PM to 2:00 AM. Ladies free until 11. For booth or bottle info call or text 252-230-1860. Overly Loaded food truck will be on site. 113 Goldsboro St, Wilson NC.",
+      "alt": "BRAVAS presents V.I.P. Saturdays with DJ Ak the Voice, 9 PM to 2:00 AM. Overly Loaded food truck on site. 113 Goldsboro St, Wilson NC.",
       "id": "vip-saturday-2026-12-05",
       "date": "2026-12-05",
       "startsAt": "2026-12-05T21:00:00-05:00",
@@ -637,7 +643,7 @@
       "publishAt": "00:00",
       "title": "V.I.P. Saturday with DJ Ak the Voice",
       "pill": "V.I.P. Saturday · DJ Ak the Voice · 9 PM–2 AM",
-      "lead": "V.I.P. Saturdays at BRAVAS with DJ Ak the Voice. Ladies free until 11, and the Overly Loaded food truck on site. For booth or bottle info, call or text 252-230-1860.",
+      "lead": "V.I.P. Saturdays at BRAVAS with DJ Ak the Voice and the Overly Loaded food truck on site.",
       "rows": [
         [
           "Time",
@@ -646,14 +652,6 @@
         [
           "Music",
           "DJ Ak the Voice"
-        ],
-        [
-          "Ladies",
-          "Free until 11 PM"
-        ],
-        [
-          "Booths & bottles",
-          "Call/text 252-230-1860"
         ],
         [
           "Food",
@@ -671,8 +669,7 @@
       "reserve": "https://tally.so/r/RWdAv4?date=2026-12-05"
     },
     {
-      "src": "/assets/flyers/jj-lewis-birthday-2026-12-11.webp",
-      "alt": "BRAVAS Bar & Tavern presents J.J. Lewis Birthday Celebration, Friday December 11. Music by DJ Juice. Free food for all members, first come first serve: steak, mac and cheese, salad. Fight viewing: Tyson Fury vs Anthony Joshua and Deontay Wilder vs Martin Bakole. For bottle service contact 252-230-1860. 113 Goldsboro St, Wilson NC.",
+      "alt": "BRAVAS presents the J.J. Lewis Birthday Celebration, Friday December 11. Music by DJ Juice. Free food for all members, first come first serve: steak, mac and cheese, salad. Fight viewing. 113 Goldsboro St, Wilson NC.",
       "id": "jj-lewis-birthday-2026-12-11",
       "date": "2026-12-11",
       "publishAt": "00:00",
@@ -695,10 +692,6 @@
         [
           "Fights",
           "Fury vs Joshua · Wilder vs Bakole"
-        ],
-        [
-          "Bottle service",
-          "Call/text 252-230-1860"
         ],
         [
           "Where",
@@ -746,6 +739,200 @@
         ]
       ],
       "reserve": "https://tally.so/r/RWdAv4?date=2026-12-12"
+    },
+    {
+      "date": "2026-12-14",
+      "id": "tyler-live-2026-12-14",
+      "slug": "live-at-bravas-an-evening-with-tyler",
+      "title": "Live at BRAVAS: An Evening with Tyler",
+      "category": "live-music",
+      "featured": true,
+      "performers": [
+        "Tyler"
+      ],
+      "alt": "Live at BRAVAS: An Evening with Tyler, Monday, December 14, 2026.",
+      "lead": "Experience an intimate evening of live music at BRAVAS featuring Tyler on guitar, accompanied by a live drummer. Enjoy live instrumentation, good company and the signature BRAVAS atmosphere.",
+      "rows": [
+        [
+          "Live",
+          "Tyler on guitar · Live drummer"
+        ],
+        [
+          "Show time",
+          "To be announced"
+        ],
+        [
+          "Where",
+          "113-A Goldsboro St., Wilson"
+        ]
+      ],
+      "ticketing": "not_available",
+      "status": "PUBLISHED",
+      "artists": [
+        "tyler"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "id": "dj-ike-2026-12-24",
+      "slug": "dj-ike-2026-12-24",
+      "title": "Christmas Eve with DJ Ike",
+      "category": "dj",
+      "alt": "Christmas Eve with DJ Ike, 2026-12-24.",
+      "lead": "Spend Christmas Eve at BRAVAS with DJ Ike.",
+      "rows": [
+        [
+          "Music",
+          "DJ Ike"
+        ],
+        [
+          "Hours",
+          "To be confirmed"
+        ],
+        [
+          "Where",
+          "113-A Goldsboro St., Wilson"
+        ]
+      ],
+      "ticketing": "not_available",
+      "status": "PUBLISHED",
+      "artists": [
+        "dj-ike"
+      ]
+    },
+    {
+      "date": "2027-01-07",
+      "id": "dj-ike-2027-01-07",
+      "slug": "dj-ike-2027-01-07",
+      "title": "Throwback Thursday with DJ Ike",
+      "category": "dj",
+      "alt": "Throwback Thursday with DJ Ike, 2027-01-07.",
+      "lead": "DJ Ike behind the decks for Throwback Thursday at BRAVAS.",
+      "rows": [
+        [
+          "Music",
+          "DJ Ike"
+        ],
+        [
+          "Where",
+          "113-A Goldsboro St., Wilson"
+        ]
+      ],
+      "ticketing": "not_available",
+      "status": "PUBLISHED",
+      "artists": [
+        "dj-ike"
+      ]
+    },
+    {
+      "date": "2027-01-14",
+      "id": "dj-ike-2027-01-14",
+      "slug": "dj-ike-2027-01-14",
+      "title": "Throwback Thursday with DJ Ike",
+      "category": "dj",
+      "alt": "Throwback Thursday with DJ Ike, 2027-01-14.",
+      "lead": "DJ Ike behind the decks for Throwback Thursday at BRAVAS.",
+      "rows": [
+        [
+          "Music",
+          "DJ Ike"
+        ],
+        [
+          "Where",
+          "113-A Goldsboro St., Wilson"
+        ]
+      ],
+      "ticketing": "not_available",
+      "status": "PUBLISHED",
+      "artists": [
+        "dj-ike"
+      ]
+    },
+    {
+      "date": "2027-01-21",
+      "id": "dj-ike-2027-01-21",
+      "slug": "dj-ike-2027-01-21",
+      "title": "Throwback Thursday with DJ Ike",
+      "category": "dj",
+      "alt": "Throwback Thursday with DJ Ike, 2027-01-21.",
+      "lead": "DJ Ike behind the decks for Throwback Thursday at BRAVAS.",
+      "rows": [
+        [
+          "Music",
+          "DJ Ike"
+        ],
+        [
+          "Where",
+          "113-A Goldsboro St., Wilson"
+        ]
+      ],
+      "ticketing": "not_available",
+      "status": "PUBLISHED",
+      "artists": [
+        "dj-ike"
+      ]
+    },
+    {
+      "date": "2027-01-28",
+      "id": "dj-ike-2027-01-28",
+      "slug": "dj-ike-2027-01-28",
+      "title": "Throwback Thursday with DJ Ike",
+      "category": "dj",
+      "alt": "Throwback Thursday with DJ Ike, 2027-01-28.",
+      "lead": "DJ Ike behind the decks for Throwback Thursday at BRAVAS.",
+      "rows": [
+        [
+          "Music",
+          "DJ Ike"
+        ],
+        [
+          "Where",
+          "113-A Goldsboro St., Wilson"
+        ]
+      ],
+      "ticketing": "not_available",
+      "status": "PUBLISHED",
+      "artists": [
+        "dj-ike"
+      ]
     }
-  ]
+  ],
+  "hours": {
+    "_help": "Central operating hours. Times are America/New_York, 24-hour HH:MM. Fill only what is confirmed: opens, lastEntry (last admission) or closes. Last entry is not a closing time and is not an alcohol-service time. status: confirmed | existing (carried over, unchanged) | unconfirmed.",
+    "days": {
+      "sunday": {
+        "opens": "15:00",
+        "closes": "00:00",
+        "status": "existing"
+      },
+      "monday": {
+        "opens": "15:00",
+        "closes": "00:00",
+        "status": "existing"
+      },
+      "tuesday": {
+        "status": "unconfirmed"
+      },
+      "wednesday": {
+        "opens": "15:00",
+        "closes": "00:00",
+        "status": "existing"
+      },
+      "thursday": {
+        "opens": "15:00",
+        "closes": "00:00",
+        "status": "existing"
+      },
+      "friday": {
+        "opens": "15:00",
+        "closes": "00:00",
+        "status": "existing"
+      },
+      "saturday": {
+        "opens": "15:00",
+        "closes": "01:00",
+        "status": "existing"
+      }
+    }
+  }
 }

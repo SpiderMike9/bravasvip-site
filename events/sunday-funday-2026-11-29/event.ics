@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//BRAVAS//Entertainment Calendar//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:sunday-funday-2026-11-29@bravasvip.com
+DTSTAMP:20261129T000000Z
+SUMMARY:Sunday Funday
+DTSTART;VALUE=DATE:20261129
+DTEND;VALUE=DATE:20261130
+LOCATION:BRAVAS\, 113-A Goldsboro St.\, Wilson\, NC
+DESCRIPTION:Sunday Funday at BRAVAS: eat\, drink\, vibe. Overly Loaded food truck on site. Reservations: https://tally.so/r/RWdAv4?date=2026-11-29 Show time to be announced.
+URL:https://bravasvip.com/events/sunday-funday-2026-11-29/
+END:VEVENT
+END:VCALENDAR

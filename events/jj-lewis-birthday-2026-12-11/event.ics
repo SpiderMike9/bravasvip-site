@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//BRAVAS//Entertainment Calendar//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:jj-lewis-birthday-2026-12-11@bravasvip.com
+DTSTAMP:20261211T000000Z
+SUMMARY:J.J. Lewis Birthday Celebration with DJ Juice
+DTSTART;VALUE=DATE:20261211
+DTEND;VALUE=DATE:20261212
+LOCATION:BRAVAS\, 113-A Goldsboro St.\, Wilson\, NC
+DESCRIPTION:Join us for J.J. Lewis's birthday celebration with music by DJ Juice. Free food for all members\, first come first serve: steak\, mac and cheese and salad. Live fight viewing: Fury vs Joshua and Wilder vs Bakole. Reservations: https://tally.so/r/RWdAv4?date=2026-12-11 Show time to be announced.
+URL:https://bravasvip.com/events/jj-lewis-birthday-2026-12-11/
+END:VEVENT
+END:VCALENDAR

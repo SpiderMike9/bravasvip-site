@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* Checks assets/flyers/flyers.json: dates, times, duplicate dates, Tuesday openings, missing flyer files.
+/* Checks assets/flyers/flyers.json: dates, times, duplicate dates, openings on normally closed days, missing flyer files.
    Run: node scripts/validate-events.js   (exit code 1 when something needs fixing) */
 'use strict';
 const fs=require('fs'),path=require('path');
@@ -14,7 +14,13 @@ catch(e){
  const msg=rel+' is not valid JSON: '+e.message+'. Check for a missing comma, an extra comma before } or ], or a missing quote.';
  console.error(gh?'::error file='+rel+'::'+msg:'✗ '+msg);process.exit(1);
 }
-const {errors}=S.validate(data,{assetExists:src=>fs.existsSync(path.join(root,src))});
+const assetExists=src=>fs.existsSync(path.join(root,src));
+let reg={artists:[]};
+try{reg=JSON.parse(fs.readFileSync(path.join(root,'assets/artists/artists.json'),'utf8'));}
+catch(e){console.error('✗ assets/artists/artists.json is not valid JSON: '+e.message);process.exit(1);}
+const artistErrors=S.validateArtists(reg,{assetExists});
+const {errors:evErrors}=S.validate(data,{assetExists,artists:S.artistMap(reg),publicFeed:true});
+const errors=artistErrors.map(m=>'artists.json: '+m).concat(evErrors);
 if(errors.length){
  errors.forEach(m=>console.error(gh?'::error file='+rel+'::'+m:'✗ '+m));
  console.error('\n'+errors.length+' problem(s) in '+rel+'. Fix them in GitHub and commit again.');
