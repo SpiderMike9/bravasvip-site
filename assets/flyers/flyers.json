@@ -519,8 +519,6 @@
       "reserve": "https://tally.so/r/RWdAv4?date=2026-11-29"
     },
     {
-      "src": "/assets/flyers/wednesday-night-social-2026-12-02.webp",
-      "alt": "BRAVAS Bar & Tavern Wednesday Night Social, 7 PM to 11 PM. Sounds by DJ Juice. $10 shots all night, no entry fee. Birthday celebration for Brittany \"Messy\" Newsome. Come out, socialize and enjoy great music from one of the hottest DJs.",
       "id": "wednesday-night-social-2026-12-02",
       "date": "2026-12-02",
       "startsAt": "2026-12-02T19:00:00-05:00",
@@ -529,7 +527,7 @@
       "publishAt": "00:00",
       "title": "Wednesday Night Social: Birthday Celebrations",
       "pill": "Wednesday Night Social · DJ Juice · 7 PM–11 PM",
-      "lead": "Come out, socialize and enjoy great music from DJ Juice. $10 shots all night, no entry fee. Celebrating Brittany \"Messy\" Newsome and the Twins, Teshone & Keshone.",
+      "lead": "Come out, socialize and enjoy great music from DJ Juice. No entry fee. Celebrating Brittany \"Messy\" Newsome and the Twins, Teshone & Keshone.",
       "rows": [
         [
           "Time",
@@ -538,10 +536,6 @@
         [
           "Music",
           "DJ Juice"
-        ],
-        [
-          "Specials",
-          "$10 shots all night"
         ],
         [
           "Birthdays",
@@ -559,17 +553,15 @@
       "reserve": "https://tally.so/r/RWdAv4?date=2026-12-02"
     },
     {
-      "src": "/assets/flyers/thirsty-thursday-2026-12-03.webp",
-      "alt": "BRAVAS Bar & Tavern Thirsty Thursday, 7 PM to 1 AM. DJ Juice keeping the vibe all night. $12 shots of Don Julio all night. Everything Bussin food truck. 113 Goldsboro St, Wilson NC.",
       "id": "thirsty-thursday-2026-12-03",
       "date": "2026-12-03",
       "startsAt": "2026-12-03T19:00:00-05:00",
       "endsAt": "2026-12-04T01:00:00-05:00",
       "time": "7 PM–1 AM",
       "publishAt": "00:00",
-      "title": "Thirsty Thursday with DJ Juice",
-      "pill": "Thirsty Thursday · DJ Juice · 7 PM–1 AM",
-      "lead": "Thirsty Thursday at BRAVAS Bar & Tavern. DJ Juice keeping the vibe all night, $12 shots of Don all night, and the Everything Bussin food truck on site.",
+      "title": "Thursday Night with DJ Juice",
+      "pill": "Thursday Night · DJ Juice · 7 PM–1 AM",
+      "lead": "Thursday night at BRAVAS with DJ Juice keeping the vibe all night, and the Everything Bussin food truck on site.",
       "rows": [
         [
           "Time",
@@ -578,10 +570,6 @@
         [
           "Music",
           "DJ Juice"
-        ],
-        [
-          "Specials",
-          "$12 shots of Don all night"
         ],
         [
           "Food",
