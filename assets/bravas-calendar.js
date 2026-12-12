@@ -354,7 +354,7 @@
  if(cals.length||weeks.length||rosters.length||document.querySelector('[data-hours-day],[data-hours-summary]')){
   refresh();
   /* Re-render at Eastern midnight so "today" and the week strip roll over, even on a page left open. */
-  setInterval(()=>{if(!document.hidden)refresh();},5*60000);
+  setInterval(()=>{if(!document.hidden)refresh();},60000);
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh();});
  }
 })();

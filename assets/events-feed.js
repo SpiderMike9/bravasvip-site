@@ -125,6 +125,6 @@
   finally{loading=false;}
  }
  refresh();
- setInterval(()=>{if(!document.hidden)refresh();},5*60000);
+ setInterval(()=>{if(!document.hidden)refresh();},60000);
  document.addEventListener('visibilitychange',()=>{if(!document.hidden){render();refresh();}});
 })();
