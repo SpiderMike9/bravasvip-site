@@ -26,7 +26,7 @@ jobs:
       - name: Build from allowlist and verify
         run: node scripts/build-site.js --manifest
       - name: Public-tree tests (allowlist, menu, blocked artwork)
-        run: node --test tests/build-site.test.js tests/compliance-guard.test.js
+        run: node --test tests/build-site.test.js tests/compliance-guard.test.js tests/deployed-artifact.test.js
       - name: Show what would be published
         run: wc -l dist-manifest.txt && cat dist-manifest.txt
       - uses: actions/upload-pages-artifact@v3
