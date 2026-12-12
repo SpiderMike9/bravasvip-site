@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//BRAVAS//Entertainment Calendar//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:road-to-playoffs-2026-11-20@bravasvip.com
+DTSTAMP:20261120T000000Z
+SUMMARY:Road to the Playoffs Official After Party: Hunt vs Fike
+DTSTART;VALUE=DATE:20261120
+DTEND;VALUE=DATE:20261121
+LOCATION:BRAVAS\, 113-A Goldsboro St.\, Wilson\, NC
+DESCRIPTION:The official after party for the Hunt vs Fike cross town rivalry. Music by DJ Ike. Overly Loaded food truck on the premises. Reservations: https://tally.so/r/RWdAv4?date=2026-11-20 Show time to be announced.
+URL:https://bravasvip.com/events/road-to-playoffs-2026-11-20/
+END:VEVENT
+END:VCALENDAR

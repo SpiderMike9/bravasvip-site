@@ -1,0 +1,136 @@
+/* BRAVAS Entertainment Calendar. Scoped to .bcal / .bcal-*; no global rules.
+   Dark surfaces, restrained gold, large touch targets, no horizontal scroll. */
+.bcal,.bcal-weekwrap{--bc-ink:#171014;--bc-ink2:#21181e;--bc-gold:#c4a57d;--bc-gold-d:#9a7c55;--bc-cream:#f4efe7;--bc-line:#3a2c33;--bc-muted:#b9aca4;margin:48px 0 0;color:var(--bc-cream)}
+.bcal-weekwrap{margin:34px 0 0;color:#21181e}
+.bcal *{box-sizing:border-box}
+.bcal a{color:inherit}
+.bcal button{font:inherit;color:inherit}
+.bcal :focus-visible{outline:2px solid var(--bc-gold);outline-offset:2px}
+.bcal-eyebrow{font-size:10px;font-weight:700;letter-spacing:.2em;color:var(--bc-gold);margin:0 0 14px}
+.bcal-featured{background:var(--bc-ink);padding:34px 36px;margin-bottom:22px;border:1px solid #bda07755}
+.bcal-featured:empty{display:none}
+.bcal-featured-body{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:34px;align-items:center}
+.bcal-featured-date{font-size:11px;letter-spacing:.16em;color:var(--bc-gold);margin:0 0 10px}
+.bcal-featured-title{font-size:clamp(32px,4.6vw,56px);line-height:1.02;margin:0 0 14px;overflow-wrap:anywhere}
+.bcal-featured-title a{text-decoration:none}.bcal-featured-title a:hover{text-decoration:underline;text-decoration-color:var(--bc-gold)}
+.bcal-featured-img{display:block;width:min(240px,32vw);height:auto;object-fit:contain;background:#000}
+.bcal-card-with{font-size:12px;letter-spacing:.06em;color:var(--bc-gold);margin:0 0 10px}
+.bcal-card-lead{font-size:14px;line-height:1.75;color:#e5ddcf;max-width:62ch}
+.bcal-actions{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;margin-top:20px}
+.bcal-btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;background:var(--bc-gold);color:var(--bc-ink)!important;font-size:11px;font-weight:700;letter-spacing:.06em;text-decoration:none;border:1px solid var(--bc-gold)}
+.bcal-btn:hover{background:#d6bb98}
+.bcal-link{font-size:11px;font-weight:700;letter-spacing:.04em;border-bottom:1px solid var(--bc-gold);padding:12px 0 4px;text-decoration:none}
+.bcal-fine{font-size:10px;line-height:1.6;color:var(--bc-muted);margin-top:14px}
+.bcal-controls{display:flex;flex-wrap:wrap;gap:14px 24px;justify-content:space-between;align-items:center;background:var(--bc-ink2);padding:14px 18px;border:1px solid var(--bc-line);border-bottom:0}
+.bcal-views,.bcal-filter{display:flex;flex-wrap:wrap;gap:8px}
+.bcal-tab,.bcal-chipbtn{min-height:44px;padding:0 18px;background:transparent;border:1px solid var(--bc-line);font-size:11px;font-weight:700;letter-spacing:.06em;cursor:pointer}
+.bcal-tab[aria-pressed=true],.bcal-chipbtn[aria-pressed=true]{background:var(--bc-gold);border-color:var(--bc-gold);color:var(--bc-ink)}
+.bcal-chipbtn{min-height:40px;padding:0 14px;font-weight:600}
+.bcal-month,.bcal-upcoming{background:var(--bc-ink);border:1px solid var(--bc-line);padding:22px}
+.bcal-nav{display:grid;grid-template-columns:48px minmax(0,1fr) 48px auto;gap:10px;align-items:center;margin-bottom:16px}
+.bcal-nav-mid{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 12px;min-width:0}
+.bcal-month-title{font-size:clamp(26px,4vw,38px);margin:0 8px 0 0;text-align:center}
+.bcal-navbtn{width:48px;height:48px;background:transparent;border:1px solid var(--bc-line);font-size:26px;line-height:1;cursor:pointer}
+.bcal-navbtn:hover,.bcal-todaybtn:hover{border-color:var(--bc-gold)}
+.bcal-todaybtn{height:48px;padding:0 18px;background:transparent;border:1px solid var(--bc-gold);font-size:11px;font-weight:700;letter-spacing:.06em;cursor:pointer}
+.bcal-select{height:40px;background:var(--bc-ink2);color:var(--bc-cream);border:1px solid var(--bc-line);padding:0 10px;font-size:12px}
+.bcal-grid{width:100%;table-layout:fixed;border-collapse:collapse}
+.bcal-grid th{font-size:10px;font-weight:700;letter-spacing:.14em;color:var(--bc-gold);padding:8px 0;text-align:center}
+.bcal-grid td{border:1px solid var(--bc-line);vertical-align:top;padding:0;height:112px;position:relative}
+.bcal-pad{background:#120d10}
+.bcal-day{display:block;width:100%;text-align:left;background:transparent;border:0;padding:8px 9px 4px;cursor:pointer;min-height:44px}
+.bcal-num{font-size:14px;font-weight:600}
+.bcal-cell:hover .bcal-day{background:#ffffff0a}
+.bcal-cell.is-past .bcal-num{color:#8f837c}
+.bcal-cell.is-today .bcal-num{display:inline-flex;align-items:center;justify-content:center;min-width:28px;height:28px;border-radius:50%;background:var(--bc-gold);color:var(--bc-ink)}
+.bcal-cell.is-selected{outline:2px solid var(--bc-gold);outline-offset:-2px;background:#c4a57d14}
+.bcal-dots{display:none;gap:4px;margin-top:4px}
+.bcal-dot{width:7px;height:7px;border-radius:50%;display:inline-block}
+.bcal-dot--special{background:var(--bc-gold)}
+.bcal-dot--recurring{background:transparent;border:1px solid var(--bc-gold-d)}
+.bcal-chips{display:flex;flex-direction:column;gap:3px;padding:0 6px 6px}
+.bcal-chip{display:block;font-size:10.5px;line-height:1.3;padding:3px 6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-decoration:none}
+.bcal-chip--special{background:var(--bc-gold);color:var(--bc-ink)!important;font-weight:700}
+.bcal-chip--special:hover{background:#d6bb98}
+.bcal-chip--recurring{color:var(--bc-muted);border-left:2px solid var(--bc-gold-d)}
+.bcal-chip--cancelled{color:#d9a0a0;text-decoration:line-through}
+.bcal-more{font-size:10px;color:var(--bc-muted);padding:0 6px}
+.bcal-panel{margin-top:22px;border-top:1px solid var(--bc-line);padding-top:22px}
+.bcal-panel-title{font-size:clamp(24px,3.4vw,34px);margin-bottom:18px}
+.bcal-empty,.bcal-cancelled{font-size:14px;color:var(--bc-muted);line-height:1.7}
+.bcal-cancelled{color:#d9a0a0;margin-bottom:10px}
+.bcal-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}
+.bcal-cards--list{grid-template-columns:1fr}
+.bcal-card{background:var(--bc-ink2);border:1px solid var(--bc-line);padding:22px 22px 20px;min-width:0}
+.bcal-card--recurring{border-style:dashed}
+.bcal-card-top{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-bottom:10px}
+.bcal-kind{font-size:10px;font-weight:700;letter-spacing:.16em;color:var(--bc-gold);text-transform:uppercase}
+.bcal-badge{font-size:10px;letter-spacing:.06em;padding:3px 9px;border:1px solid var(--bc-gold-d);color:var(--bc-cream)}
+.bcal-card-title{font-size:clamp(26px,3vw,32px);line-height:1.06;margin-bottom:8px;overflow-wrap:anywhere}
+.bcal-card-title a{text-decoration:none}.bcal-card-title a:hover{text-decoration:underline;text-decoration-color:var(--bc-gold)}
+.bcal-card-date{font-size:12px;letter-spacing:.06em;color:var(--bc-gold);margin-bottom:8px}
+.bcal-facts{display:grid;grid-template-columns:minmax(70px,max-content) minmax(0,1fr);gap:6px 14px;margin:16px 0 0;font-size:12.5px;line-height:1.55}
+.bcal-facts dt{color:var(--bc-muted)}.bcal-facts dd{margin:0}
+/* This Week at BRAVAS */
+.bcal-weekwrap{margin:34px 0 0;color:#21181e}
+.bcal-week-feature{background:#171014;color:#f4efe7;padding:26px 28px;margin-bottom:18px;display:grid;gap:6px;justify-items:start}
+.bcal-week-feature h3{font-size:clamp(28px,3.6vw,40px);margin:0}
+.bcal-week-feature .bcal-eyebrow{margin:0}
+.bcal-week-feature .bcal-btn{margin-top:12px}
+.bcal-week{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px}
+.bcal-week-day{background:#fbf8f3;border:1px solid #d8cec0;padding:14px 12px;display:grid;gap:10px;align-content:start;min-width:0}
+.bcal-week-day.is-today{border-color:#9a7c55;box-shadow:inset 0 0 0 1px #9a7c55}
+.bcal-week-date{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;font-size:10px;letter-spacing:.14em;color:#6f6565}
+.bcal-week-date strong{font-size:24px;font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;letter-spacing:0;color:#171014}
+.bcal-today-badge{font-style:normal;font-size:9px;font-weight:700;letter-spacing:.14em;background:#171014;color:#c4a57d;padding:2px 7px}
+.bcal-week-title{font-family:'Cormorant Garamond',Georgia,serif;font-size:19px;line-height:1.12;margin:0;overflow-wrap:anywhere}
+.bcal-week-title a{text-decoration:none;border-bottom:1px solid #9a7c55}
+.bcal-week-title--closed{color:#8a7f7a}
+.bcal-week-sub{font-size:11px;color:#6f6565;line-height:1.5;margin:2px 0 0}
+.bcal-week-foot{margin-top:6px}
+@media(max-width:1000px){.bcal-week{grid-template-columns:repeat(2,minmax(0,1fr))}.bcal-week-day:last-child:nth-child(odd){grid-column:1/-1}}
+@media(max-width:700px){
+ .bcal{margin-top:30px}
+ .bcal-featured{padding:24px 20px}.bcal-featured-body{grid-template-columns:1fr}.bcal-featured-img{width:min(220px,70%)}
+ .bcal-month,.bcal-upcoming{padding:14px 10px}
+ .bcal-nav{grid-template-columns:48px minmax(0,1fr) 48px;grid-template-areas:'p m n' 't t t'}
+ .bcal-nav>:nth-child(1){grid-area:p}.bcal-nav>:nth-child(2){grid-area:m}.bcal-nav>:nth-child(3){grid-area:n}.bcal-nav>:nth-child(4){grid-area:t}
+ .bcal-grid th{font-size:9px;letter-spacing:.04em;padding:6px 0}
+ .bcal-grid td{height:auto;min-height:52px}
+ .bcal-day{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:52px;height:52px;padding:4px 0;text-align:center}
+ .bcal-dots{display:flex;justify-content:center;min-height:9px}
+ .bcal-chips{display:none}
+ .bcal-cell.is-today .bcal-num{min-width:26px;height:26px}
+ .bcal-week{grid-template-columns:1fr}
+ .bcal-week-day{grid-template-columns:78px minmax(0,1fr);align-items:center}
+ .bcal-card{padding:18px 16px}
+}
+@media(prefers-reduced-motion:no-preference){.bcal-card{animation:bcal-in .25s ease both}@keyframes bcal-in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}}
+.bcal-week-foot a{color:#f4efe7;border-color:#bda077}.bcal-week-eyebrow{color:#dac39f;margin:34px 0 0}
+/* Event pages */
+.bcal-eventpage{max-width:860px}
+.bcal-eventpage h1{font-size:clamp(40px,7vw,76px);margin:6px 0 14px;overflow-wrap:anywhere}
+.bcal-eventpage .eyebrow a{text-decoration:none;color:#795f60}.bcal-page-date{font-size:12px;letter-spacing:.16em;color:#765c42;margin:0 0 8px}
+.bcal-past{background:#171014;color:#f4efe7;padding:10px 14px;font-size:13px;margin:0 0 14px}
+.bcal-eventpage .bcal-badge{color:#171014;border-color:#9a7c55}
+.bcal-page-with{font-size:14px;letter-spacing:.06em;color:#765c42;margin:14px 0 0}
+.bcal-eventpage .deck{margin-top:18px}
+.bcal-facts--page{margin:26px 0;font-size:14px}.bcal-facts--page dt{color:#6f6565}
+.bcal-page-flyer{display:block;max-width:420px;margin:26px 0}.bcal-page-flyer img{display:block;width:100%;height:auto;background:#171014}
+.bcal-eventpage .bcal-btn{background:#442535;border-color:#442535;color:#f4efe7!important}
+.bcal-eventpage .bcal-link{background:none;border:0;border-bottom:1px solid #9a7c55;color:#171014;cursor:pointer;padding:12px 0 4px;font:inherit;font-size:11px;font-weight:700}
+.bcal-eventpage .bcal-fine{color:#6f6565;overflow-wrap:anywhere}
+
+/* ---- artwork thumbnails, branded fallback card, roster (addendum) ---- */
+.bcal-card-head{display:flex;gap:14px;align-items:flex-start}
+.bcal-card-headbody{min-width:0;flex:1}
+.bcal-thumb{flex:0 0 72px;width:72px;height:72px;border:1px solid rgba(200,169,106,.3);background:#0b0b0b;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.bcal-thumb img{display:block;width:100%;height:100%;object-fit:contain}
+.bcal-brandcard{width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,#15110b,#050505);color:#c8a96a;font-family:var(--bcal-display,Georgia,serif);letter-spacing:.18em;font-size:11px;text-align:center}
+.bcal-brandcard--page{width:min(360px,100%);height:auto;aspect-ratio:4/5;flex-direction:column;gap:8px;border:1px solid rgba(200,169,106,.35);font-size:22px;margin:0 0 24px}
+.bcal-brandcard--page small{font-size:11px;letter-spacing:.3em;color:#a89c85}
+.bcal-roster{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.bcal-roster-item{display:flex;gap:14px;align-items:center;border:1px solid rgba(200,169,106,.25);padding:14px;background:#0b0b0b}
+.bcal-roster-name{margin:0 0 4px;font-size:18px;color:#f3ece0}
+.bcal-roster-next{margin:0;font-size:13px;color:#e5ddcf}
+@media(max-width:640px){.bcal-thumb{flex-basis:56px;width:56px;height:56px}.bcal-roster{grid-template-columns:1fr}}

@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//BRAVAS//Entertainment Calendar//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:thirsty-thursday-2026-12-03@bravasvip.com
+DTSTAMP:20261203T000000Z
+SUMMARY:Thursday Night with DJ Juice
+DTSTART;VALUE=DATE:20261203
+DTEND;VALUE=DATE:20261204
+LOCATION:BRAVAS\, 113-A Goldsboro St.\, Wilson\, NC
+DESCRIPTION:Thursday night at BRAVAS with DJ Juice keeping the vibe all night\, and the Everything Bussin food truck on site. Reservations: https://tally.so/r/RWdAv4?date=2026-12-03 Show time to be announced.
+URL:https://bravasvip.com/events/thirsty-thursday-2026-12-03/
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//BRAVAS//Entertainment Calendar//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:dj-ike-2027-01-28@bravasvip.com
+DTSTAMP:20270128T000000Z
+SUMMARY:Throwback Thursday with DJ Ike
+DTSTART;VALUE=DATE:20270128
+DTEND;VALUE=DATE:20270129
+LOCATION:BRAVAS\, 113-A Goldsboro St.\, Wilson\, NC
+DESCRIPTION:DJ Ike behind the decks for Throwback Thursday at BRAVAS. Reservations: https://tally.so/r/RWdAv4?date=2027-01-28 Show time to be announced.
+URL:https://bravasvip.com/events/dj-ike-2027-01-28/
+END:VEVENT
+END:VCALENDAR

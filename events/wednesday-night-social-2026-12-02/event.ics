@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//BRAVAS//Entertainment Calendar//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:wednesday-night-social-2026-12-02@bravasvip.com
+DTSTAMP:20261202T000000Z
+SUMMARY:Wednesday Night Social: Birthday Celebrations
+DTSTART;VALUE=DATE:20261202
+DTEND;VALUE=DATE:20261203
+LOCATION:BRAVAS\, 113-A Goldsboro St.\, Wilson\, NC
+DESCRIPTION:Come out\, socialize and enjoy great music from DJ Juice. No entry fee. Celebrating Brittany "Messy" Newsome and the Twins\, Teshone & Keshone. Reservations: https://tally.so/r/RWdAv4?date=2026-12-02 Show time to be announced.
+URL:https://bravasvip.com/events/wednesday-night-social-2026-12-02/
+END:VEVENT
+END:VCALENDAR

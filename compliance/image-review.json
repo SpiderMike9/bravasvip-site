@@ -1,0 +1,161 @@
+{
+  "_help": "Every flyer image that can appear publicly must be listed here. Text scanning cannot read pictures, so a person has to look at each new flyer. status: approved (a person checked it) | machine_screened (checked by software and an AI visual pass, still needs a person to confirm). A flyer file that is not listed fails the compliance check. Quarantined files live in /compliance/quarantine/ and can never be referenced.",
+  "images": {
+    "/assets/flyers/black-friday-2026-11-27.webp": {
+      "status": "machine_screened",
+      "reviewed": "2026-12-11",
+      "checks": "OCR scan plus visual pass: no drink prices, discounts, specials or free-alcohol offers (past event)",
+      "note": ""
+    },
+    "/assets/flyers/feel-good-friday-2026-12-04.webp": {
+      "status": "machine_screened",
+      "reviewed": "2026-12-11",
+      "checks": "OCR scan plus visual pass: no drink prices, discounts, specials or free-alcohol offers (past event)",
+      "note": ""
+    },
+    "/assets/flyers/fish-fry-2026-11-25.webp": {
+      "status": "machine_screened",
+      "reviewed": "2026-12-11",
+      "checks": "OCR scan plus visual pass: no drink prices, discounts, specials or free-alcohol offers (past event)",
+      "note": ""
+    },
+    "/assets/flyers/founders-day-2026-11-17.jpg": {
+      "status": "machine_screened",
+      "reviewed": "2026-12-11",
+      "checks": "OCR scan plus visual pass: no drink prices, discounts, specials or free-alcohol offers (past event)",
+      "note": ""
+    },
+    "/assets/flyers/friday-2026-11-13.jpg": {
+      "status": "machine_screened",
+      "reviewed": "2026-12-11",
+      "checks": "OCR scan plus visual pass: no drink prices, discounts, specials or free-alcohol offers (past event)",
+      "note": ""
+    },
+    "/assets/flyers/jj-lewis-birthday-2026-12-11.webp": {
+      "status": "machine_screened",
+      "reviewed": "2026-12-11",
+      "checks": "OCR scan plus visual pass: no drink prices, discounts, specials or free-alcohol offers (past event)",
+      "note": "Contains the generic phrase \"Good Drinks\" and a bottle-service contact line. No price, discount or deal. Human decision needed on whether to keep the generic drink wording."
+    },
+    "/assets/flyers/road-to-playoffs-2026-11-20.webp": {
+      "status": "machine_screened",
+      "reviewed": "2026-12-11",
+      "checks": "OCR scan plus visual pass: no drink prices, discounts, specials or free-alcohol offers (past event)",
+      "note": ""
+    },
+    "/assets/flyers/spoken-word-2026-11-11.jpg": {
+      "status": "machine_screened",
+      "reviewed": "2026-12-11",
+      "checks": "OCR scan plus visual pass: no drink prices, discounts, specials or free-alcohol offers (past event)",
+      "note": ""
+    },
+    "/assets/flyers/spoken-word-2026-11-18.webp": {
+      "status": "machine_screened",
+      "reviewed": "2026-12-11",
+      "checks": "OCR scan plus visual pass: no drink prices, discounts, specials or free-alcohol offers (past event)",
+      "note": ""
+    },
+    "/assets/flyers/sunday-funday-2026-11-15.png": {
+      "status": "machine_screened",
+      "reviewed": "2026-12-11",
+      "checks": "OCR scan plus visual pass: no drink prices, discounts, specials or free-alcohol offers (past event)",
+      "note": ""
+    },
+    "/assets/flyers/sunday-funday-2026-11-15.webp": {
+      "status": "machine_screened",
+      "reviewed": "2026-12-11",
+      "checks": "OCR scan plus visual pass: no drink prices, discounts, specials or free-alcohol offers (past event)",
+      "note": ""
+    },
+    "/assets/flyers/sunday-funday-2026-11-29.webp": {
+      "status": "machine_screened",
+      "reviewed": "2026-12-11",
+      "checks": "OCR scan plus visual pass: no drink prices, discounts, specials or free-alcohol offers (past event)",
+      "note": ""
+    },
+    "/assets/flyers/thanksgiving-night-2026-11-26.webp": {
+      "status": "machine_screened",
+      "reviewed": "2026-12-11",
+      "checks": "OCR scan plus visual pass: no drink prices, discounts, specials or free-alcohol offers (past event)",
+      "note": ""
+    },
+    "/assets/flyers/throwback-2026-11-12.jpg": {
+      "status": "machine_screened",
+      "reviewed": "2026-12-11",
+      "checks": "OCR scan plus visual pass: no drink prices, discounts, specials or free-alcohol offers (past event)",
+      "note": ""
+    },
+    "/assets/flyers/throwback-2026-11-19.jpg": {
+      "status": "machine_screened",
+      "reviewed": "2026-12-11",
+      "checks": "OCR scan plus visual pass: no drink prices, discounts, specials or free-alcohol offers (past event)",
+      "note": ""
+    },
+    "/assets/flyers/twins-birthday-2026-12-02.webp": {
+      "status": "machine_screened",
+      "reviewed": "2026-12-11",
+      "checks": "OCR scan plus visual pass: no drink prices, discounts, specials or free-alcohol offers (past event)",
+      "note": ""
+    },
+    "/assets/flyers/vip-saturday-2026-11-14.png": {
+      "status": "machine_screened",
+      "reviewed": "2026-12-11",
+      "checks": "OCR scan plus visual pass: no drink prices, discounts, specials or free-alcohol offers (past event)",
+      "note": ""
+    },
+    "/assets/flyers/vip-saturday-2026-11-14.webp": {
+      "status": "machine_screened",
+      "reviewed": "2026-12-11",
+      "checks": "OCR scan plus visual pass: no drink prices, discounts, specials or free-alcohol offers (past event)",
+      "note": ""
+    },
+    "/assets/flyers/vip-saturday-2026-11-28.webp": {
+      "status": "machine_screened",
+      "reviewed": "2026-12-11",
+      "checks": "OCR scan plus visual pass: no drink prices, discounts, specials or free-alcohol offers (past event)",
+      "note": ""
+    },
+    "/assets/flyers/vip-saturday-2026-12-05.webp": {
+      "status": "machine_screened",
+      "reviewed": "2026-12-11",
+      "checks": "OCR scan plus visual pass: no drink prices, discounts, specials or free-alcohol offers (past event)",
+      "note": ""
+    },
+    "/assets/flyers/weekly/feel-good-friday.webp": {
+      "status": "machine_screened",
+      "reviewed": "2026-12-11",
+      "checks": "OCR scan plus visual pass: no drink prices, discounts, specials or free-alcohol offers",
+      "note": ""
+    },
+    "/assets/flyers/weekly/members-monday.webp": {
+      "status": "machine_screened",
+      "reviewed": "2026-12-11",
+      "checks": "OCR scan plus visual pass: no drink prices, discounts, specials or free-alcohol offers",
+      "note": "Retired from rotation (Members Monday theme removed). File kept, not referenced."
+    },
+    "/assets/flyers/weekly/spoken-word-wednesday.webp": {
+      "status": "machine_screened",
+      "reviewed": "2026-12-11",
+      "checks": "OCR scan plus visual pass: no drink prices, discounts, specials or free-alcohol offers",
+      "note": ""
+    },
+    "/assets/flyers/weekly/sunday-funday-brunch.webp": {
+      "status": "machine_screened",
+      "reviewed": "2026-12-11",
+      "checks": "OCR scan plus visual pass: no drink prices, discounts, specials or free-alcohol offers",
+      "note": ""
+    },
+    "/assets/flyers/weekly/throwback-thursday.webp": {
+      "status": "machine_screened",
+      "reviewed": "2026-12-11",
+      "checks": "OCR scan plus visual pass: no drink prices, discounts, specials or free-alcohol offers",
+      "note": ""
+    },
+    "/assets/flyers/weekly/vip-saturday.webp": {
+      "status": "machine_screened",
+      "reviewed": "2026-12-11",
+      "checks": "OCR scan plus visual pass: no drink prices, discounts, specials or free-alcohol offers",
+      "note": ""
+    }
+  }
+}
