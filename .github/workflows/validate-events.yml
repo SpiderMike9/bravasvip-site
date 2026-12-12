@@ -16,4 +16,4 @@ jobs:
       - name: Check flyers.json (dates, times, duplicates, Tuesdays, flyer files)
         run: node scripts/validate-events.js
       - name: Schedule logic tests
-        run: node --test tests/schedule.test.js tests/compliance-guard.test.js tests/menu-privacy.test.js
+        run: node --test tests/schedule.test.js tests/compliance-guard.test.js tests/menu-privacy.test.js tests/build-site.test.js
