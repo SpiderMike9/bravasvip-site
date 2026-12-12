@@ -20,4 +20,4 @@ jobs:
       - name: Event pages are in sync with flyers.json
         run: node scripts/build-event-pages.js --check
       - name: Schedule, compliance and protected-record tests
-        run: node --test tests/schedule.test.js tests/compliance.test.js tests/artists.test.js tests/dashboard.test.js tests/import.test.js tests/live.test.js tests/build-site.test.js tests/compliance-guard.test.js
+        run: node --test tests/schedule.test.js tests/compliance.test.js tests/artists.test.js tests/dashboard.test.js tests/import.test.js tests/live.test.js tests/build-site.test.js tests/compliance-guard.test.js tests/menu-privacy.test.js
