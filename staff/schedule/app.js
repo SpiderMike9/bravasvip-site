@@ -141,12 +141,12 @@ function renderApprovals(){
 }
 function renderPublish(){
  const root=$('t-publish');root.replaceChildren();
- root.append(el('p','muted','Approved events are packaged into a file. A developer applies it to the website through a reviewed pull request, so nothing goes live from this screen and nothing private is published.'));
+ root.append(el('p','muted','Approving an event publishes it to the website automatically (on its publish date). The package below is an optional backup for a developer; routine work never needs it.'));
  const c={artists,today};
  const ok=[],no=[];items.forEach(i=>{(D.publicForm(i,c)?ok:no).push(i);});
  root.append(el('h3','','Ready to publish ('+ok.length+')'));const a=el('div','list');ok.forEach(i=>a.append(row(i)));root.append(a);
  root.append(el('h3','','Not publishable yet ('+no.length+')'));const b=el('div','list');no.forEach(i=>b.append(row(i,el('span','muted',i.approval.state!=='approved'?'not approved':i.bookingStatus==='tentative'?'tentative':'has problems'))));root.append(b);
- const btn=el('button','primary','Download publish package');btn.disabled=!D.can.export(role)||!ok.length;
+ const btn=el('button','primary','Download backup package');btn.disabled=!D.can.export(role)||!ok.length;
  btn.onclick=()=>guard(async()=>{const bundle=D.makeBundle(items,c,{role,uid:user.uid});const blob=new Blob([JSON.stringify(bundle,null,1)],{type:'application/json'});const a2=el('a');a2.href=URL.createObjectURL(blob);a2.download='bravas-schedule-bundle-'+today+'.json';a2.click();await store.audit('export',ok.length+' items');toast('Package downloaded. It contains only approved, non-tentative events.');});
  root.append(btn);if(!D.can.export(role))root.append(el('p','muted','Only an approver or owner can download the package.'));
  const live=el('div','');root.prepend(live);renderLive(live);
@@ -260,7 +260,7 @@ const run=(action,msg,note)=>()=>guard(async()=>{const n=await persist(action,no
 $('b-save').onclick=run('save','Saved as a draft.');
 $('b-submit').onclick=run('submit','Submitted for approval.');
 $('b-withdraw').onclick=run('withdraw','Submission withdrawn.');
-$('b-approve').onclick=run('approve','Approved. It is now ready to export.');
+$('b-approve').onclick=()=>guard(async()=>{const n=await persist('approve');if(n)$('editor').close();});
 $('b-reject').onclick=()=>guard(async()=>{const why=prompt('Why is this being sent back?');if(!why)return;const n=await persist('reject',why);if(n){toast('Sent back to the editor.');$('editor').close();}});
 $('b-cancel').onclick=()=>guard(async()=>{if(!confirm('Cancel this event? The cancellation needs approval before the public calendar shows it.'))return;const n=await persist('cancel');if(n){toast('Cancelled and submitted for approval.');$('editor').close();}});
 $('b-delete').onclick=()=>guard(async()=>{if(!confirm('Delete this draft permanently?'))return;await store.remove(editing.id);await store.audit('delete',editing.id);await refresh();$('editor').close();toast('Draft deleted.');});
