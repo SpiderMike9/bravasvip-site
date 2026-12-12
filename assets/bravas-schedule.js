@@ -252,6 +252,7 @@
 
  /* ---- operating hours (one central config: flyers.json "hours") ---- */
  function hoursLabel(h){
+  if(h&&h.closed===true)return 'Closed';
   if(!h||h.status==='unconfirmed'||(!has(h,'opens')&&!has(h,'closes')))return 'Hours to be confirmed';
   if(has(h,'opens')&&has(h,'closes'))return timeLabel(h.opens).replace(':00','')+' \u2013 '+timeLabel(h.closes).replace(':00','');
   if(has(h,'opens')&&has(h,'lastEntry'))return 'Opens '+timeLabel(h.opens).replace(':00','')+' \u00b7 Last entry '+timeLabel(h.lastEntry).replace(':00','');

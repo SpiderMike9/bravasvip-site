@@ -47,7 +47,7 @@ try{
  Object.values(data.weekly||{}).forEach(w=>{if(w&&w.src)referenced.add(w.src);});
  (data.flyers||[]).forEach(f=>{if(f&&f.src)referenced.add(f.src);if(f&&f.flyer&&f.flyer.src)referenced.add(f.flyer.src);});
 }catch(_){}
-const flyerDirs=['assets/flyers','assets/flyers/weekly','assets/artists'].filter(d=>fs.existsSync(path.join(root,d)));
+const flyerDirs=['assets/flyers','assets/flyers/weekly','assets/artists','assets/flyers/events'].filter(d=>fs.existsSync(path.join(root,d)));
 /* artist media: an artist's likeness may only be marked approved when a person approved the image file too */
 try{
  const reg=JSON.parse(fs.readFileSync(path.join(root,'assets/artists/artists.json'),'utf8'));
@@ -71,15 +71,15 @@ onDisk.forEach(src=>{
 });
 referenced.forEach(src=>{if(!SRC.test(src)||src.includes('..'))fail('assets/flyers/flyers.json','flyer path "'+src+'" is not inside /assets/flyers/.');else if(!onDisk.includes(src))fail('assets/flyers/flyers.json','flyer file is missing: '+src);});
 
-/* ---- 3. quarantine: blocked flyers stay blocked ---- */
-const qdir=path.join(root,'compliance/quarantine');
-const quarantined=fs.existsSync(qdir)?fs.readdirSync(qdir).filter(n=>/\.(png|jpe?g|webp)$/i.test(n)):[];
-quarantined.forEach(n=>{
- onDisk.forEach(src=>{if(path.basename(src)===n)fail(src.slice(1),'a quarantined flyer was restored to the public flyer folder.');});
- referenced.forEach(src=>{if(path.basename(src)===n)fail('assets/flyers/flyers.json','public data references quarantined flyer '+n+'.');});
+/* ---- 3. blocked flyers stay blocked (names and hashes; the images themselves are kept privately) ---- */
+const crypto=require('crypto');
+let blocked=[];try{blocked=JSON.parse(fs.readFileSync(path.join(root,'compliance/blocked-flyers.json'),'utf8')).blocked||[];}catch(e){fail('compliance/blocked-flyers.json','cannot be read: '+e.message);}
+if(fs.existsSync(path.join(root,'compliance/quarantine')))fail('compliance/quarantine','this folder would be publicly served (GitHub Pages). Keep blocked images outside the repository.');
+onDisk.forEach(src=>{
+ const sha=crypto.createHash('sha256').update(fs.readFileSync(path.join(root,src.slice(1)))).digest('hex');
+ blocked.forEach(b=>{if(path.basename(src)===b.file||sha===b.sha256)fail(src.slice(1),'a blocked flyer ('+b.file+') was restored to the public flyer folder.');});
 });
-let redirects='';try{redirects=fs.readFileSync(path.join(root,'_redirects'),'utf8');}catch(_){}
-if(!/^\/compliance\/\*\s+\S+\s+404!?/m.test(redirects))fail('_redirects','the rule that hides /compliance/* from the public (404) is missing.');
+referenced.forEach(src=>blocked.forEach(b=>{if(path.basename(src)===b.file)fail('assets/flyers/flyers.json','public data references blocked flyer '+b.file+'.');}));
 
 /* ---- report ---- */
 if(machine.length)reviews.push({file:'compliance/image-review.json',msg:machine.length+' flyer images are machine-screened only. A person should confirm them and change their status to "approved".'});
@@ -87,5 +87,5 @@ const out=m=>console.error(m);
 problems.forEach(p=>out(gh?'::error file='+p.file+'::'+p.msg:'✗ '+p.file+': '+p.msg));
 reviews.forEach(p=>out(gh?'::warning file='+p.file+'::'+p.msg:'! review: '+p.file+': '+p.msg));
 if(problems.length){out('\n'+problems.length+' blocking compliance problem(s). Remove or fix the wording or image. If an alcohol offer is real, it needs management approval and compliance review first; keep it out of this repository until approved.');process.exit(1);}
-console.log('✓ Compliance scan passed: no prohibited promotion wording in public files, '+onDisk.length+' flyer images reviewed, quarantine intact.'+(reviews.length?' '+reviews.length+' item(s) for a person to review (see warnings).':''));
+console.log('✓ Compliance scan passed: no prohibited promotion wording in public files, '+onDisk.length+' flyer images reviewed, blocked flyers absent.'+(reviews.length?' '+reviews.length+' item(s) for a person to review (see warnings).':''));
 console.log('  This is an automated safety net, not legal review.');

@@ -1,6 +1,3 @@
-# Internal compliance files are never public (blocked flyers, review records)
-/compliance/*  /404.html  404!
-
    /staff/host   https://bravas-host-board.web.app/   302!
    /staff        https://bravas-host-board.web.app/   302!
 # Short links + QR codes (portal bypass, Nov 2026)

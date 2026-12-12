@@ -17,20 +17,7 @@
       ]
     },
     "tuesday": {
-      "title": "BRAVAS Tuesday — Live DJ Night",
-      "category": "dj",
-      "alt": "BRAVAS Tuesday — Live DJ Night at the private social lounge in Wilson, NC.",
-      "lead": "Your Tuesday night, elevated. Experience live DJ entertainment and the signature BRAVAS atmosphere.",
-      "rows": [
-        [
-          "Entertainment",
-          "Live DJ Entertainment"
-        ],
-        [
-          "Featured DJ",
-          "To be announced"
-        ]
-      ]
+      "closed": true
     },
     "wednesday": {
       "title": "Spoken Word Wednesday",
@@ -886,7 +873,8 @@
         "status": "confirmed"
       },
       "tuesday": {
-        "status": "unconfirmed"
+        "closed": true,
+        "status": "existing"
       },
       "wednesday": {
         "opens": "15:00",

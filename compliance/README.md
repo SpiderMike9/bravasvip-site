@@ -12,8 +12,7 @@ make an alcohol promotion lawful.
    packages or house-liquor offers. A match fails the commit.
 2. **Flyer image review.** Software cannot read a flyer picture. Every flyer image served publicly must be listed in
    `compliance/image-review.json` after a person has looked at it. An unlisted flyer fails the commit.
-3. **Quarantine.** Flyers with a prohibited or unapproved offer move to `compliance/quarantine/`. They are kept,
-   never referenced, and `/compliance/*` returns 404 on the live site (`_redirects`).
+3. **Blocked flyers.** Flyers with a prohibited or unapproved offer are removed from the repository (the live site is GitHub Pages and serves every file in the repo; its `_redirects` file is not applied). The images are kept privately by management; `compliance/blocked-flyers.json` lists their names and hashes so they can never be restored by mistake.
 4. **Publication status.** Each event in `flyers.json` can carry `status`: `DRAFT`, `COMPLIANCE_REVIEW_REQUIRED`,
    `APPROVED`, `BLOCKED`, `PUBLISHED` or `ARCHIVED`. Only `PUBLISHED` (the default) is ever shown. The event can be
    published while a related drink promotion stays blocked: entertainment never waits on drink pricing.

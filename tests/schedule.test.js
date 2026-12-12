@@ -11,7 +11,7 @@ const et=(y,mo,d,h,mi,offsetHours=5)=>Date.UTC(y,mo-1,d,h+offsetHours,mi||0);
 
 test('all six regular days resolve to the weekly lineup and flyer', ()=>{
  const s=S.compile(feed());
- const want={'2026-11-23':['BRAVAS Monday',null],'2026-11-24':['BRAVAS Tuesday — Live DJ Night',null],'2026-11-25':['Spoken Word Wednesday','spoken-word-wednesday'],'2026-11-26':['Throwback Thursday','throwback-thursday'],'2026-11-27':['Feel Good Friday','feel-good-friday'],'2026-11-28':['V.I.P. Saturday','vip-saturday'],'2026-11-29':['Sunday Funday Brunch','sunday-funday-brunch']};
+ const want={'2026-11-23':['BRAVAS Monday',null],'2026-11-25':['Spoken Word Wednesday','spoken-word-wednesday'],'2026-11-26':['Throwback Thursday','throwback-thursday'],'2026-11-27':['Feel Good Friday','feel-good-friday'],'2026-11-28':['V.I.P. Saturday','vip-saturday'],'2026-11-29':['Sunday Funday Brunch','sunday-funday-brunch']};
  for(const [date,[title,file]] of Object.entries(want)){
   const d=S.resolveDay(s,date);
   assert.equal(d.open,true,date);assert.equal(d.title,title);assert.equal(d.source,'weekly');
@@ -20,14 +20,14 @@ test('all six regular days resolve to the weekly lineup and flyer', ()=>{
  }
 });
 
-test('Tuesday is now an open recurring Live DJ Night with unconfirmed hours', ()=>{
+test('Tuesday stays closed unless management approves otherwise', ()=>{
  const s=S.compile(feed());
  const snap=S.snapshot(s,et(2026,11,24,20,0),7);
- assert.equal(snap.today.weekday,'tuesday');assert.equal(snap.today.open,true);assert.equal(snap.today.title,'BRAVAS Tuesday — Live DJ Night');
- assert.equal(snap.featured.title,'BRAVAS Tuesday — Live DJ Night');
- assert.equal(snap.today.time,'','no invented opening time');
- assert.deepEqual(snap.today.rows,[['Hours','To be confirmed'],['Entertainment','Live DJ Entertainment'],['Featured DJ','To be announced']]);
- assert.doesNotMatch(JSON.stringify(snap.today),/\$2|two-for|happy hour/i);
+ assert.equal(snap.today.weekday,'tuesday');assert.equal(snap.today.open,false);
+ assert.equal(snap.featured,null,'nothing featured on a closed Tuesday');
+ assert.equal(S.resolveDay(s,'2026-12-01').open,false);assert.equal(S.resolveDay(s,'2027-06-01').open,false,'every future Tuesday');
+ assert.equal(live.weekly.tuesday.closed,true);
+ assert.doesNotMatch(JSON.stringify(live),/BRAVAS Tuesday|\$2 Tuesday/);
 });
 
 test('publish time: hidden at 8:59 AM ET, featured at 9:00 AM ET', ()=>{
@@ -150,7 +150,7 @@ test('operating hours come from one config and never invent a closing time', ()=
  const label=d=>S.hoursLabel(s.hours[d]);
  assert.equal(label('sunday'),'Opens 2 PM \u00b7 Last entry 1 AM');
  assert.equal(label('monday'),'Opens 2 PM \u00b7 Last entry 1 AM');
- assert.equal(label('tuesday'),'Hours to be confirmed');
+ assert.equal(label('tuesday'),'Closed');
  assert.equal(label('wednesday'),'3 PM \u2013 12 AM');
  assert.equal(label('friday'),'Opens 2 PM');
  assert.equal(label('saturday'),'Opens 2 PM');

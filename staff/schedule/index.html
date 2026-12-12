@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive"><title>BRAVAS Scheduling (staff)</title>
+<link rel="stylesheet" href="/staff/schedule/schedule.css"></head>
+<body>
+<div id="demo-banner" class="demo" hidden>DEMO MODE · Data stays only in this browser · No sign-in · Not for real bookings. This mode is disabled on bravasvip.com.</div>
+<header class="top"><h1>BRAVAS Scheduling</h1><span id="who" class="who"></span><span id="roleSel" class="who" hidden></span><button id="signout" class="ghost" hidden>Sign out</button></header>
+
+<section id="v-loading" class="card center"><p>Loading…</p></section>
+<section id="v-login" class="card center" hidden>
+ <h2>Staff sign-in</h2><p class="muted">Use your BRAVAS staff account.</p>
+ <form id="login-form"><label>Email<input id="email" type="email" autocomplete="username" required></label>
+ <label>Password<input id="password" type="password" autocomplete="current-password" required></label>
+ <button class="primary" type="submit">Sign in</button><p id="login-msg" class="err" role="alert"></p></form>
+</section>
+<section id="v-denied" class="card center" hidden><h2>No scheduling access</h2><p id="denied-msg"></p></section>
+
+<main id="v-app" hidden>
+ <nav class="tabs" role="tablist" aria-label="Scheduling sections">
+  <button role="tab" data-tab="calendar" aria-selected="true">Calendar</button>
+  <button role="tab" data-tab="agenda">Agenda</button>
+  <button role="tab" data-tab="approvals">Approvals <span id="appr-count" class="count"></span></button>
+  <button role="tab" data-tab="publish">Publish</button>
+  <button id="add-btn" class="primary right">+ New event</button>
+ </nav>
+ <div id="msg" class="toast" role="status" aria-live="polite" hidden></div>
+ <section id="t-calendar"></section><section id="t-agenda" hidden></section><section id="t-approvals" hidden></section><section id="t-publish" hidden></section>
+</main>
+
+<dialog id="editor" aria-labelledby="ed-title">
+ <form method="dialog" id="ed-form">
+  <div class="ed-head"><h2 id="ed-title">Event</h2><button type="button" class="ghost" id="ed-close" aria-label="Close">✕</button></div>
+  <div class="ed-grid">
+   <div class="ed-main">
+    <label>Type<select id="f-kind"><option value="single">One date</option><option value="recurring">Repeating</option></select></label>
+    <label>Title<input id="f-title" maxlength="90" required></label>
+    <label>Description (public)<textarea id="f-lead" rows="2" maxlength="240"></textarea></label>
+    <div class="row"><label>Category<select id="f-category"></select></label>
+    <label>Booking status<select id="f-booking"><option value="tentative">Tentative (private)</option><option value="confirmed">Confirmed</option><option value="completed">Completed</option><option value="cancelled">Cancelled</option></select></label></div>
+    <fieldset id="f-artists"><legend>Artists</legend></fieldset>
+    <div id="single-box" class="row"><label>Date<input id="f-date" type="date"></label>
+     <label>Publish on (optional)<input id="f-publishOn" type="date"></label></div>
+    <div id="rec-box" hidden>
+     <div class="row"><label>Repeats<select id="r-freq"><option value="weekly">Every week</option><option value="biweekly">Every other week</option><option value="monthly">Monthly</option><option value="custom">Chosen dates</option></select></label>
+     <label>Weekday<select id="r-weekday"></select></label>
+     <label id="r-nth-l">Which one<select id="r-nth"><option value="1">1st</option><option value="2">2nd</option><option value="3">3rd</option><option value="4">4th</option><option value="-1">Last</option></select></label></div>
+     <div class="row"><label>Starts<input id="r-from" type="date"></label><label>Ends (optional)<input id="r-until" type="date"></label><label id="r-anchor-l">A date that counts<input id="r-anchor" type="date"></label></div>
+     <label id="r-dates-l">Dates (one per line, YYYY-MM-DD)<textarea id="r-dates" rows="3"></textarea></label>
+     <div class="exc"><strong>Exceptions</strong><div id="exc-list"></div>
+      <div class="row"><input id="x-date" type="date" aria-label="Exception date"><select id="x-action" aria-label="Exception action"><option value="cancel">Cancel that date</option><option value="substitute">Different artist</option><option value="reschedule">Move to another date</option></select><input id="x-extra" placeholder="artist id or new date" aria-label="Exception detail"><button type="button" id="x-add" class="ghost">Add</button></div></div>
+     <label>Publish on (optional)<input id="f-publishOn2" type="date"></label>
+    </div>
+    <label class="tue" id="tue-l"><input type="checkbox" id="f-tue"> Management approved opening this Tuesday (owner only)</label>
+    <fieldset><legend>Flyer</legend>
+     <p id="fl-state" class="muted">No flyer. The event will use the artist's approved artwork or the BRAVAS card.</p>
+     <img id="fl-img" alt="Flyer preview" hidden><div class="row"><input id="fl-file" type="file" accept="image/png,image/jpeg,image/webp"><button type="button" class="ghost" id="fl-approve">Approve flyer</button><button type="button" class="ghost" id="fl-withdraw">Withdraw</button><button type="button" class="ghost" id="fl-rollback">Restore previous</button></div></fieldset>
+    <label>Private notes (never published)<textarea id="f-notes" rows="2"></textarea></label>
+   </div>
+   <aside class="ed-side" aria-label="Preview and checks">
+    <h3>Public preview</h3><div id="pv" class="pv"></div>
+    <h3>Checks</h3><ul id="checks" class="checks"></ul>
+    <p id="appr-state" class="muted"></p>
+   </div>
+  </div>
+  <div class="ed-foot"><button type="button" id="b-save" class="ghost">Save draft</button><button type="button" id="b-submit" class="primary">Submit for approval</button>
+   <button type="button" id="b-approve" class="primary">Approve</button><button type="button" id="b-reject" class="ghost">Reject</button><button type="button" id="b-withdraw" class="ghost">Withdraw submission</button>
+   <button type="button" id="b-cancel" class="danger">Cancel event</button><button type="button" id="b-delete" class="danger">Delete draft</button></div>
+ </form>
+</dialog>
+<script src="/assets/bravas-schedule.js"></script><script src="/assets/compliance-patterns.js"></script><script src="/staff/schedule/logic.js"></script>
+<script type="module" src="/staff/schedule/app.js"></script>
+</body></html>

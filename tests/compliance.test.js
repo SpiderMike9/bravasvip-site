@@ -7,7 +7,7 @@ const {BLOCK}=require('../scripts/compliance-patterns.js');
 const S=require('../assets/bravas-schedule.js');
 const live=JSON.parse(fs.readFileSync(path.join(root,'assets/flyers/flyers.json'),'utf8'));
 const hit=t=>BLOCK.some(([,re])=>re.test(t));
-const run=(script,args)=>cp.spawnSync(process.execPath,[path.join(root,'scripts',script)].concat(args||[]),{cwd:root,encoding:'utf8'});
+const run=(script,args)=>cp.spawnSync(process.execPath,[path.join(root,'scripts',script)].concat(args||[]),{cwd:root,encoding:'utf8',env:Object.assign({},process.env,{GITHUB_ACTIONS:''})});
 
 test('prohibited and unapproved drink wording is caught', ()=>{
  ['$10 shots all night','$12 shots of Don all night','Two-for-one beer','2 for 1 beer night','2-4-1 drinks','BOGO beer','Buy one get one free','Buy 1, get 1 free','Happy Hour 5-7','$2 vodka','$2 Tuesday','Vodka $2 all night','House tequila special','house vodka','Free drinks for ladies','free shots','Unlimited mimosas','bottomless champagne','Drink specials','Half price drinks','alcohol package','drink package','$5 margaritas','$8 pitchers']
@@ -24,17 +24,16 @@ test('no public flyer data contains drink promotions, even in blocked or draft e
  const all=[];(function w(v){if(typeof v==='string')all.push(v);else if(Array.isArray(v))v.forEach(w);else if(v&&typeof v==='object')Object.values(v).forEach(w);})(live);
  all.forEach(t=>assert.ok(!hit(t),'flagged: '+t));
 });
-test('quarantined flyers stay out of public rotation and out of the public folder', ()=>{
- const q=fs.readdirSync(path.join(root,'compliance/quarantine'));
- assert.ok(q.length>=2,'originals are preserved in quarantine');
+test('blocked flyers are absent from the public tree and never referenced', ()=>{
+ const man=JSON.parse(fs.readFileSync(path.join(root,'compliance/blocked-flyers.json'),'utf8')).blocked;
+ assert.ok(man.length>=2,'both Dec 2 and Dec 3 flyers are on the block list');
+ assert.ok(!fs.existsSync(path.join(root,'compliance/quarantine')),'GitHub Pages would serve this folder');
  const refs=[];Object.values(live.weekly).forEach(w=>w.src&&refs.push(w.src));live.flyers.forEach(f=>f.src&&refs.push(f.src));
- q.forEach(n=>{
-  assert.ok(!refs.some(r=>r.endsWith(n)),n+' referenced publicly');
-  assert.ok(!fs.existsSync(path.join(root,'assets/flyers',n)),n+' restored to public folder');
+ man.forEach(b=>{
+  assert.ok(!refs.some(r=>r.endsWith(b.file)),b.file+' referenced publicly');
+  assert.ok(!fs.existsSync(path.join(root,'assets/flyers',b.file)),b.file+' restored to public folder');
  });
- assert.match(fs.readFileSync(path.join(root,'_redirects'),'utf8'),/^\/compliance\/\*\s+\S+\s+404!/m);
- /* the engine itself refuses any path outside /assets/flyers/ */
- assert.equal(S.safeSrc('/compliance/quarantine/'+q[0]),false);
+ assert.equal(S.safeSrc('/compliance/quarantine/'+man[0].file),false);
 });
 test('a flyer file with no review record fails the gate', ()=>{
  const f=path.join(root,'assets/flyers/zz-test-unreviewed.webp');
@@ -74,12 +73,15 @@ test('public hours text matches the one hours config on every page', ()=>{
  const ev=fs.readFileSync(path.join(root,'events/index.html'),'utf8');
  const re=/data-hours-day="(\w+)">([^<]*)</g;let m,n=0;
  while((m=re.exec(ev))){n++;assert.equal(m[2],S.hoursLabel(sched.hours[m[1]]),m[1]);}
- assert.ok(n>=5);
+ assert.ok(n>=4);
 });
-test('no stale "closed Tuesday" or "Members Monday" messaging remains on public pages', ()=>{
+test('Tuesday is shown as closed and Members Monday messaging is gone from public pages', ()=>{
  const files=['index.html','events/index.html','membership/index.html','live/index.html','menu/index.html','assets/flyers/flyers.json','assets/events-feed.js','assets/bravas-calendar.js'];
  files.forEach(f=>{const t=fs.readFileSync(path.join(root,f),'utf8');
-  assert.doesNotMatch(t,/closed tuesdays?|tuesday:\s*closed|members monday/i,f);});
+  assert.doesNotMatch(t,/members monday|BRAVAS Tuesday|\$2 Tuesday/i,f);});
+ assert.match(fs.readFileSync(path.join(root,'events/index.html'),'utf8'),/Closed Tuesdays/);
+ assert.match(fs.readFileSync(path.join(root,'index.html'),'utf8'),/Tue · Closed/);
+ assert.match(fs.readFileSync(path.join(root,'membership/index.html'),'utf8'),/Tue · Closed/);
 });
 test('preview-demo is labeled, noindexed, hostname-guarded and never leaks into the public feed or sitemap', ()=>{
  const demo=fs.readFileSync(path.join(root,'preview-demo/index.html'),'utf8');
