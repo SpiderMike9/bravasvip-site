@@ -7,7 +7,7 @@
 'use strict';
 const PROJECT='bravas-host-board',KEY='AIzaSyDLoh2DNKWq_WFOD9zfnsScdyDd1tj_gh4';   // web key: public by design, restricted by HTTP referrer in Google Cloud
 const BASE='https://firestore.googleapis.com/v1/projects/'+PROJECT+'/databases/(default)/documents';
-const TTL=5*60*1000,MAX_FLYERS=6,FLYER_DAYS=14;
+const TTL=5*60*1000,MAX_FLYERS=4,FLYER_DAYS=10;   // few flyers, cached per browser: Firestore's free outbound data is the tightest quota
 const urls={};
 const sv=f=>f&&typeof f.stringValue==='string'?f.stringValue:null;
 function withTimeout(fetchFn,url,init,ms){
@@ -25,7 +25,7 @@ async function fetchRecords(fetchFn,nowMs){
     const kind=sv(f.kind),raw=sv(f.entry);if(!raw||!['entry','rule'].includes(kind))return;
     const pa=f.publishAt&&f.publishAt.timestampValue?Date.parse(f.publishAt.timestampValue):NaN;
     if(!(pa<=nowMs))return;                                                   // belt and braces: never show an unreleased record
-    try{const e=JSON.parse(raw);if(e&&typeof e==='object'&&typeof e.id==='string')out.push({kind,entry:e,hasFlyer:!!(f.hasFlyer&&f.hasFlyer.booleanValue)});}catch(_){}
+    try{const e=JSON.parse(raw);if(e&&typeof e==='object'&&typeof e.id==='string')out.push({kind,entry:e,rev:f.rev&&f.rev.integerValue?+f.rev.integerValue:0,hasFlyer:!!(f.hasFlyer&&f.hasFlyer.booleanValue)});}catch(_){}
   });
   return out;
 }
@@ -66,9 +66,14 @@ async function loadFlyers(fetchFn,recs,now,today){
   const want=recs.filter(r=>r.hasFlyer&&r.kind==='entry'&&r.entry.date>=from&&r.entry.date<=horizon&&r.entry.flyer&&r.entry.flyer.src).sort((a,b)=>a.entry.date<b.entry.date?-1:1).slice(0,MAX_FLYERS);
   await Promise.all(want.map(async r=>{
     const p=r.entry.flyer.src;if(urls[p])return;
+    const ck='bravas-fl-'+r.entry.id+'-'+r.rev;let d=null;
+    try{d=localStorage.getItem(ck);}catch(_){}
     try{
-      const x=await withTimeout(fetchFn,BASE+'/publicFlyers/'+encodeURIComponent(r.entry.id)+'?key='+KEY,{},4000);if(!x.ok)return;
-      const j=await x.json();const d=sv(j&&j.fields&&j.fields.dataUrl);
+      if(!d){
+        const x=await withTimeout(fetchFn,BASE+'/publicFlyers/'+encodeURIComponent(r.entry.id)+'?key='+KEY,{},4000);if(!x.ok)return;
+        const j=await x.json();d=sv(j&&j.fields&&j.fields.dataUrl);
+        try{Object.keys(localStorage).filter(k=>k.indexOf('bravas-fl-'+r.entry.id+'-')===0).forEach(k=>localStorage.removeItem(k));localStorage.setItem(ck,d);}catch(_){}
+      }
       const m=d&&/^data:image\/(webp|png|jpeg);base64,([A-Za-z0-9+\/=]+)$/.exec(d);if(!m)return;
       const bin=atob(m[2]),arr=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);
       urls[p]=URL.createObjectURL(new Blob([arr],{type:'image/'+m[1]}));
