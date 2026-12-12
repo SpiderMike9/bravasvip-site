@@ -18,6 +18,15 @@
  const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined&&text!==null)n.textContent=text;return n;};
  const pageUrl=slug=>DEMO?'/preview-demo/#'+slug:(liveOnly(slug)?'/events/':'/events/'+slug+'/');
  let sched=null;
+ /* Flyer viewer data: every flyer preview carries what the full-size viewer shows. Only confirmed facts; nothing is invented. */
+ function timeText(x){const f=S.facts(x).find(r=>/^performance$/i.test(r[0]));return f?f[1]:(x.time||'');}
+ function fvAttrs(n,x,date){
+  const m=x.media;if(!m)return;const src=(m.src&&S.safeMedia(m.src))?m.src:(m.thumb&&S.safeMedia(m.thumb)?m.thumb:'');if(!src)return;
+  n.dataset.fvSrc=src;n.dataset.fvKey=date+'|'+(x.id||x.slug||x.title);n.dataset.fvAlt=m.alt||x.title+' flyer';n.dataset.fvTitle=x.title;
+  n.dataset.fvDate=fmt.format(asDate(date));const t=timeText(x);if(t)n.dataset.fvTime=t;
+  if(x.performers&&x.performers.length)n.dataset.fvWith=x.performers.join(' & ');
+  if(!x.tentative&&x.reserve)n.dataset.fvReserve=x.reserve;if(x.slug)n.dataset.fvPage=pageUrl(x.slug);
+ }
 
  /* ---------- shared pieces ---------- */
  function badge(cat){return cat?el('span','bcal-badge bcal-badge--'+cat,S.CATEGORY_LABELS[cat]):null;}
@@ -32,7 +41,7 @@
   const wrap=el('div','bcal-thumb bcal-thumb--'+(m?m.kind:'branded-card'));
   if(m&&m.thumb){
    const im=el('img','');im.src=m.thumb;im.alt=m.alt||'';im.loading='lazy';im.width=96;im.height=96;im.decoding='async';
-   if(m.src&&S.safeMedia(m.src)){im.dataset.full=m.src;im.tabIndex=0;im.setAttribute('role','button');im.setAttribute('aria-label','Open full-size flyer');}
+   if(m.src&&S.safeMedia(m.src)){im.dataset.full=m.src;if(day.date)fvAttrs(im,day,day.date);im.tabIndex=0;im.setAttribute('role','button');im.setAttribute('aria-label','Open full-size flyer');}
    im.addEventListener('error',()=>{wrap.replaceChildren(brandCard());});
    wrap.append(im);
   }else wrap.append(brandCard());
@@ -81,7 +90,7 @@
    const start=d||(m?m[1]+'-'+m[2]+'-01':today);
    this.y=+start.slice(0,4);this.m=+start.slice(5,7)-1;
    this.selected=d||(m?null:today);
-   this.view=q.get('view')==='upcoming'?'upcoming':'calendar';
+   this.view=['upcoming','week'].includes(q.get('view'))?q.get('view'):'calendar';
    this.cat=q.get('cat')||'';
    this.focusDate=null;
    root.replaceChildren();root.classList.add('bcal');
@@ -90,7 +99,7 @@
    const q=new URLSearchParams();
    q.set('month',this.y+'-'+pad(this.m+1));
    if(this.selected)q.set('date',this.selected);
-   if(this.view==='upcoming')q.set('view','upcoming');
+   if(this.view!=='calendar')q.set('view',this.view);
    if(this.cat)q.set('cat',this.cat);
    try{history.replaceState(null,'',location.pathname+'?'+q.toString()+'#calendar');}catch(_){}
   }
@@ -100,7 +109,7 @@
    const today=S.easternNow(Date.now()).date;
    if(this.cat&&!activeCats().includes(this.cat))this.cat='';
    const frag=document.createDocumentFragment();
-   frag.append(this.featured(today),this.controls(),this.view==='calendar'?this.monthView(today):this.upcomingView(today));
+   frag.append(this.featured(today),this.controls(),this.view==='calendar'?this.monthView(today):this.view==='week'?this.weekView(today):this.upcomingView(today));
    this.root.replaceChildren(frag);
    if(this.focusDate){const b=this.root.querySelector('[data-date="'+this.focusDate+'"]');if(b)b.focus();this.focusDate=null;}
    this.state();
@@ -119,7 +128,7 @@
    if(f.lead)left.append(el('p','bcal-card-lead',f.lead));
    const acts=el('div','bcal-actions');const r=el('a','bcal-btn','Reserve your seat');r.href=f.reserve;const v=el('a','bcal-link','Event details');v.href=pageUrl(f.slug);acts.append(r,v);left.append(acts);
    inner.append(left);
-   if(f.media&&f.media.src){const im=el('img','bcal-featured-img');im.src=f.media.src;im.alt=f.media.alt||f.alt||f.title;im.dataset.full=f.media.src;im.tabIndex=0;im.setAttribute('role','button');im.addEventListener('error',()=>im.remove());im.loading='lazy';im.width=480;im.height=600;inner.append(im);}
+   if(f.media&&f.media.src){const im=el('img','bcal-featured-img');im.src=f.media.src;im.alt=f.media.alt||f.alt||f.title;im.dataset.full=f.media.src;fvAttrs(im,f,f.date);im.tabIndex=0;im.setAttribute('role','button');im.addEventListener('error',()=>im.remove());im.loading='lazy';im.width=480;im.height=600;inner.append(im);}
    wrap.append(inner);return wrap;
   }
   /* Published specials from today on (dated + additional), soonest first. */
@@ -134,7 +143,7 @@
   controls(){
    const bar=el('div','bcal-controls');
    const views=el('div','bcal-views');views.setAttribute('role','group');views.setAttribute('aria-label','Calendar view');
-   [['calendar','Calendar'],['upcoming','Upcoming events']].forEach(([k,l])=>{
+   [['calendar','Month'],['week','Week'],['upcoming','Upcoming events']].forEach(([k,l])=>{
     const b=el('button','bcal-tab',l);b.type='button';b.setAttribute('aria-pressed',String(this.view===k));
     b.addEventListener('click',()=>{this.view=k;this.render();});views.append(b);
    });
@@ -173,9 +182,9 @@
    const strip=el('div','bcal-flyerstrip');const n=new Date(Date.UTC(this.y,this.m+1,0)).getUTCDate();let c=0;
    for(let d=1;d<=n;d++){const date=ymd(this.y,this.m,d);
     S.eventsOn(sched,date).specials.filter(x=>!x.tentative&&x.media&&x.media.thumb&&passes(x,this.cat)).forEach(x=>{
-     const a=el('a','bcal-stripcard');a.href=pageUrl(x.slug);a.setAttribute('aria-label',x.title+', '+fmtShort.format(asDate(date)));
+     const a=el('a','bcal-stripcard');a.href=pageUrl(x.slug);a.setAttribute('aria-label',x.title+', '+fmtShort.format(asDate(date))+'. Opens the full flyer.');fvAttrs(a,x,date);
      const im=el('img','');im.src=(x.media.src&&S.safeMedia(x.media.src))?x.media.src:x.media.thumb;im.alt=x.media.alt||x.title+' flyer';im.loading='lazy';im.decoding='async';im.width=160;im.height=200;im.addEventListener('error',()=>a.remove());
-     a.append(im,el('b','',fmtShort.format(asDate(date))),el('span','',x.title));strip.append(a);c++;});}
+     a.append(im,el('b','',fmtShort.format(asDate(date))),el('span','',x.title));{const tm=timeText(x),wp=x.performers&&x.performers.length?x.performers.join(' & '):'';if(tm)a.append(el('span','bcal-stripmeta',tm));if(wp)a.append(el('span','bcal-stripmeta','With '+wp));}strip.append(a);c++;});}
    if(!c)strip.hidden=true;return strip;
   }
   grid(today){
@@ -208,7 +217,7 @@
     btn.addEventListener('keydown',e=>this.key(e,date));
     td.append(btn);
     const chips=el('div','bcal-chips');
-    specials.slice(0,3).forEach(x=>{if(!x.tentative&&x.media&&x.media.thumb&&S.safeMedia(x.media.thumb)){const f=el('a','bcal-cellflyer');f.href=pageUrl(x.slug);f.title=x.title;f.setAttribute('aria-label',x.title+' flyer');const fi=el('img','');fi.src=(x.media.src&&S.safeMedia(x.media.src))?x.media.src:x.media.thumb;fi.alt=x.media.alt||x.title+' flyer';fi.loading='lazy';fi.decoding='async';fi.width=160;fi.height=200;fi.addEventListener('error',()=>f.remove());f.append(fi);chips.append(f);}
+    specials.slice(0,3).forEach(x=>{if(!x.tentative&&x.media&&x.media.thumb&&S.safeMedia(x.media.thumb)){const f=el('a','bcal-cellflyer');f.href=pageUrl(x.slug);f.title=x.title;f.setAttribute('aria-label',x.title+' flyer. Opens the full flyer.');fvAttrs(f,x,date);const fi=el('img','');fi.src=(x.media.src&&S.safeMedia(x.media.src))?x.media.src:x.media.thumb;fi.alt=x.media.alt||x.title+' flyer';fi.loading='lazy';fi.decoding='async';fi.width=160;fi.height=200;fi.addEventListener('error',()=>f.remove());f.append(fi);chips.append(f);const tm=timeText(x),wp=x.performers&&x.performers.length?x.performers.join(' & '):'';if(tm||wp){chips.append(el('span','bcal-cellmeta',[tm,wp].filter(Boolean).join(' \u00b7 ')));}}
      if(x.tentative){const t=el('span','bcal-chip bcal-chip--tentative','Tentative: '+x.title);t.title='Tentative, not yet confirmed: '+x.title;chips.append(t);return;}const a=el('a','bcal-chip bcal-chip--special',x.title);a.href=pageUrl(x.slug);a.title=x.title;chips.append(a);});
     if(specials.length>3)chips.append(el('span','bcal-more','+'+(specials.length-3)+' more'));
     if(rec&&!specials.length)chips.append(el('span','bcal-chip bcal-chip--recurring',rec.title));
@@ -248,6 +257,42 @@
     p.append(el('p','bcal-empty',msg));return p;
    }
    const g=el('div','bcal-cards');list.forEach(x=>g.append(eventCard(x)));p.append(g);return p;
+  }
+  /* Weekly view: seven days, Sunday to Saturday, with the real flyers large. */
+  weekView(today){
+   const sec=el('section','bcal-weekview');sec.setAttribute('aria-label','Weekly calendar');
+   const sel=this.selected||today;const start=S.addDays(sel,-S.WEEKDAYS.indexOf(S.weekdayOf(sel)));const end=S.addDays(start,6);
+   const moveTo=d=>{this.selected=d;this.y=+d.slice(0,4);this.m=+d.slice(5,7)-1;this.render();};
+   const nav=el('div','bcal-nav');
+   const prev=el('button','bcal-navbtn','\u2039');prev.type='button';prev.setAttribute('aria-label','Previous week');prev.addEventListener('click',()=>moveTo(S.addDays(start,-7)));
+   const next=el('button','bcal-navbtn','\u203a');next.type='button';next.setAttribute('aria-label','Next week');next.addEventListener('click',()=>moveTo(S.addDays(start,7)));
+   const mid=el('div','bcal-nav-mid');const h=el('h2','bcal-month-title',fmtShort.format(asDate(start))+' \u2013 '+fmtShort.format(asDate(end))+', '+end.slice(0,4));h.setAttribute('aria-live','polite');mid.append(h);
+   const tb=el('button','bcal-todaybtn','Today');tb.type='button';tb.addEventListener('click',()=>moveTo(today));
+   nav.append(prev,mid,next,tb);sec.append(nav);
+   const grid=el('div','bcal-weekgrid');
+   for(let i=0;i<7;i++){
+    const date=S.addDays(start,i);const ev=S.eventsOn(sched,date);
+    const col=el('article','bcal-wday'+(date===today?' is-today':'')+(date<today?' is-past':''));
+    col.append(el('h3','bcal-wday-head',fmtShort.format(asDate(date))+(date===today?' \u00b7 Today':'')));
+    ev.cancelled.forEach(c=>col.append(el('p','bcal-cancelled','Cancelled: '+c.title)));
+    const items=ev.specials.concat(ev.recurring?[ev.recurring]:[]).filter(x=>passes(x,this.cat));
+    if(!ev.open&&!items.length)col.append(el('p','bcal-empty',ev.day.source==='closure'&&ev.day.title!=='Closed'?ev.day.title+'.':'Closed'));
+    else if(!items.length)col.append(el('p','bcal-empty','No entertainment listed yet.'));
+    items.forEach(x=>{
+     const it=el('div','bcal-witem');
+     if(!x.tentative&&x.media&&x.media.thumb&&S.safeMedia(x.media.thumb)){
+      const f=el('a','bcal-weekflyer');f.href=x.slug?pageUrl(x.slug):(x.media.src||x.media.thumb);f.setAttribute('aria-label',x.title+' flyer. Opens the full flyer.');fvAttrs(f,x,date);
+      const fi=el('img','');fi.src=(x.media.src&&S.safeMedia(x.media.src))?x.media.src:x.media.thumb;fi.alt=x.media.alt||x.title+' flyer';fi.loading='lazy';fi.decoding='async';fi.width=240;fi.height=300;fi.addEventListener('error',()=>f.remove());f.append(fi);it.append(f);
+     }
+     it.append(el('p','bcal-wtitle',x.tentative?'Tentative: '+x.title:x.title));
+     if(x.performers&&x.performers.length)it.append(el('p','bcal-card-with','With '+x.performers.join(' & ')));
+     const tm=timeText(x);if(tm)it.append(el('p','bcal-wtime',tm));
+     if(!x.tentative&&x.slug){const r=el('a','bcal-link','Reserve');r.href=x.reserve;r.setAttribute('aria-label','Reserve your seat for '+x.title+' on '+fmtShort.format(asDate(date)));it.append(r);}
+     col.append(it);
+    });
+    grid.append(col);
+   }
+   sec.append(grid);return sec;
   }
   upcomingView(today){
    const sec=el('section','bcal-upcoming');sec.setAttribute('aria-label','Upcoming events');
@@ -328,10 +373,56 @@
  const cals=[...document.querySelectorAll('[data-bravas-calendar]')].map(r=>new Calendar(r));
  const weeks=[...document.querySelectorAll('[data-this-week]')];
  const rosters=[...document.querySelectorAll('[data-roster]')];
+ const ups=[...document.querySelectorAll('[data-upcoming-flyers]')];
+ /* Homepage: the next confirmed entertainment as real flyers. Confirmed bookings with approved artwork only. */
+ function renderUpcoming(root){
+  const today=S.easternNow(Date.now()).date;const list=[];
+  for(let i=0;i<400&&list.length<4;i++){const date=S.addDays(today,i);S.eventsOn(sched,date).specials.forEach(x=>{if(x.open&&!x.tentative&&x.slug&&x.media&&x.media.thumb&&S.safeMedia(x.media.thumb)&&list.length<4)list.push(x);});}
+  if(!list.length){root.hidden=true;return;}
+  root.hidden=false;
+  const grid=el('div','bcal-upgrid');
+  list.forEach((x,i)=>{
+   const card=el('article','bcal-upcard'+(i===0?' is-first':''));
+   const f=el('a','bcal-upflyer');f.href=pageUrl(x.slug);f.setAttribute('aria-label',x.title+' flyer. Opens the full flyer.');fvAttrs(f,x,x.date);
+   const im=el('img','');im.src=(x.media.src&&S.safeMedia(x.media.src))?x.media.src:x.media.thumb;im.alt=x.media.alt||x.title+' flyer';im.loading=i<2?'eager':'lazy';im.decoding='async';im.width=480;im.height=600;im.addEventListener('error',()=>card.remove());f.append(im);
+   const body=el('div','bcal-upbody');body.append(el('p','bcal-update',fmt.format(asDate(x.date)).toUpperCase()));
+   const h=el('h3','bcal-uptitle');const a=el('a','',x.title);a.href=pageUrl(x.slug);h.append(a);body.append(h);
+   if(x.performers&&x.performers.length)body.append(el('p','bcal-card-with','With '+x.performers.join(' & ')));
+   const tm=timeText(x);if(tm)body.append(el('p','bcal-wtime',tm));
+   if(x.lead)body.append(el('p','bcal-card-lead',x.lead));
+   const r=el('a','bcal-link','Reserve your seat ↗');r.href=x.reserve;r.setAttribute('aria-label','Reserve your seat for '+x.title+' on '+fmtShort.format(asDate(x.date)));body.append(r);
+   card.append(f,body);grid.append(card);
+  });
+  root.replaceChildren(grid);
+ }
+
+ /* The full calendar stays closed until a visitor asks for it (or arrives by a shared calendar link). */
+ const gate=document.querySelector('[data-calendar-gate]');
+ const full=gate?gate.querySelector('[data-calendar-full]'):null;
+ const openBtn=gate?gate.querySelector('[data-calendar-open]'):null;
+ function openCalendar(scroll){
+  if(!full||!full.hidden)return;
+  full.hidden=false;if(openBtn){openBtn.hidden=true;openBtn.setAttribute('aria-expanded','true');}
+  cals.forEach(c=>c.render());
+  if(scroll){try{full.scrollIntoView({behavior:'smooth',block:'start'});}catch(_){}}
+ }
+ function closeCalendar(){
+  if(!full||full.hidden)return;
+  full.hidden=true;if(openBtn){openBtn.hidden=false;openBtn.setAttribute('aria-expanded','false');openBtn.focus();}
+  try{history.replaceState(null,'',location.pathname);}catch(_){}
+ }
+ if(gate&&full){
+  if(openBtn)openBtn.addEventListener('click',()=>openCalendar(true));
+  gate.querySelectorAll('[data-calendar-close]').forEach(b=>b.addEventListener('click',closeCalendar));
+  const q=new URLSearchParams(location.search);
+  if(location.hash==='#calendar'||q.has('month')||q.has('date')||q.has('view'))openCalendar(false);
+  window.addEventListener('hashchange',()=>{if(location.hash==='#calendar')openCalendar(true);});
+ }
+
  let loading=false,lastSig='';
  /* Events that came only from the live feed have no generated detail page yet: do not link to a page that does not exist. */
  let liveIds=[];function liveOnly(slug){return liveIds.some(id=>String(slug).indexOf(id)>=0);}
- function renderAll(){if(!sched)return;fillHours();cals.forEach(c=>c.render());weeks.forEach(renderThisWeek);rosters.forEach(renderRoster);}
+ function renderAll(){if(!sched)return;fillHours();cals.forEach(c=>{if(!c.root.closest('[hidden]'))c.render();});weeks.forEach(renderThisWeek);ups.forEach(renderUpcoming);rosters.forEach(renderRoster);}
  async function refresh(){
   if(loading)return;loading=true;
   try{
@@ -351,7 +442,7 @@
   }catch(e){console.warn('BRAVAS calendar:',e.message);}
   finally{loading=false;}
  }
- if(cals.length||weeks.length||rosters.length||document.querySelector('[data-hours-day],[data-hours-summary]')){
+ if(cals.length||weeks.length||ups.length||rosters.length||document.querySelector('[data-hours-day],[data-hours-summary]')){
   refresh();
   /* Re-render at Eastern midnight so "today" and the week strip roll over, even on a page left open. */
   setInterval(()=>{if(!document.hidden)refresh();},60000);
