@@ -1,13 +1,13 @@
 /* BRAVAS live feed: merges approved, published events from the private manager's read-only public feed
    into the static flyers.json data, so routine changes appear without a code release.
    - Static data always loads first and is the baseline; the feed only adds/overrides/removes by event id.
-   - If the feed is unreachable or malformed, the last-known-good snapshot (localStorage) is used, then static only.
+   - If the feed is unreachable or malformed, the last-known-good snapshot (localStorage, at most 3 hours old so a stale copy cannot resurrect removed events) is used, then static only.
    - Only text fields and image URLs from the allowed hosts are accepted; rendering stays DOM-text-only. */
 (()=>{
  'use strict';
  const FEED='https://bravas-entertainment.noledgeborns.workers.dev/feed/flyers.json';
  const IMG_PREFIX='https://bravas-entertainment.noledgeborns.workers.dev/img/';
- const KEY='bravas.livefeed.v1', MAX_AGE=14*864e5, TIMEOUT=6000;
+ const KEY='bravas.livefeed.v1', MAX_AGE=3*3600e3, TIMEOUT=6000;
  const ID=/^[a-z0-9][a-z0-9~._-]{0,100}$/i, DATE=/^\d{4}-\d{2}-\d{2}$/;
  const str=(v,n)=>typeof v==='string'&&v.length<=n;
  const okSrc=s=>typeof s==='string'&&(/^\/assets\/flyers\/[a-z0-9._-]+\.(webp|jpe?g|png)$/i.test(s)||(s.startsWith(IMG_PREFIX)&&/^[a-z0-9~._-]+$/i.test(s.slice(IMG_PREFIX.length))));
@@ -65,7 +65,7 @@
   }
   if(sch.weekly&&data.weekly){
    const w=Object.assign({},data.weekly);
-   Object.keys(sch.weekly).forEach(d=>{const x=sch.weekly[d];if(w[d]&&x&&str(x.title,80)&&x.title&&!/details coming soon$/i.test(x.title))w[d]=Object.assign({},w[d],{title:x.title});});
+   Object.keys(sch.weekly).forEach(d=>{const x=sch.weekly[d];if(!(w[d]&&x))return;const patch={};if(str(x.title,80)&&x.title&&!/details coming soon$/i.test(x.title))patch.title=x.title;if(okSrc(x.src))patch.src=x.src;if(Object.keys(patch).length)w[d]=Object.assign({},w[d],patch);});
    out.weekly=w;
   }
   return out;
