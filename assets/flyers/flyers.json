@@ -24,8 +24,13 @@
     },
     "tuesday": {
       "title": "Tuesday Entertainment — Details Coming Soon",
-      "lead": "Tuesday programming is being finalized. Check back soon for the theme, hours and entertainment.",
+      "alt": "Tuesdays at the lounge: $2 tacos. Entertainment and hours coming soon.",
+      "lead": "$2 tacos on Tuesdays. Entertainment and hours coming soon.",
       "rows": [
+        [
+          "Food",
+          "$2 tacos"
+        ],
         [
           "Hours",
           "To be confirmed"

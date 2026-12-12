@@ -29,7 +29,8 @@ test('Tuesday is an operating day with neutral wording until management confirms
  assert.match(S.resolveDay(s,'2026-12-01').title,/Tuesday Entertainment/);
  assert.match(S.resolveDay(s,'2026-12-01').title,/Details Coming Soon/);
  assert.equal(S.hoursLabel(s.hours.tuesday),'Hours to be confirmed','no invented hours');
- assert.doesNotMatch(JSON.stringify(live.weekly.tuesday),/\d\s?(AM|PM)|DJ|\$/i,'no invented times, entertainers or prices');
+ assert.doesNotMatch(JSON.stringify(live.weekly.tuesday),/\d\s?(AM|PM)|DJ|drink|beer|liquor|cocktail/i,'no invented times, entertainers or drink offers');
+ assert.match(JSON.stringify(live.weekly.tuesday),/\$2 tacos/);
  assert.doesNotMatch(JSON.stringify(live),/BRAVAS Tuesday|\$2 Tuesday/);
 });
 
