@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 560" font-family="Helvetica,Arial,sans-serif" font-size="14">
+<rect width="980" height="560" fill="#fbf8f3"/>
+<defs><marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8z" fill="#3a2f28"/></marker></defs>
+<g stroke="#3a2f28" stroke-width="1.6" fill="none" marker-end="url(#a)">
+<path d="M170,110 L300,110"/><path d="M500,110 L630,110"/><path d="M780,170 L780,250"/><path d="M630,300 L500,300"/><path d="M300,300 L180,300"/></g>
+<g fill="#fff" stroke="#3a2f28" stroke-width="1.6">
+<rect x="20" y="70" width="150" height="80" rx="8"/><rect x="300" y="70" width="200" height="100" rx="8" fill="#efe4cf"/><rect x="630" y="70" width="300" height="100" rx="8" fill="#efe4cf"/>
+<rect x="630" y="250" width="300" height="110" rx="8" fill="#dfeadf"/><rect x="300" y="250" width="200" height="100" rx="8" fill="#dfeadf"/><rect x="20" y="250" width="160" height="100" rx="8"/>
+<rect x="630" y="420" width="300" height="90" rx="8" stroke-dasharray="6 4" fill="#f1f1f1"/></g>
+<g fill="#2b211b"><text x="30" y="100" font-weight="bold">Staff</text><text x="30" y="120">phone or laptop</text><text x="30" y="138">signs in, edits events</text>
+<text x="310" y="100" font-weight="bold">/staff/schedule/</text><text x="310" y="120">Dashboard (static page)</text><text x="310" y="140">GitHub Pages, no data in it</text>
+<text x="640" y="100" font-weight="bold">Firebase Auth + Firestore</text><text x="640" y="120">project bravas-host-board</text><text x="640" y="140">Spark (free) plan, rules enforce roles</text>
+<text x="640" y="278" font-weight="bold">PUBLIC records (approved only)</text><text x="640" y="298">publicEvents, publicFlyers</text><text x="640" y="318">readable only after publish time</text><text x="640" y="338">history kept for rollback</text>
+<text x="310" y="278" font-weight="bold">bravasvip.com</text><text x="310" y="298">events pages read live records</text><text x="310" y="318">falls back to flyers.json</text>
+<text x="30" y="278" font-weight="bold">Visitors</text><text x="30" y="298">see only released,</text><text x="30" y="318">approved events</text>
+<text x="640" y="448" font-weight="bold">PRIVATE (staff only)</text><text x="640" y="468">scheduleItems: tentative, drafts,</text><text x="640" y="488">notes, unapproved flyers, audit</text>
+<text x="790" y="215" fill="#6b5a4a">approval copies</text><text x="790" y="231" fill="#6b5a4a">a sanitized record</text><text x="640" y="402" fill="#6b5a4a">separate collections: the public cannot read these</text></g>
+<text x="20" y="40" font-size="20" font-weight="bold" fill="#2b211b">BRAVAS event publication: infrastructure (proposed)</text>
+<text x="20" y="545" fill="#6b5a4a">Fallback path: assets/flyers/flyers.json + the admin CLI + GitHub PRs remain as recovery tools.</text>
+</svg>

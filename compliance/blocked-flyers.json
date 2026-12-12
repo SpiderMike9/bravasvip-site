@@ -1,0 +1,15 @@
+{
+  "_help": "Blocked flyers. The images are NOT kept in this public repo (GitHub Pages serves every file in it). The scan fails if a file with one of these names or hashes appears in the public flyer folders.",
+  "blocked": [
+    {
+      "file": "thirsty-thursday-2026-12-03.webp",
+      "sha256": "ff757041596a3c7d4ee49e3f863465db8ae75a66461c88519fc79de67e21aa74",
+      "reason": "Shows a drink price promotion. Blocked pending management and ABC compliance review. The image itself is kept privately, not in this public repository."
+    },
+    {
+      "file": "wednesday-night-social-2026-12-02.webp",
+      "sha256": "9342a6b3ed6c8cdc95bbc364d4891c6cb835594a515e0779cf47f0c419f87a83",
+      "reason": "Shows a drink price promotion. Blocked pending management and ABC compliance review. The image itself is kept privately, not in this public repository."
+    }
+  ]
+}

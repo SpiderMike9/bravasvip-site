@@ -1,0 +1,92 @@
+rules_version = '2';
+// DRAFT rules for the BRAVAS event publication system (project bravas-host-board).
+// These cover ONLY the new collections. The existing host-board rules (tables, occupancy, system, audit, alerts)
+// are not in this repository: MERGE the blocks below into them in the console, do not replace the file.
+// Verified only by the emulator test in firebase/test/rules.test.js (runs in GitHub Actions). Not yet published.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function hasRole() {
+      return request.auth != null
+        && exists(/databases/$(database)/documents/scheduleRoles/$(request.auth.uid));
+    }
+    function role() {
+      return get(/databases/$(database)/documents/scheduleRoles/$(request.auth.uid)).data.role;
+    }
+    function isApprover() { return hasRole() && role() in ['approver', 'owner']; }
+    function isOwner() { return hasRole() && role() == 'owner'; }
+
+    // ---- who is on the scheduling team: read your own entry, nobody can write from a browser ----
+    match /scheduleRoles/{uid} {
+      allow get: if request.auth != null && request.auth.uid == uid;
+      allow list, write: if false;
+    }
+
+    // ---- PRIVATE working records (tentative bookings, drafts, rejected, flyers awaiting approval) ----
+    function flyerStatus(d) { return d.get('flyer', null) == null ? 'none' : d.flyer.get('status', 'none'); }
+    match /scheduleItems/{id} {
+      allow get, list: if hasRole();
+      // Editors can only create/save drafts and submissions; only approvers/owners can write approved/rejected.
+      // Editors cannot mark a flyer approved or switch on a Tuesday opening.
+      allow create: if hasRole()
+        && request.resource.data.approval.state in ['draft', 'submitted']
+        && flyerStatus(request.resource.data) != 'approved'
+        && (request.resource.data.get('tuesdayOk', false) == false || isOwner());
+      allow update: if hasRole()
+        && (isApprover() || request.resource.data.approval.state in ['draft', 'submitted'])
+        && (isApprover() || flyerStatus(request.resource.data) != 'approved'
+            || request.resource.data.flyer == resource.data.get('flyer', null))
+        && (request.resource.data.get('tuesdayOk', false) == resource.data.get('tuesdayOk', false) || isOwner());
+      allow delete: if hasRole() && resource.data.approval.state in ['draft', 'rejected'];
+    }
+
+    // ---- PUBLIC records: approved snapshots only. Anyone may read a record once its publishAt time has passed. ----
+    // Future-dated records are refused by the database itself, not by the page. Withdrawn/cancelled = the document is deleted.
+    function noonUtc(ms) { return ms % 86400000 == 43200000; }
+    function isTuesdayMs(ms) { return ms % 604800000 == 475200000; }   // 1970-01-01 was a Thursday; Tuesday noon = +5.5 days
+    function tuesdayOk(d) { return d.get('tuesdayOk', false) == true && isOwner(); }
+    function validPublic(d) {
+      return d.keys().hasOnly(['id', 'kind', 'entry', 'eventDay', 'weekdays', 'publishAt', 'rev', 'tuesdayOk', 'hasFlyer', 'updatedBy', 'updatedAt'])
+        && d.keys().hasAll(['id', 'kind', 'entry', 'publishAt', 'rev'])
+        && d.id is string && d.id.size() > 0 && d.id.size() < 120
+        && d.kind in ['entry', 'rule']
+        && d.entry is string && d.entry.size() < 8000
+        && d.publishAt is timestamp
+        && d.rev is int && d.rev >= 1
+        && (d.kind == 'rule' || (d.eventDay is timestamp && noonUtc(d.eventDay.toMillis())))
+        && (d.kind == 'entry' || (d.weekdays is list && d.weekdays.size() <= 7))
+        // Tuesdays stay closed unless an owner explicitly approved opening one
+        && (d.kind == 'rule' || !isTuesdayMs(d.eventDay.toMillis()) || tuesdayOk(d))
+        && (d.kind == 'entry' || !('tuesday' in d.weekdays) || tuesdayOk(d));
+    }
+    match /publicEvents/{id} {
+      allow get, list: if resource.data.publishAt <= request.time || isApprover();
+      allow create, update: if isApprover() && validPublic(request.resource.data) && request.resource.data.id == id;
+      allow delete: if isApprover();
+    }
+    match /publicFlyers/{id} {
+      allow get, list: if resource.data.publishAt <= request.time || isApprover();
+      allow create, update: if isApprover()
+        && request.resource.data.keys().hasOnly(['id', 'dataUrl', 'publishAt', 'rev'])
+        && request.resource.data.id == id
+        && request.resource.data.publishAt is timestamp
+        && request.resource.data.dataUrl is string
+        && request.resource.data.dataUrl.matches('^data:image/(webp|png|jpeg);base64,.*')
+        && request.resource.data.dataUrl.size() < 820000;
+      allow delete: if isApprover();
+    }
+
+    // ---- publication history (for rollback) and audit trail: append-only ----
+    match /publicHistory/{hid} {
+      allow get, list: if isApprover();
+      allow create: if isApprover() && request.resource.data.keys().hasOnly(['id', 'rev', 'action', 'snapshot', 'flyer', 'by', 'at'])
+        && request.resource.data.snapshot is string && request.resource.data.snapshot.size() < 8000;
+      allow update, delete: if false;
+    }
+    match /scheduleAudit/{aid} {
+      allow create: if hasRole();
+      allow get, list: if isApprover();
+      allow update, delete: if false;
+    }
+  }
+}

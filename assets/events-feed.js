@@ -5,6 +5,7 @@
  'use strict';
  const S=window.BravasSchedule;if(!S)return;
  const FEED='/assets/flyers/flyers.json';
+ const U=p=>(window.BravasLive&&window.BravasLive.flyerUrl(p))||p;
  const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text)n.textContent=text;return n;};
  const longDate=new Intl.DateTimeFormat('en-US',{timeZone:'UTC',weekday:'long',month:'long',day:'numeric'});
  const monthName=new Intl.DateTimeFormat('en-US',{timeZone:'UTC',month:'long'});
@@ -18,9 +19,9 @@
   if(!rows.length&&day.time)rows.push(['Hours',day.time]);
   return rows;
  }
- function details(day){
+ function details(day,carry){
   const box=el('div','feature-copy');
-  box.append(el('p','eyebrow','TODAY · '+longDate.format(asDate(day.date)).toUpperCase()+(day.time?' · '+day.time:'')),el('h3','',day.title));
+  box.append(el('p','eyebrow',(carry?'TONIGHT':'TODAY')+' · '+longDate.format(asDate(day.date)).toUpperCase()+(day.time?' · '+day.time:'')),el('h3','',day.title));
   if(day.lead)box.append(el('p','',day.lead));
   const rows=rowsFor(day);
   if(rows.length){const dl=el('dl','flyer-facts');rows.forEach(r=>dl.append(el('dt','',String(r[0])),el('dd','',String(r[1]))));box.append(dl);}
@@ -41,20 +42,20 @@
   }
   update(snap){
    const f=snap.featured,t=snap.today;
-   const sig=JSON.stringify([f&&f.id,f&&f.src,f&&hasFlyer(f),t.open,t.title,t.publishAt]);
+   const sig=JSON.stringify([snap.carryover,f&&f.id,f&&f.src,f&&hasFlyer(f),t.open,t.title,t.publishAt]);
    if(sig===this.sig)return;this.sig=sig;
    if(!this.mounted){this.root.replaceChildren(this.shell);this.mounted=true;}
    this.root.dataset.featured=f?f.id:'';
    if(f){
-    this.status.textContent='TODAY AT BRAVAS';
+    this.status.textContent=snap.carryover?'TONIGHT AT BRAVAS':'TODAY AT BRAVAS';
     const slide=el('article','event-feature flyer-slide');slide.dataset.eventId=f.id;
     if(hasFlyer(f)){
-     const a=el('a','flyer');a.href=f.src;a.target='_blank';a.rel='noopener';a.setAttribute('aria-label','Open full flyer: '+f.title);
-     const img=el('img');img.src=f.src;img.alt=f.alt||f.title;img.width=1122;img.height=1402;img.decoding='async';
+     const a=el('a','flyer');a.href=U(f.src);a.target='_blank';a.rel='noopener';a.setAttribute('aria-label','Open full flyer: '+f.title);
+     const img=el('img');img.src=U(f.src);img.alt=f.alt||f.title;img.width=1122;img.height=1402;img.decoding='async';
      img.addEventListener('error',()=>{failed.add(f.src);render();});
      a.append(img);slide.append(a);
     }else slide.classList.add('flyer-text-only');
-    slide.append(details(f));this.stage.replaceChildren(slide);
+    slide.append(details(f,snap.carryover));this.stage.replaceChildren(slide);
    }else{
     let msg;
     if(!t.open){this.status.textContent='CLOSED TODAY';msg=(t.source==='closure'&&t.title!=='Closed'?t.title.replace(/[.!]+$/,''):'BRAVAS is closed today')+'. See the calendar for our next night.';}
@@ -85,7 +86,7 @@
    if(day.time)copy.append(el('p','calendar-time',day.time));
    copy.append(el('p','',day.lead||''));
    const a=el('a','textlink','Reserve your seat ↗');a.href=day.reserve;copy.append(a);
-   if(hasFlyer(day)){const v=el('a','textlink calendar-flyer-link','View flyer ↗');v.href=day.src;v.target='_blank';v.rel='noopener';copy.append(v);}
+   if(hasFlyer(day)){const v=el('a','textlink calendar-flyer-link','View flyer ↗');v.href=U(day.src);v.target='_blank';v.rel='noopener';copy.append(v);}
    card.append(date,copy);frag.append(card);
   });
   if(!items.length)frag.append(el('p','',root.dataset.calendarMode==='without-flyers'?'More dates will be announced soon.':'New dates are coming soon. Explore our weekly nights below.'));
@@ -114,7 +115,10 @@
   if(loading)return;loading=true;
   try{
    const r=await fetch(FEED,{cache:'no-cache'});if(!r.ok)throw Error('Feed unavailable ('+r.status+')');
-   const data=await r.json();const next=S.compile(data);
+   let reg={};try{const ar=await fetch('/assets/artists/artists.json',{cache:'no-cache'});if(ar.ok)reg=await ar.json();}catch(_){}
+   let data=await r.json();
+   if(window.BravasLive)data=await window.BravasLive.merge(data,{S,artists:S.artistMap(reg)});
+   const next=S.compile(data,{artists:S.artistMap(reg)});
    if(next.errors.length&&JSON.stringify(next.errors)!==JSON.stringify(sched&&sched.errors))console.warn('BRAVAS flyers.json problems (fix in GitHub):\n- '+next.errors.join('\n- '));
    sched=next;render();
   }catch(e){console.warn('BRAVAS events feed:',e.message);/* keep HTML fallback or last good feed */}

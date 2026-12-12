@@ -1,21 +1,15 @@
 {
-  "_help": "Weekly flyers publish automatically in America/New_York time; no daily uploads. To replace one day, add an entry to \"flyers\" with: date (YYYY-MM-DD, Eastern), title, src (/assets/flyers/your-file.webp), and optional publishAt (24-hour HH:MM, defaults to settings), time (event hours), lead (description), reserve (https link). To close one date add {\"date\": \"YYYY-MM-DD\", \"closed\": true}. Tuesdays are closed unless the entry has \"open\": true. One entry per date. See /assets/flyers/README.md.",
+  "_help": "Weekly flyers publish automatically in America/New_York time; no daily uploads. To replace one day, add an entry to \"flyers\" with: date (YYYY-MM-DD, Eastern), title, slug (lowercase-with-hyphens, used in the event link), and optional src (/assets/flyers/your-file.webp), category (live-music, dj, special or food), performers, publishAt (24-hour HH:MM), time, doorsAt, lastEntry, performanceStart, performanceEnd, lead (description), reserve (https link). Only add what is confirmed; leave unknown times out. To close one date add {\"date\": \"YYYY-MM-DD\", \"closed\": true}. A second event on the same day uses \"additional\": true. A day that is normally closed needs \"open\": true. Do not put prices or offers for alcoholic beverages in this file: the compliance check (node scripts/compliance-scan.js) will fail the commit. See /assets/flyers/README.md.",
   "settings": {
     "defaultPublishTime": "09:00",
     "publishTimes": {}
   },
   "weekly": {
     "monday": {
-      "title": "Members Monday",
-      "src": "/assets/flyers/weekly/members-monday.webp",
-      "alt": "BRAVAS Members Monday flyer: a cognac leather booth lit by a brass lamp. Private social lounge, bravasvip.com.",
-      "time": "3 PM–12 AM",
-      "lead": "Free entry for members all night.",
+      "title": "BRAVAS Monday",
+      "alt": "BRAVAS Monday at the private social lounge in Wilson, NC.",
+      "lead": "A relaxed night at the lounge. Watch the calendar for special live performances.",
       "rows": [
-        [
-          "Open",
-          "3 PM – 12 AM"
-        ],
         [
           "Entry",
           "Members free · Guest cover at the door"
@@ -44,7 +38,8 @@
           "Entry",
           "Members free · Guest cover at the door"
         ]
-      ]
+      ],
+      "category": "special"
     },
     "thursday": {
       "title": "Throwback Thursday",
@@ -71,29 +66,36 @@
       "title": "Feel Good Friday",
       "src": "/assets/flyers/weekly/feel-good-friday.webp",
       "alt": "BRAVAS Feel Good Friday flyer: friends laughing over drinks in a warm, candlelit lounge. Private social lounge, bravasvip.com.",
-      "time": "3 PM–12 AM",
-      "lead": "Good music, good people, good drinks. Start the weekend right.",
+      "lead": "Good music, good people. Live DJ entertainment every Friday to start your weekend right.",
       "rows": [
         [
-          "Open",
-          "3 PM – 12 AM"
+          "Entertainment",
+          "Live DJ Entertainment"
+        ],
+        [
+          "Featured DJ",
+          "To be announced"
         ],
         [
           "Entry",
           "Members free · Guest cover at the door"
         ]
-      ]
+      ],
+      "category": "dj"
     },
     "saturday": {
       "title": "V.I.P. Saturday",
       "src": "/assets/flyers/weekly/vip-saturday.webp",
       "alt": "BRAVAS V.I.P. Saturday flyer: a velvet booth, DJ booth and spotlight. Private social lounge, bravasvip.com.",
-      "time": "3 PM–1 AM",
-      "lead": "Two showcases, one night.",
+      "lead": "Live DJ entertainment every Saturday. Two showcases, one night.",
       "rows": [
         [
-          "Open",
-          "3 PM – 1 AM"
+          "Entertainment",
+          "Live DJ Entertainment"
+        ],
+        [
+          "Featured DJ",
+          "To be announced"
         ],
         [
           "1st Showcase",
@@ -107,19 +109,15 @@
           "Entry",
           "Members free · Guest cover at the door"
         ]
-      ]
+      ],
+      "category": "dj"
     },
     "sunday": {
       "title": "Sunday Funday Brunch",
       "src": "/assets/flyers/weekly/sunday-funday-brunch.webp",
       "alt": "BRAVAS Sunday Funday Brunch flyer: a leather sofa and vinyl record in afternoon sun. Private social lounge, bravasvip.com.",
-      "time": "3 PM–12 AM",
       "lead": "Day party inside and out back, with food trucks outside.",
       "rows": [
-        [
-          "Open",
-          "3 PM – 12 AM"
-        ],
         [
           "Entry",
           "Members free · Guest cover at the door"
@@ -706,6 +704,196 @@
         ]
       ],
       "reserve": "https://tally.so/r/RWdAv4?date=2026-12-11"
+    },
+    {
+      "date": "2026-12-14",
+      "id": "tyler-live-2026-12-14",
+      "slug": "live-at-bravas-an-evening-with-tyler",
+      "title": "Live at BRAVAS: An Evening with Tyler",
+      "category": "live-music",
+      "featured": true,
+      "performers": [
+        "Tyler"
+      ],
+      "alt": "Live at BRAVAS: An Evening with Tyler, Monday, December 14, 2026.",
+      "lead": "Experience an intimate evening of live music at BRAVAS featuring Tyler on guitar, accompanied by a live drummer. Enjoy live instrumentation, good company and the signature BRAVAS atmosphere.",
+      "rows": [
+        [
+          "Live",
+          "Tyler on guitar · Live drummer"
+        ],
+        [
+          "Show time",
+          "To be announced"
+        ],
+        [
+          "Where",
+          "113-A Goldsboro St., Wilson"
+        ]
+      ],
+      "ticketing": "not_available",
+      "status": "PUBLISHED"
+    },
+    {
+      "date": "2026-12-24",
+      "id": "dj-ike-2026-12-24",
+      "slug": "dj-ike-2026-12-24",
+      "title": "Christmas Eve with DJ Ike",
+      "category": "dj",
+      "alt": "Christmas Eve with DJ Ike, 2026-12-24.",
+      "lead": "Spend Christmas Eve at BRAVAS with DJ Ike.",
+      "rows": [
+        [
+          "Music",
+          "DJ Ike"
+        ],
+        [
+          "Hours",
+          "To be confirmed"
+        ],
+        [
+          "Where",
+          "113-A Goldsboro St., Wilson"
+        ]
+      ],
+      "ticketing": "not_available",
+      "status": "PUBLISHED",
+      "artists": [
+        "dj-ike"
+      ]
+    },
+    {
+      "date": "2027-01-07",
+      "id": "dj-ike-2027-01-07",
+      "slug": "dj-ike-2027-01-07",
+      "title": "Throwback Thursday with DJ Ike",
+      "category": "dj",
+      "alt": "Throwback Thursday with DJ Ike, 2027-01-07.",
+      "lead": "DJ Ike behind the decks for Throwback Thursday at BRAVAS.",
+      "rows": [
+        [
+          "Music",
+          "DJ Ike"
+        ],
+        [
+          "Where",
+          "113-A Goldsboro St., Wilson"
+        ]
+      ],
+      "ticketing": "not_available",
+      "status": "PUBLISHED",
+      "artists": [
+        "dj-ike"
+      ]
+    },
+    {
+      "date": "2027-01-14",
+      "id": "dj-ike-2027-01-14",
+      "slug": "dj-ike-2027-01-14",
+      "title": "Throwback Thursday with DJ Ike",
+      "category": "dj",
+      "alt": "Throwback Thursday with DJ Ike, 2027-01-14.",
+      "lead": "DJ Ike behind the decks for Throwback Thursday at BRAVAS.",
+      "rows": [
+        [
+          "Music",
+          "DJ Ike"
+        ],
+        [
+          "Where",
+          "113-A Goldsboro St., Wilson"
+        ]
+      ],
+      "ticketing": "not_available",
+      "status": "PUBLISHED",
+      "artists": [
+        "dj-ike"
+      ]
+    },
+    {
+      "date": "2027-01-21",
+      "id": "dj-ike-2027-01-21",
+      "slug": "dj-ike-2027-01-21",
+      "title": "Throwback Thursday with DJ Ike",
+      "category": "dj",
+      "alt": "Throwback Thursday with DJ Ike, 2027-01-21.",
+      "lead": "DJ Ike behind the decks for Throwback Thursday at BRAVAS.",
+      "rows": [
+        [
+          "Music",
+          "DJ Ike"
+        ],
+        [
+          "Where",
+          "113-A Goldsboro St., Wilson"
+        ]
+      ],
+      "ticketing": "not_available",
+      "status": "PUBLISHED",
+      "artists": [
+        "dj-ike"
+      ]
+    },
+    {
+      "date": "2027-01-28",
+      "id": "dj-ike-2027-01-28",
+      "slug": "dj-ike-2027-01-28",
+      "title": "Throwback Thursday with DJ Ike",
+      "category": "dj",
+      "alt": "Throwback Thursday with DJ Ike, 2027-01-28.",
+      "lead": "DJ Ike behind the decks for Throwback Thursday at BRAVAS.",
+      "rows": [
+        [
+          "Music",
+          "DJ Ike"
+        ],
+        [
+          "Where",
+          "113-A Goldsboro St., Wilson"
+        ]
+      ],
+      "ticketing": "not_available",
+      "status": "PUBLISHED",
+      "artists": [
+        "dj-ike"
+      ]
     }
-  ]
+  ],
+  "hours": {
+    "_help": "Central operating hours. Times are America/New_York, 24-hour HH:MM. Fill only what is confirmed: opens, lastEntry (last admission) or closes. Last entry is not a closing time and is not an alcohol-service time. status: confirmed | existing (carried over, unchanged) | unconfirmed.",
+    "days": {
+      "sunday": {
+        "opens": "14:00",
+        "lastEntry": "01:00",
+        "status": "confirmed"
+      },
+      "monday": {
+        "opens": "14:00",
+        "lastEntry": "01:00",
+        "status": "confirmed"
+      },
+      "tuesday": {
+        "closed": true,
+        "status": "existing"
+      },
+      "wednesday": {
+        "opens": "15:00",
+        "closes": "00:00",
+        "status": "existing"
+      },
+      "thursday": {
+        "opens": "15:00",
+        "closes": "00:00",
+        "status": "existing"
+      },
+      "friday": {
+        "opens": "14:00",
+        "status": "confirmed"
+      },
+      "saturday": {
+        "opens": "14:00",
+        "status": "confirmed"
+      }
+    }
+  }
 }
