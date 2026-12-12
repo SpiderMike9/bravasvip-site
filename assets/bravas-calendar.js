@@ -16,7 +16,7 @@
  const pad=n=>String(n).padStart(2,'0');
  const ymd=(y,m,d)=>y+'-'+pad(m+1)+'-'+pad(d);
  const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined&&text!==null)n.textContent=text;return n;};
- const pageUrl=slug=>DEMO?'/preview-demo/#'+slug:'/events/'+slug+'/';
+ const pageUrl=slug=>DEMO?'/preview-demo/#'+slug:(liveOnly(slug)?'/events/':'/events/'+slug+'/');
  let sched=null;
 
  /* ---------- shared pieces ---------- */
@@ -55,7 +55,7 @@
   const fl=factList(day);if(fl)card.append(fl);
   const acts=el('div','bcal-actions');
   const r=el('a','bcal-btn','Reserve your seat');r.href=day.reserve;r.setAttribute('aria-label','Reserve your seat for '+day.title+' on '+fmtShort.format(asDate(day.date)));acts.append(r);
-  if(day.slug){const v=el('a','bcal-link','Event details');v.href=pageUrl(day.slug);acts.append(v);if(!DEMO){const c=el('a','bcal-link','Add to calendar');c.href=pageUrl(day.slug)+'event.ics';c.setAttribute('download','');c.setAttribute('aria-label','Add '+day.title+' on '+fmtShort.format(asDate(day.date))+' to your calendar');acts.append(c);}}
+  if(day.slug&&!liveOnly(day.slug)){const v=el('a','bcal-link','Event details');v.href=pageUrl(day.slug);acts.append(v);if(!DEMO){const c=el('a','bcal-link','Add to calendar');c.href=pageUrl(day.slug)+'event.ics';c.setAttribute('download','');c.setAttribute('aria-label','Add '+day.title+' on '+fmtShort.format(asDate(day.date))+' to your calendar');acts.append(c);}}
   card.append(acts);
   card.append(el('p','bcal-fine','Reservations are subject to confirmation and capacity.'));
   return card;
@@ -316,15 +316,22 @@
  const weeks=[...document.querySelectorAll('[data-this-week]')];
  const rosters=[...document.querySelectorAll('[data-roster]')];
  let loading=false,lastSig='';
+ /* Events that came only from the live feed have no generated detail page yet: do not link to a page that does not exist. */
+ let liveIds=[];function liveOnly(slug){return liveIds.some(id=>String(slug).indexOf(id)>=0);}
  function renderAll(){if(!sched)return;fillHours();cals.forEach(c=>c.render());weeks.forEach(renderThisWeek);rosters.forEach(renderRoster);}
  async function refresh(){
   if(loading)return;loading=true;
   try{
    const r=await fetch(FEED,{cache:'no-cache'});if(!r.ok)throw Error('Feed unavailable ('+r.status+')');
-   const text=await r.text();const sig=text.length+':'+text.slice(0,2000)+text.slice(-2000)+S.easternNow(Date.now()).date;
+   const text=await r.text();let reg={};try{const ar=await fetch(ARTISTS,{cache:'no-cache'});if(ar.ok)reg=await ar.json();}catch(_){}
+   let data=JSON.parse(text);const staticIds=new Set((data.flyers||[]).concat(data.recurring||[]).map(x=>x&&x.id));
+   /* Live feed (off unless settings.liveFeed.enabled): approved, released records from the management dashboard. Any problem returns the static file untouched. */
+   if(!DEMO&&window.BravasLive){try{data=await window.BravasLive.merge(data,{S,artists:S.artistMap(reg)});}catch(_){}}
+   liveIds=(data.flyers||[]).concat(data.recurring||[]).map(x=>x&&x.id).filter(id=>id&&!staticIds.has(id));
+   const merged=JSON.stringify(data);const sig=merged.length+':'+merged.slice(0,2000)+merged.slice(-2000)+S.easternNow(Date.now()).date;
    if(sched&&sig===lastSig)return;/* nothing changed: leave the page (and the visitor's focus) alone */
-   lastSig=sig;let reg={};try{const ar=await fetch(ARTISTS,{cache:'no-cache'});if(ar.ok)reg=await ar.json();}catch(_){}
-   sched=S.compile(JSON.parse(text),{artists:S.artistMap(reg)});
+   lastSig=sig;
+   sched=S.compile(data,{artists:S.artistMap(reg)});
    const keep=document.activeElement&&document.activeElement.dataset?document.activeElement.dataset.date:null;
    cals.forEach(c=>{if(keep&&c.root.contains(document.activeElement))c.focusDate=keep;});
    renderAll();

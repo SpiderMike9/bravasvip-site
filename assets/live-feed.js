@@ -8,7 +8,7 @@
 const PROJECT='bravas-host-board',KEY='AIzaSyDLoh2DNKWq_WFOD9zfnsScdyDd1tj_gh4';   // web key: public by design, restricted by HTTP referrer in Google Cloud
 const BASE='https://firestore.googleapis.com/v1/projects/'+PROJECT+'/databases/(default)/documents';
 const TTL=5*60*1000,MAX_FLYERS=4,FLYER_DAYS=10;   // few flyers, cached per browser: Firestore's free outbound data is the tightest quota
-const urls={};
+const urls={};let inflight=null;   // calendar and events scripts ask at the same moment: share one request
 const sv=f=>f&&typeof f.stringValue==='string'?f.stringValue:null;
 function withTimeout(fetchFn,url,init,ms){
   const ac=typeof AbortController!=='undefined'?new AbortController():null;const t=setTimeout(()=>ac&&ac.abort(),ms);
@@ -46,7 +46,7 @@ async function merge(data,opts){
   let recs=null;const store=opts.cache||(typeof sessionStorage!=='undefined'?sessionStorage:null);
   try{const c=store&&JSON.parse(store.getItem('bravas-live')||'null');if(c&&now-c.at<TTL)recs=c.recs;}catch(_){}
   try{
-    if(!recs){recs=await fetchRecords(fetchFn,now);try{store&&store.setItem('bravas-live',JSON.stringify({at:now,recs}));}catch(_){}}
+    if(!recs){recs=await (inflight||(inflight=fetchRecords(fetchFn,now).finally(()=>{inflight=null;})));try{store&&store.setItem('bravas-live',JSON.stringify({at:now,recs}));}catch(_){}}
     recs=recs.filter(allowed);
     const mk=rs=>{const ids=new Set(rs.map(r=>r.entry.id));return Object.assign({},data,{
       flyers:(data.flyers||[]).filter(f=>!ids.has(f.id)).concat(rs.filter(r=>r.kind==='entry').map(r=>r.entry)),

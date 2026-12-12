@@ -43,3 +43,16 @@ test('deployed artifact: public pages and every local link or asset resolve',asy
     assert.deepStrictEqual(broken,[]);
   }finally{s.close();fs.rmSync(out,{recursive:true,force:true});}
 });
+test('deployed artifact: every /assets path named inside published scripts and pages exists in the artifact',async()=>{
+  const out=build();
+  try{
+    const files=walk(out);const missing=[];
+    files.filter(f=>/\.(js|html|css)$/.test(f)).forEach(f=>{
+      const t=fs.readFileSync(f,'utf8');
+      for(const m of t.matchAll(/['"(=]\s*(\/assets\/[A-Za-z0-9_\-\/.]+\.(?:json|js|css|webp|jpe?g|png))/g)){
+        if(!fs.existsSync(path.join(out,m[1])))missing.push(path.relative(out,f)+' -> '+m[1]);
+      }
+    });
+    assert.deepStrictEqual([...new Set(missing)],[],'runtime files missing from the deploy artifact');
+  }finally{fs.rmSync(out,{recursive:true,force:true});}
+});

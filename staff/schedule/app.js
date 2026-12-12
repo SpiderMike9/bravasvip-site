@@ -195,7 +195,7 @@ function readForm(){
   if(r.freq==='custom')r.dates=F['r-dates'].value.split(/\s+/).filter(Boolean);
   else{r.weekday=F['r-weekday'].value;if(r.freq==='monthly')r.nth=+F['r-nth'].value;if(r.freq==='biweekly')r.anchor=F['r-anchor'].value;if(F['r-from'].value)r.from=F['r-from'].value;if(F['r-until'].value)r.until=F['r-until'].value;}
   if(exc.length)r.exceptions=exc;e.rule=r;}
- if(!e.id&&e.title)e.id=D.slug(e);
+ if(!stored()&&e.title){e.id='';e.id=D.slug(e);}   /* new events: id follows title and date until first saved, so the page address matches the event date */
  return e;
 }
 function paint(){

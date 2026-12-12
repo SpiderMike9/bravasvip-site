@@ -14,7 +14,7 @@ const ALLOW_DIRS=['events','live','membership','menu','privacy','join','apply','
 const ALLOW_FILES=['staff/index.html','staff/host/index.html'];
 // 4. Shared site assets. Code and styles are listed by extension; images must be referenced by a published page,
 //    script or JSON file. This is how orphan, unapproved or blocked artwork stays out even if it sits in the repo.
-const ASSET_CODE=/^assets\/([^/]+\.(css|js|json)|flyers\/flyers\.json)$/;
+const ASSET_CODE=/^assets\/([^/]+\.(css|js|json)|(flyers\/flyers|artists\/artists)\.json)$/;
 const ASSET_IMG=/\.(webp|jpe?g|png|gif|svg)$/i;
 const ASSET_ROOTS=['assets'];
 // Never published even if some rule above would match.

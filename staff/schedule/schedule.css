@@ -28,3 +28,5 @@ dialog{width:min(1000px,96vw);max-height:94vh;overflow:auto;background:var(--car
 .ed-foot{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;border-top:1px solid var(--line);padding-top:12px}#fl-img{max-width:140px;display:block;margin:6px 0;border:1px solid var(--line)}
 .exc .x{display:flex;gap:8px;align-items:center;font-size:13px;margin:4px 0}.art label{display:inline-block;margin-right:14px}
 @media(max-width:760px){.ed-grid{grid-template-columns:1fr}.grid td{height:64px}.chip{font-size:10px}.it{flex-wrap:wrap}}
+
+[hidden]{display:none!important}

@@ -1,3 +1,4 @@
 dist/
 private/
 dist-manifest.txt
+e2e/node_modules
