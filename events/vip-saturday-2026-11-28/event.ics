@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//BRAVAS//Entertainment Calendar//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:vip-saturday-2026-11-28@bravasvip.com
+DTSTAMP:20261128T000000Z
+SUMMARY:V.I.P. Saturday featuring DJ Teebatts
+DTSTART;VALUE=DATE:20261128
+DTEND;VALUE=DATE:20261129
+LOCATION:BRAVAS\, 113-A Goldsboro St.\, Wilson\, NC
+DESCRIPTION:V.I.P. Saturday at BRAVAS with DJ Teebatts. Overly Loaded food truck on site. Reservations: https://tally.so/r/RWdAv4?date=2026-11-28 Show time to be announced.
+URL:https://bravasvip.com/events/vip-saturday-2026-11-28/
+END:VEVENT
+END:VCALENDAR

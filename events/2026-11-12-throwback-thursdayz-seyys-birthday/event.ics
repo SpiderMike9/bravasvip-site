@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//BRAVAS//Entertainment Calendar//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:2026-11-12-throwback-thursdayz-seyys-birthday@bravasvip.com
+DTSTAMP:20261112T000000Z
+SUMMARY:Throwback Thursdayz: Seyy's Birthday
+DTSTART;VALUE=DATE:20261112
+DTEND;VALUE=DATE:20261113
+LOCATION:BRAVAS\, 113-A Goldsboro St.\, Wilson\, NC
+DESCRIPTION:Come turn up and celebrate Seyy. Food will be provided while it lasts. Reservations: https://tally.so/r/RWdAv4?date=2026-11-12 Show time to be announced.
+URL:https://bravasvip.com/events/2026-11-12-throwback-thursdayz-seyys-birthday/
+END:VEVENT
+END:VCALENDAR

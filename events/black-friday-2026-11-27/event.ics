@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//BRAVAS//Entertainment Calendar//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:black-friday-2026-11-27@bravasvip.com
+DTSTAMP:20261127T000000Z
+SUMMARY:Black Friday Edition with DJ Clyntel
+DTSTART;VALUE=DATE:20261127
+DTEND;VALUE=DATE:20261128
+LOCATION:BRAVAS\, 113-A Goldsboro St.\, Wilson\, NC
+DESCRIPTION:Black Friday Edition at BRAVAS with DJ Clyntel. Fatboi Wingz food truck on site. Reservations: https://tally.so/r/RWdAv4?date=2026-11-27 Show time to be announced.
+URL:https://bravasvip.com/events/black-friday-2026-11-27/
+END:VEVENT
+END:VCALENDAR

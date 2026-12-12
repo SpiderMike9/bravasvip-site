@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//BRAVAS//Entertainment Calendar//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:founders-day-2026-11-17@bravasvip.com
+DTSTAMP:20261117T000000Z
+SUMMARY:Founders Day with the Ques
+DTSTART;VALUE=DATE:20261117
+DTEND;VALUE=DATE:20261118
+LOCATION:BRAVAS\, 113-A Goldsboro St.\, Wilson\, NC
+DESCRIPTION:The Ques are coming. Come out and celebrate Founders Day with them. Hosted by DJ Juice\, Tuesday\, November 17\, 6 PM–10 PM. Reservations: https://tally.so/r/RWdAv4?date=2026-11-17 Show time to be announced.
+URL:https://bravasvip.com/events/founders-day-2026-11-17/
+END:VEVENT
+END:VCALENDAR

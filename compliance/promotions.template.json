@@ -1,0 +1,17 @@
+{
+  "_help": "TEMPLATE ONLY. Copy this file to a PRIVATE location (not this public repository) and fill it in. Never commit real promotion wording, prices or approval notes here.",
+  "promotions": [
+    {
+      "id": "short-unique-id",
+      "description": "What the promotion is, in plain words",
+      "proposedWording": "Exactly what would be published",
+      "applicableDates": ["YYYY-MM-DD"],
+      "status": "DRAFT | COMPLIANCE_REVIEW_REQUIRED | APPROVED | BLOCKED | PUBLISHED | ARCHIVED",
+      "regulatoryReferences": ["G.S. 18B-1004", "14B NCAC 15B .0223", "14B NCAC 15B .1002", "14B NCAC 15B .1004"],
+      "managementApproval": { "approvedBy": "", "date": "" },
+      "complianceVerificationNotes": "",
+      "reviewDate": "YYYY-MM-DD",
+      "approvedPublicWording": ""
+    }
+  ]
+}
