@@ -18,7 +18,7 @@ const get=(port,p)=>new Promise(res=>http.get({host:'127.0.0.1',port,path:p},r=>
 const walk=d=>fs.readdirSync(d).flatMap(f=>{const p=path.join(d,f);return fs.statSync(p).isDirectory()?walk(p):[p];});
 
 test('deployed artifact: private and excluded paths are not reachable',async()=>{
-  const out=build();const s=await serve(out);const port=s.address().port;
+  const out=build(fs.mkdtempSync(path.join(require('os').tmpdir(),'bravas-dist-')));const s=await serve(out);const port=s.address().port;
   try{
     const root=path.join(__dirname,'..');
     const blocked=JSON.parse(fs.readFileSync(path.join(root,'compliance/blocked-flyers.json'),'utf8')).blocked;
@@ -27,7 +27,7 @@ test('deployed artifact: private and excluded paths are not reachable',async()=>
   }finally{s.close();fs.rmSync(out,{recursive:true,force:true});}
 });
 test('deployed artifact: public pages and every local link or asset resolve',async()=>{
-  const out=build();const s=await serve(out);const port=s.address().port;
+  const out=build(fs.mkdtempSync(path.join(require('os').tmpdir(),'bravas-dist-')));const s=await serve(out);const port=s.address().port;
   try{
     for(const p of ['/','/menu/','/events/','/membership/','/live/','/privacy/','/robots.txt','/sitemap.xml','/assets/flyers/flyers.json','/staff/']){const r=await get(port,p);assert.strictEqual(r.status,200,p);}
     const pages=walk(out).filter(f=>f.endsWith('.html'));const broken=[];
@@ -44,7 +44,7 @@ test('deployed artifact: public pages and every local link or asset resolve',asy
   }finally{s.close();fs.rmSync(out,{recursive:true,force:true});}
 });
 test('deployed artifact: every /assets path named inside published scripts and pages exists in the artifact',async()=>{
-  const out=build();
+  const out=build(fs.mkdtempSync(path.join(require('os').tmpdir(),'bravas-dist-')));
   try{
     const files=walk(out);const missing=[];
     files.filter(f=>/\.(js|html|css)$/.test(f)).forEach(f=>{

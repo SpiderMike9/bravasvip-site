@@ -4,7 +4,7 @@
 // (.github/workflows/pages-deploy.yml) every file in the repo is public. This script is what that deploy runs.
 // Usage: node scripts/build-site.js [--check]
 const fs=require('fs'),path=require('path');
-const root=path.join(__dirname,'..'),out=path.join(root,'dist');
+const root=path.join(__dirname,'..'),defaultOut=path.join(root,'dist'),out=defaultOut;
 
 // 1. Root files published as-is.
 const ALLOW_ROOT_FILES=['index.html','404.html','CNAME','robots.txt','sitemap.xml'];
@@ -40,8 +40,8 @@ function select(){
   const blob=text.map(r=>fs.readFileSync(path.join(root,r),'utf8')).join('\n');
   return all.filter(r=>!ASSET_IMG.test(r)||!r.startsWith('assets/')||blob.includes(path.basename(r)));
 }
-function build(){
-  fs.rmSync(out,{recursive:true,force:true});fs.mkdirSync(out);
+function build(dest){
+  const out=dest||defaultOut;fs.rmSync(out,{recursive:true,force:true});fs.mkdirSync(out,{recursive:true});
   const files=select();
   files.forEach(r=>{const d=path.join(out,r);fs.mkdirSync(path.dirname(d),{recursive:true});fs.copyFileSync(path.join(root,r),d);});
   return out;

@@ -3,7 +3,7 @@ const {build,select}=require('../scripts/build-site.js');
 const root=path.join(__dirname,'..');
 const walk=d=>fs.readdirSync(d).flatMap(f=>{const p=path.join(d,f);return fs.statSync(p).isDirectory()?walk(p):[p];});
 test('allowlist build publishes the public site and nothing private',()=>{
-  const out=build();
+  const out=build(fs.mkdtempSync(path.join(require('os').tmpdir(),'bravas-dist-')));
   try{
     const files=walk(out).map(p=>path.relative(out,p).split(path.sep).join('/'));
     ['index.html','events/index.html','menu/index.html','assets/flyers/flyers.json','assets/live-feed.js','CNAME','robots.txt','sitemap.xml','staff/index.html'].forEach(f=>assert.ok(files.includes(f),f+' must be in dist'));

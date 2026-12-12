@@ -27,7 +27,7 @@ async function mockRoute(route){
   return route.fulfill({status:403,headers:{'access-control-allow-origin':'*'},body:'{}'});
 }
 (async()=>{
-  const dist=build();const fj=path.join(dist,'assets/flyers/flyers.json');const feed=JSON.parse(fs.readFileSync(fj,'utf8'));feed.settings=feed.settings||{};feed.settings.liveFeed={enabled:true};fs.writeFileSync(fj,JSON.stringify(feed));
+  const dist=build(fs.mkdtempSync(path.join(require('os').tmpdir(),'bravas-e2e-')));const fj=path.join(dist,'assets/flyers/flyers.json');const feed=JSON.parse(fs.readFileSync(fj,'utf8'));feed.settings=feed.settings||{};feed.settings.liveFeed={enabled:true};fs.writeFileSync(fj,JSON.stringify(feed));
   const s1=await serve(root,8801),s2=await serve(dist,8802);
   const browser=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox']});
   const flyerFile=path.join(root,'preview-demo/demo-official-flyer.webp'),flyer2=path.join(root,'preview-demo/demo-evergreen-dj-ike.webp');
