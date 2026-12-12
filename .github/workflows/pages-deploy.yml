@@ -1,0 +1,45 @@
+# Allowlist deploy for GitHub Pages. NOT ACTIVE until the repository's Pages source is changed from
+# "Deploy from a branch" to "GitHub Actions" (Settings > Pages). That is a production hosting change and needs management approval.
+#
+# - On pull requests: builds dist/ from the allowlist and checks it. Never deploys.
+# - Manual run (workflow_dispatch) with deploy=true: builds and, only then, publishes dist/ to Pages.
+# - Nothing deploys on push to main from this file. Add that trigger only after the cutover is approved and rehearsed.
+name: pages-allowlist-build
+on:
+  pull_request:
+    paths: ['scripts/build-site.js','.github/workflows/pages-deploy.yml','index.html','assets/**','events/**','menu/**','**/index.html']
+  workflow_dispatch:
+    inputs:
+      deploy:
+        description: 'Publish to GitHub Pages (only after management approves the switch)'
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - name: Build from allowlist and verify
+        run: node scripts/build-site.js --manifest
+      - name: Public-tree tests (allowlist, menu, blocked artwork)
+        run: node --test tests/build-site.test.js tests/compliance-guard.test.js
+      - name: Show what would be published
+        run: wc -l dist-manifest.txt && cat dist-manifest.txt
+      - uses: actions/upload-pages-artifact@v3
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.deploy }}
+        with: { path: dist }
+  deploy:
+    needs: build
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.deploy }}
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+    steps:
+      - uses: actions/deploy-pages@v4

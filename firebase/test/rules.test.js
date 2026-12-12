@@ -105,3 +105,40 @@ test('flyer documents follow the same release time and size rules',async()=>{
   await assertSucceeds(getDoc(doc(anon(),'publicFlyers/e1')));
   await assertFails(getDoc(doc(anon(),'publicFlyers/e9')));
 });
+
+// ---- Phase 6 additions: unauthorized access and restricted artwork ----
+test('anonymous and role-less users cannot write anything, anywhere',async()=>{
+  for(const d of [anon(),as('stranger')]){
+    await assertFails(setDoc(doc(d,'publicEvents/x'),ev({id:'x'})));
+    await assertFails(setDoc(doc(d,'publicFlyers/x'),{id:'x',publishAt:past(),rev:1,image:'data:image/webp;base64,AAAA'}));
+    await assertFails(setDoc(doc(d,'scheduleItems/x'),item('draft',{id:'x'})));
+    await assertFails(setDoc(doc(d,'scheduleRoles/stranger'),{role:'owner'}));
+    await assertFails(setDoc(doc(d,'scheduleAudit/x'),{a:1}));
+    await assertFails(deleteDoc(doc(d,'publicEvents/live')));
+  }
+});
+test('collections that are not in the rules are denied by default',async()=>{
+  await assertFails(getDoc(doc(anon(),'members/any')));
+  await assertFails(getDocs(collection(as('ap'),'payments')));
+  await assertFails(setDoc(doc(as('ow'),'members/any'),{a:1}));
+});
+test('unapproved or future-dated flyer artwork is not readable by the public, a list query or a stranger',async()=>{
+  await env.withSecurityRulesDisabled(async c=>{
+    await setDoc(doc(c.firestore(),'publicFlyers/embargo'),{id:'embargo',publishAt:future(),rev:1,image:'data:image/webp;base64,AAAA'});
+    await setDoc(doc(c.firestore(),'publicFlyers/out'),{id:'out',publishAt:past(),rev:1,image:'data:image/webp;base64,AAAA'});
+  });
+  await assertFails(getDoc(doc(anon(),'publicFlyers/embargo')));
+  await assertFails(getDoc(doc(as('stranger'),'publicFlyers/embargo')));
+  await assertSucceeds(getDoc(doc(anon(),'publicFlyers/out')));
+  await assertFails(getDocs(collection(anon(),'publicFlyers')));
+  await assertSucceeds(getDocs(query(collection(anon(),'publicFlyers'),where('publishAt','<=',Timestamp.now()))));
+});
+test('editors cannot read the audit log or publication history, and cannot publish artwork',async()=>{
+  await assertFails(getDocs(collection(as('ed'),'scheduleAudit')));
+  await assertFails(getDocs(collection(as('ed'),'publicHistory')));
+  await assertFails(setDoc(doc(as('ed'),'publicFlyers/new'),{id:'new',publishAt:past(),rev:1,image:'data:image/webp;base64,AAAA'}));
+});
+test('a user cannot read another user\'s role document',async()=>{
+  await assertFails(getDoc(doc(as('stranger'),'scheduleRoles/ow')));
+  await assertSucceeds(getDoc(doc(as('ed'),'scheduleRoles/ed')));
+});
