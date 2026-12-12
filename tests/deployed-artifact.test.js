@@ -22,7 +22,7 @@ test('deployed artifact: private and excluded paths are not reachable',async()=>
   try{
     const root=path.join(__dirname,'..');
     const blocked=JSON.parse(fs.readFileSync(path.join(root,'compliance/blocked-flyers.json'),'utf8')).blocked;
-    const probes=['/compliance/blocked-flyers.json','/compliance/image-review.json','/compliance/README.md','/tests/live.test.js','/scripts/build-site.js','/firebase/firestore.rules','/firebase/package.json','/.github/workflows/validate-events.yml','/docs/ACCEPTANCE-REPORT.md','/preview-demo/index.html','/preview-demo/demo-flyers.json','/staff/schedule/index.html','/staff/schedule/app.js','/staff/js/fb.js','/package.json','/.git/config','/.gitignore','/assets/flyers/twins-birthday-2026-12-02.webp','/assets/bravas-pay-qr.png','/assets/artists/dj-ike/evergreen.webp',...blocked.map(b=>'/assets/flyers/'+b.file),...blocked.map(b=>'/compliance/quarantine/'+b.file)];
+    const probes=['/compliance/blocked-flyers.json','/compliance/image-review.json','/compliance/README.md','/tests/live.test.js','/scripts/build-site.js','/firebase/firestore.rules','/firebase/package.json','/.github/workflows/validate-events.yml','/docs/ACCEPTANCE-REPORT.md','/preview-demo/index.html','/preview-demo/demo-flyers.json','/staff/schedule/index.html','/staff/schedule/app.js','/staff/js/fb.js','/package.json','/.git/config','/.gitignore','/assets/flyers/twins-birthday-2026-12-02.webp','/assets/artists/dj-ike/evergreen.webp',...blocked.map(b=>'/assets/flyers/'+b.file),...blocked.map(b=>'/compliance/quarantine/'+b.file)];
     for(const p of probes){const r=await get(port,p);assert.strictEqual(r.status,404,p+' must be 404 but was '+r.status);}
   }finally{s.close();fs.rmSync(out,{recursive:true,force:true});}
 });

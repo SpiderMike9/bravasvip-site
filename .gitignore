@@ -1,4 +1,5 @@
-dist/
-private/
 dist-manifest.txt
+dist/
 e2e/node_modules
+node_modules/
+private/
