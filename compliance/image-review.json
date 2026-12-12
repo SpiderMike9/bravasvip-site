@@ -179,6 +179,12 @@
       "status": "approved",
       "reviewed": "2026-12-12",
       "checks": "Replaced with a neutral BRAVAS typographic card (no logos, no people, no alcohol imagery). Original with NFL/team logos held privately pending trademark resolution."
+    },
+    "/assets/flyers/vip-saturday-2026-12-12.webp": {
+      "status": "machine_screened",
+      "reviewed": "2026-12-12",
+      "checks": "Visual pass by Claude during PR #6 merge: no drink prices, no drink specials or discounts; shows a decorative cocktail glass, entry note (ladies free until 11) and a booth/bottle phone contact only. Already live on main before this record existed. A person should confirm.",
+      "note": ""
     }
   }
 }

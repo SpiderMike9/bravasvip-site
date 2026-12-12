@@ -701,6 +701,46 @@
       "reserve": "https://tally.so/r/RWdAv4?date=2026-12-11"
     },
     {
+      "src": "/assets/flyers/vip-saturday-2026-12-12.webp",
+      "alt": "BRAVAS Bar & Tavern presents V.I.P. Saturdays with DJ AK the Voice, 9 PM to 2 AM. Ladies free until 11. For booth or bottle info call or text 252-230-1860. 113 Goldsboro St, Wilson NC.",
+      "id": "vip-saturday-2026-12-12",
+      "date": "2026-12-12",
+      "publishAt": "00:00",
+      "startsAt": "2026-12-12T21:00:00-05:00",
+      "endsAt": "2026-12-13T02:00:00-05:00",
+      "title": "V.I.P. Saturday with DJ AK the Voice",
+      "pill": "V.I.P. Saturday · DJ AK the Voice · 9 PM–2 AM",
+      "time": "9 PM–2 AM",
+      "lead": "V.I.P. Saturdays at BRAVAS with DJ AK the Voice. Ladies free until 11. For booth or bottle info, call or text 252-230-1860.",
+      "rows": [
+        [
+          "Time",
+          "9:00 PM – 2:00 AM"
+        ],
+        [
+          "Music",
+          "DJ AK the Voice"
+        ],
+        [
+          "Ladies",
+          "Free until 11 PM"
+        ],
+        [
+          "Booths & bottles",
+          "Call/text 252-230-1860"
+        ],
+        [
+          "Where",
+          "113-A Goldsboro St., Wilson"
+        ],
+        [
+          "Entry",
+          "Members free · Guest cover at the door"
+        ]
+      ],
+      "reserve": "https://tally.so/r/RWdAv4?date=2026-12-12"
+    },
+    {
       "date": "2026-12-14",
       "id": "tyler-live-2026-12-14",
       "slug": "live-at-bravas-an-evening-with-tyler",
