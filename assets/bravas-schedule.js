@@ -13,6 +13,8 @@
  const DATE_RE=/^\d{4}-\d{2}-\d{2}$/;
  const TIME_RE=/^([01]\d|2[0-3]):([0-5]\d)$/;
  const SRC_RE=/^\/assets\/flyers\/(?:[a-zA-Z0-9_-][a-zA-Z0-9._-]*\/)*[a-zA-Z0-9_-][a-zA-Z0-9._-]*\.(png|jpe?g|webp)$/i;
+ /* Flyers uploaded in the private manager are served read-only from its public image path (the live feed only ever supplies this exact form). */
+ const LIVE_IMG_RE=/^https:\/\/bravas-entertainment\.noledgeborns\.workers\.dev\/img\/[a-z0-9~._-]+$/i;
  const DEFAULT_RESERVE='https://tally.so/r/RWdAv4';
  /* Internal publication states. Only PUBLISHED entries ever reach a public surface. */
  const STATUSES=['DRAFT','COMPLIANCE_REVIEW_REQUIRED','APPROVED','BLOCKED','SCHEDULED','PUBLISHED','ARCHIVED'];
@@ -39,8 +41,8 @@
  function addDays(s,n){const d=new Date(s+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10);}
  const toMinutes=t=>{const m=TIME_RE.exec(t);return m?(+m[1])*60+(+m[2]):null;};
  function timeLabel(t){const m=toMinutes(t);if(m===null)return '';const h=Math.floor(m/60),mm=m%60;return ((h%12)||12)+':'+String(mm).padStart(2,'0')+' '+(h<12?'AM':'PM');}
- const safeSrc=src=>typeof src==='string'&&SRC_RE.test(src)&&!src.includes('..');
- const safeMedia=src=>typeof src==='string'&&MEDIA_RE.test(src)&&!src.includes('..');
+ const safeSrc=src=>typeof src==='string'&&(SRC_RE.test(src)||LIVE_IMG_RE.test(src))&&!src.includes('..');
+ const safeMedia=src=>typeof src==='string'&&(MEDIA_RE.test(src)||LIVE_IMG_RE.test(src))&&!src.includes('..');
  function safeReserve(url,date){
   if(typeof url==='string'){try{const u=new URL(url);if(u.protocol==='https:')return u.href;}catch(_){}}
   return DEFAULT_RESERVE+'?date='+date;
